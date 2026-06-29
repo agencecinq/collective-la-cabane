@@ -1,6 +1,10 @@
 @theme {
 	--default-font-family: "Atkinson Hyperlegible", sans-serif;
-	--font-heading: "Shantell Sans", sans-serif;
+	--font-heading: "Shantell Sans", cursive;
+	--font-mono: ui-monospace, Menlo, monospace;
+
+	--default-line-height: 1.6;
+	--default-line-height-mobile: 1.55;
 
 	/* Colors */
 	/* This line resets all color variables */
@@ -15,114 +19,161 @@
 	--color-off-white: #F7F7F6;
 	--color-red: #FF0000;
 
-	/* Typographies */
+	--color-ink: #1B1B1A;
+	--color-cream: #FBF9F3;
+	--color-teal: #15776B;
+	--color-sky: #2E8AD6;
+	--color-cream-border: #E4E0D4;
+	--color-charcoal: #2C2B28;
+	--color-muted: #6B6A64;
+	--color-gold: #F2C21A;
+	--color-cream-light: #FFFDF7;
+	--color-discord: #5865F2;
+
+	--shadow-brutal-sm: 3px 4px 0 var(--color-ink);
+	--shadow-brutal-xs: 2px 3px 0 var(--color-ink);
+
+	/* Typographies — Collective La Cabane (Claude Design HTML mockups) */
 	/* This line resets all typography variables */
 	--text-*: initial;
 
-	/* In Twig the class will be available as `text-h1` */
-	/* Example of how to setup a typography variable */
-	/* Next in utilities typographies.css you can create a utility class to combine mobile and desktop variables */
-	--text-h0-desktop: 7.5rem;
-	--text-h0-desktop--font-weight: 600;
-	--text-h0-desktop--line-height: 1;
+	/* Home hero display — clamp(38px, 5vw, 60px) */
+	--text-h0-desktop: 3.75rem;
+	--text-h0-desktop--font-weight: 700;
+	--text-h0-desktop--line-height: 1.05;
+	--text-h0-desktop--letter-spacing: -0.0083em;
 
-	--text-h0-mobile: 3.4375rem;
-	--text-h0-mobile--font-weight: 600;
-	--text-h0-mobile--line-height: calc(60 / 55);
+	--text-h0-mobile: 2.375rem;
+	--text-h0-mobile--font-weight: 700;
+	--text-h0-mobile--line-height: 1.02;
 
-	--text-h1-desktop: 4.6875rem;
-	--text-h1-desktop--font-weight: 600;
-	--text-h1-desktop--line-height: calc(85 / 75);
+	/* Page title — clamp(38px, 5.5vw, 62px) */
+	--text-h1-desktop: 3.875rem;
+	--text-h1-desktop--font-weight: 700;
+	--text-h1-desktop--line-height: 1.05;
 
-	--text-h1-mobile: 2.5rem;
-	--text-h1-mobile--font-weight: 600;
-	--text-h1-mobile--line-height: 1.25;
+	--text-h1-mobile: 2.375rem;
+	--text-h1-mobile--font-weight: 700;
+	--text-h1-mobile--line-height: 1.02;
 
-	/*  */
-	--text-h2-desktop: 3.75rem;
-	--text-h2-desktop--font-weight: 500;
-	--text-h2-desktop--line-height: calc(70 / 60);
+	/* Section title — clamp(26px, 3.4vw, 40px) */
+	--text-h2-desktop: 2.5rem;
+	--text-h2-desktop--font-weight: 700;
+	--text-h2-desktop--line-height: 1.1;
 
-	--text-h2-mobile: 2.125rem;
-	--text-h2-mobile--font-weight: 500;
-	--text-h2-mobile--line-height: calc(44 / 34);
+	--text-h2-mobile: 1.625rem;
+	--text-h2-mobile--font-weight: 700;
+	--text-h2-mobile--line-height: 1.1;
 
-	--text-h3-desktop: 2.8125rem;
-	--text-h3-desktop--font-weight: 600;
-	--text-h3-desktop--line-height: calc(55 / 45);
+	/* Card / block title — 20–23px */
+	--text-h3-desktop: 1.4375rem;
+	--text-h3-desktop--font-weight: 700;
+	--text-h3-desktop--line-height: 1.1;
 
-	--text-h3-mobile: 1.625rem;
-	--text-h3-mobile--font-weight: 600;
-	--text-h3-mobile--line-height: calc(36 / 26);
+	--text-h3-mobile: 1.25rem;
+	--text-h3-mobile--font-weight: 700;
+	--text-h3-mobile--line-height: 1.1;
 
-	--text-h4-desktop: 1.75rem;
-	--text-h4-desktop--font-weight: 600;
-	--text-h4-desktop--line-height: calc(38 / 28);
+	/* Footer column title, smaller headings — 19px */
+	--text-h4-desktop: 1.1875rem;
+	--text-h4-desktop--font-weight: 700;
+	--text-h4-desktop--line-height: 1.05;
 
-	--text-h4-mobile: 1.375rem;
-	--text-h4-mobile--font-weight: 600;
-	--text-h4-mobile--line-height: calc(32 / 22);
+	--text-h4-mobile: 1.1875rem;
+	--text-h4-mobile--font-weight: 700;
+	--text-h4-mobile--line-height: 1.05;
 
-	--text-h5-desktop: 1.625rem;
-	--text-h5-desktop--font-weight: 400;
-	--text-h5-desktop--line-height: calc(38 / 26);
+	/* Featured card title — clamp(24px, 3vw, 34px) */
+	--text-h5-desktop: 2.125rem;
+	--text-h5-desktop--font-weight: 700;
+	--text-h5-desktop--line-height: 1.1;
 
-	--text-h5-mobile: 1.25rem;
-	--text-h5-mobile--font-weight: 400;
-	--text-h5-mobile--line-height: calc(28 / 20);
+	--text-h5-mobile: 1.5rem;
+	--text-h5-mobile--font-weight: 700;
+	--text-h5-mobile--line-height: 1.1;
 
-	--text-on-title-desktop: 1rem;
-	--text-on-title-desktop--font-weight: 500;
-	--text-on-title-desktop--line-height: 1.625;
+	/* Eyebrow / overline — Shantell Sans 600, 17px / 15px */
+	--text-on-title-desktop: 1.0625rem;
+	--text-on-title-desktop--font-weight: 600;
+	--text-on-title-desktop--line-height: 1.4;
 
-	--text-on-title-mobile: 0.875rem;
-	--text-on-title-mobile--font-weight: 500;
-	--text-on-title-mobile--line-height: calc(24 / 14);
+	--text-on-title-mobile: 0.9375rem;
+	--text-on-title-mobile--font-weight: 600;
+	--text-on-title-mobile--line-height: 1.4;
 
-	/*  */
-	--text-body-large-desktop: 1.25rem;
-	--text-body-large-desktop--font-weight: 500;
-	--text-body-large-desktop--line-height: 1.5;
+	/* Logo wordmark — 22px desktop / 16px mobile */
+	--text-brand-desktop: 1.375rem;
+	--text-brand-desktop--font-weight: 700;
+	--text-brand-desktop--line-height: 1;
+	--text-brand-desktop--letter-spacing: 0.0227em;
 
-	--text-body-large-mobile: 1rem;
-	--text-body-large-mobile--font-weight: 500;
-	--text-body-large-mobile--line-height: 1.5;
+	--text-brand-mobile: 1rem;
+	--text-brand-mobile--font-weight: 700;
+	--text-brand-mobile--line-height: 0.95;
 
+	/* Intro / lead — 18.5px desktop / 16.5px mobile */
+	--text-body-large-desktop: 1.15625rem;
+	--text-body-large-desktop--font-weight: 400;
+	--text-body-large-desktop--line-height: 1.6;
+
+	--text-body-large-mobile: 1.03125rem;
+	--text-body-large-mobile--font-weight: 400;
+	--text-body-large-mobile--line-height: 1.55;
+
+	/* Body default — 16px */
 	--text-body-medium-desktop: 1rem;
-	--text-body-medium-desktop--font-weight: 700;
-	--text-body-medium-desktop--line-height: 1.5;
+	--text-body-medium-desktop--font-weight: 400;
+	--text-body-medium-desktop--line-height: 1.6;
 
-	--text-body-medium-mobile: 0.875rem;
-	--text-body-medium-mobile--font-weight: 700;
-	--text-body-medium-mobile--line-height: calc(22 / 14);
+	--text-body-medium-mobile: 1rem;
+	--text-body-medium-mobile--font-weight: 400;
+	--text-body-medium-mobile--line-height: 1.55;
 
-	--text-body-small-desktop: 1rem;
-	--text-body-small-desktop--font-weight: 500;
-	--text-body-small-desktop--line-height: 1.5;
+	/* Nav, footer links — 15.5px desktop / 14px mobile */
+	--text-body-small-desktop: 0.96875rem;
+	--text-body-small-desktop--font-weight: 400;
+	--text-body-small-desktop--line-height: 1.6;
 
 	--text-body-small-mobile: 0.875rem;
-	--text-body-small-mobile--font-weight: 500;
-	--text-body-small-mobile--line-height: calc(22 / 14);
+	--text-body-small-mobile--font-weight: 400;
+	--text-body-small-mobile--line-height: 1.55;
 
-	--text-button-medium-desktop: 0.9375rem;
-	--text-button-medium-desktop--font-weight: 600;
-	--text-button-medium-desktop--line-height: calc(20/15);
+	/* Primary button — 16px */
+	--text-button-medium-desktop: 1rem;
+	--text-button-medium-desktop--font-weight: 700;
+	--text-button-medium-desktop--line-height: 1;
 
-	--text-button-medium-mobile: 0.875rem;
-	--text-button-medium-mobile--font-weight: 600;
-	--text-button-medium-mobile--line-height: calc(20 / 14);
+	--text-button-medium-mobile: 1rem;
+	--text-button-medium-mobile--font-weight: 700;
+	--text-button-medium-mobile--line-height: 1;
 
-	--text-button-small-desktop: 0.8125rem;
-	--text-button-small-desktop--font-weight: 600;
-	--text-button-small-desktop--line-height: calc(18 / 13);
+	/* Header CTA — 15px */
+	--text-button-small-desktop: 0.9375rem;
+	--text-button-small-desktop--font-weight: 700;
+	--text-button-small-desktop--line-height: 1;
 
-	--text-button-very-small-desktop: 0.75rem;
-	--text-button-very-small-desktop--font-weight: 600;
-	--text-button-very-small-desktop--line-height: calc(18 / 12);
+	--text-button-small-mobile: 0.9375rem;
+	--text-button-small-mobile--font-weight: 700;
+	--text-button-small-mobile--line-height: 1;
 
-	--text-mention-large: 0.75rem;
-	--text-mention-large--font-weight: 500;
-	--text-mention-large--line-height: 1.5;
+	/* Tags, filters, badges — 14.5px / 13px */
+	--text-button-very-small-desktop: 0.90625rem;
+	--text-button-very-small-desktop--font-weight: 400;
+	--text-button-very-small-desktop--line-height: 1.4;
+
+	--text-button-very-small-mobile: 0.8125rem;
+	--text-button-very-small-mobile--font-weight: 400;
+	--text-button-very-small-mobile--line-height: 1.4;
+
+	/* Legal bar, captions — 14px */
+	--text-mention-large: 0.875rem;
+	--text-mention-large--font-weight: 400;
+	--text-mention-large--line-height: 1.6;
+
+	/* Meta, placeholders — 12–13px mono */
+	--text-mention-small: 0.75rem;
+	--text-mention-small--font-weight: 400;
+	--text-mention-small--line-height: 1.5;
 
 	--animate-marquee: marquee 20s linear infinite;
 
@@ -136,6 +187,8 @@
 	--radius-25: --spacing(6.25);
 	--radius-35: --spacing(8.75);
 	--radius-50: --spacing(12.5);
+	--radius-organic: 230px 18px 220px 16px / 16px 215px 18px 235px;
+	--radius-organic-alt: 18px 220px 16px 230px / 215px 16px 235px 18px;
 
 	@keyframes marquee {
 		0% {

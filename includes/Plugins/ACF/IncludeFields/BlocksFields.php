@@ -19,6 +19,14 @@ use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Form;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Gallery;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Grid;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Hero;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\ColoredTags;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\CtaBanner;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Events;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\FeatureCards;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\HeroIntro;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\QuickLinks;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\SplitSection;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\TagGrid;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\KeyFigures;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\LatestPosts;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Marquee;
@@ -46,6 +54,14 @@ class BlocksFields implements Service {
 	 * @var array<int, class-string>
 	 */
 	private static $layouts = array(
+		HeroIntro::class,
+		QuickLinks::class,
+		TagGrid::class,
+		SplitSection::class,
+		FeatureCards::class,
+		ColoredTags::class,
+		Events::class,
+		CtaBanner::class,
 		AccordionGroup::class,
 		ChildPages::class,
 		ChildPagesByParent::class,

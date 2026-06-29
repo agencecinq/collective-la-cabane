@@ -1,0 +1,36 @@
+{#
+ # Blocks: Colored tags
+ #}
+
+{%- set dot_colors = {
+	teal: 'bg-teal',
+	sky: 'bg-sky',
+	gold: 'bg-gold'
+} -%}
+
+<section id="{{ block.id }}" class="py-16 lg:py-19">
+	<div class="container">
+		{%- if block.content.title -%}
+			<h2 class="font-heading h2 mb-2 text-center">{{- block.content.title -}}</h2>
+		{%- endif -%}
+		{%- if block.content.intro -%}
+			<p class="text-muted mx-auto mb-10 max-w-[40em] text-center text-lg">
+				{{- block.content.intro -}}
+			</p>
+		{%- endif -%}
+
+		<div class="flex flex-wrap justify-center gap-4">
+			{%- for item in block.content.items | default( [] ) -%}
+				<span
+					class="font-heading border-ink inline-flex items-center gap-2.5 rounded-full border-2 bg-white px-5.5 py-3 text-xl font-semibold"
+				>
+					<span
+						class="size-3.5 rotate-45 rounded-[0.1875rem] {{ dot_colors[item.color | default('teal')] }}"
+						aria-hidden="true"
+					></span>
+					{{- item.label -}}
+				</span>
+			{%- endfor -%}
+		</div>
+	</div>
+</section>

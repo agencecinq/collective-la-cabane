@@ -10,6 +10,7 @@
 /* Utilities */
 @import "./utilities/container.css";
 @import "./utilities/scrollbar-hidden.css";
+@import "./utilities/cabane.css";
 
 /* Components */
 @import "./components/button.css";

@@ -45,10 +45,11 @@ class WPSettings implements Service {
 	public function register_menus(): void {
 		register_nav_menus(
 			array(
-				'main'      => __( 'Main Menu', 'collective-la-cabane' ),
-				'secondary' => __( 'Secondary Menu', 'collective-la-cabane' ),
-				'footer'    => __( 'Footer Menu', 'collective-la-cabane' ),
-				'legals'    => __( 'Legals Menu', 'collective-la-cabane' ),
+				'main'             => __( 'Main Menu', 'collective-la-cabane' ),
+				'secondary'        => __( 'Header CTA', 'collective-la-cabane' ),
+				'footer'           => __( 'Footer Menu', 'collective-la-cabane' ),
+				'footer_documents' => __( 'Footer Documents', 'collective-la-cabane' ),
+				'legals'           => __( 'Legals Menu', 'collective-la-cabane' ),
 			)
 		);
 	}

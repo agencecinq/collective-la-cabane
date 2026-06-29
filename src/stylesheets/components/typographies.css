@@ -24,7 +24,11 @@
 	}
 
 	.h-on-title {
-		@apply text-on-title-mobile lg:text-on-title-desktop;
+		@apply font-heading text-on-title-mobile lg:text-on-title-desktop;
+	}
+
+	.text-brand {
+		@apply font-heading text-brand-mobile lg:text-brand-desktop;
 	}
 
 	.text-l {
@@ -45,15 +49,19 @@
 		@apply text-mention-large;
 	}
 
+	.text-mention-s {
+		@apply font-mono text-mention-small;
+	}
+
 	.text-button-m {
 		@apply text-button-medium-mobile lg:text-button-medium-desktop;
 	}
 
 	.text-button-s {
-		@apply text-button-small-desktop;
+		@apply text-button-small-mobile lg:text-button-small-desktop;
 	}
 
 	.text-button-xs {
-		@apply text-button-very-small-desktop;
+		@apply text-button-very-small-mobile lg:text-button-very-small-desktop;
 	}
 }

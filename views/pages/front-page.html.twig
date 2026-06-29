@@ -1,0 +1,22 @@
+{#
+ # Front page
+ #
+ # @package WordPress
+ # @subpackage CollectiveLaCabane/views
+ #
+ # @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
+ #}
+{% extends 'index.html.twig' %}
+
+{% block content %}
+	<main id="content" role="main">
+		{{-
+			include(
+				'blocks/blocks.html.twig',
+				{
+					blocks: post.meta( 'blocks' )
+				}
+			)
+		-}}
+	</main>
+{% endblock %}

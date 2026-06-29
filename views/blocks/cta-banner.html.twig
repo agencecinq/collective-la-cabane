@@ -1,0 +1,62 @@
+{#
+ # Blocks: CTA banner
+ #}
+
+<section id="{{ block.id }}" class="border-ink bg-ink text-cream relative border-t-2">
+	{%- if block.show_stars -%}
+		<img
+			src="{{ asset('src/img/png/star-blue2.png') }}"
+			alt=""
+			width="58"
+			height="58"
+			class="absolute top-[22%] left-[4%] hidden w-14.5 -rotate-10 lg:block"
+			loading="lazy"
+			decoding="async"
+			aria-hidden="true"
+		/>
+		<img
+			src="{{ asset('src/img/png/star-teal.png') }}"
+			alt=""
+			width="54"
+			height="54"
+			class="absolute right-[5%] bottom-[14%] hidden w-13.5 rotate-12 lg:block"
+			loading="lazy"
+			decoding="async"
+			aria-hidden="true"
+		/>
+	{%- endif -%}
+
+	<div class="container relative py-16 text-center lg:max-w-[62.5rem] lg:py-19">
+		{%- if block.content.title -%}
+			<h2 class="font-heading h0 mb-4.5">{{- block.content.title -}}</h2>
+		{%- endif -%}
+
+		{%- if block.content.text -%}
+			<p class="mx-auto mb-8 max-w-[34em] text-[1.15625rem] opacity-92">
+				{{- block.content.text -}}
+			</p>
+		{%- endif -%}
+
+		{%- if block.content.links | length -%}
+			<div class="flex flex-wrap justify-center gap-3.5">
+				{%- for item in block.content.links -%}
+					{%- if item.link.url -%}
+						{{-
+							include(
+								'components/cabane-button.html.twig',
+								{
+									title: item.link.title,
+									url: item.link.url,
+									target: item.link.target,
+									variant: item.variant | default( 'discord' ),
+									border_color: 'cream',
+									shape: loop.index is odd ? 'a' : 'b'
+								}
+							)
+						-}}
+					{%- endif -%}
+				{%- endfor -%}
+			</div>
+		{%- endif -%}
+	</div>
+</section>

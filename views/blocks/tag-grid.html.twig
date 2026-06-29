@@ -1,0 +1,23 @@
+{#
+ # Blocks: Tag grid
+ #}
+
+<section id="{{ block.id }}" class="border-ink bg-teal text-cream border-y-2">
+	<div class="container py-10 lg:py-12">
+		{%- if block.content.title -%}
+			<h2 class="font-heading h2 mb-1.5">{{- block.content.title -}}</h2>
+		{%- endif -%}
+
+		{%- if block.show_accent -%}
+			<div class="bg-gold rounded-organic mb-6.5 h-1.5 w-30" aria-hidden="true"></div>
+		{%- endif -%}
+
+		<div class="flex flex-wrap gap-3">
+			{%- for item in block.content.items | default( [] ) -%}
+				<span class="rounded-full border-2 border-cream px-4.5 py-2.25 text-base">
+					{{- item.label -}}
+				</span>
+			{%- endfor -%}
+		</div>
+	</div>
+</section>

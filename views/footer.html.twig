@@ -7,6 +7,140 @@
  # @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  #}
 
-<footer role="contentinfo">
-	FOOTER
+{%- set footer_items = nav_menus.footer is defined ? nav_menus.footer.get_items() | default([]) : []
+-%}
+{%- set document_items = nav_menus.footer_documents is defined
+	? nav_menus.footer_documents.get_items() | default([])
+	: []
+-%}
+{%- set legal_items = nav_menus.legals is defined ? nav_menus.legals.get_items() | default([]) : []
+-%}
+{%- set footer_settings = theme.footer | default({}) -%}
+{%- set footer_tagline =
+	footer_settings.tagline | default(
+		__(
+			'A cultural, cooperative and experimental resource space, rooted in Marseille and its territory.',
+			'collective-la-cabane'
+		)
+	)
+-%}
+{%- set footer_email = footer_settings.email | default('contact@collectivelacabane.fr') -%}
+{%- set footer_construction_notice =
+	footer_settings.construction_notice | default(
+		__('Site under construction', 'collective-la-cabane')
+	)
+-%}
+
+<footer
+	id="contact"
+	class="border-ink border-t-2"
+	role="contentinfo"
+	itemscope
+	itemtype="https://schema.org/WPFooter"
+>
+	<div class="container pt-16 pb-7">
+		<div class="grid grid-cols-1 gap-10 pb-11 lg:grid-cols-[1.4fr_1fr_1fr]">
+			<div itemscope itemtype="https://schema.org/Organization">
+				<a
+					href="{{ site.link }}"
+					class="mb-4 flex items-center gap-3 no-underline"
+					itemprop="url"
+					aria-label="{{ site.name }}"
+				>
+					<img
+						src="{{ asset('src/img/png/cabane-house.png') }}"
+						alt=""
+						width="50"
+						height="50"
+						class="h-auto w-12.5"
+						itemprop="logo"
+						loading="lazy"
+						decoding="async"
+					/>
+					<span class="font-heading text-[1.375rem] leading-[1.05] font-bold" itemprop="name">
+						{{- site.name | split(' ', 2) | join('<br>') | raw -}}
+					</span>
+				</a>
+
+				<p class="text-charcoal mb-4 max-w-[26em] text-base" itemprop="description">
+					{{- footer_tagline -}}
+				</p>
+
+				<p class="m-0 text-base">
+					<a
+						href="mailto:{{ footer_email | e('url') }}"
+						class="hover:text-teal border-gold border-b-2 no-underline transition-colors duration-200 ease-out"
+						itemprop="email"
+					>
+						{{- footer_email -}}
+					</a>
+				</p>
+			</div>
+
+			{{-
+				include(
+					'components/footer-nav.html.twig',
+					{
+						title: __('The site', 'collective-la-cabane'),
+						items: footer_items,
+						label: __('Footer site navigation', 'collective-la-cabane')
+					}
+				)
+			-}}
+
+			{{-
+				include(
+					'components/footer-nav.html.twig',
+					{
+						title: __('Founding documents', 'collective-la-cabane'),
+						items: document_items,
+						label: __('Footer founding documents navigation', 'collective-la-cabane')
+					}
+				)
+			-}}
+		</div>
+
+		<div
+			class="border-ink text-muted flex flex-wrap items-center justify-between gap-3 border-t-2 pt-5.5 text-[0.875rem]"
+		>
+			<span>
+				{{-
+					__('© %1$s %2$s · Marseille', 'collective-la-cabane') | format(
+						'now' | date('Y'),
+						site.name
+					)
+				-}}
+			</span>
+
+			<div class="flex flex-wrap items-center gap-4.5">
+				{%- if legal_items -%}
+					<nav aria-label="{{ __('Legal navigation', 'collective-la-cabane') }}">
+						<ul class="m-0 flex list-none flex-wrap items-center gap-4.5 p-0">
+							{%- for item in legal_items -%}
+								<li itemscope itemtype="https://schema.org/SiteNavigationElement">
+									<a
+										href="{{ item.url }}"
+										itemprop="url"
+										class="text-muted hover:text-teal no-underline transition-colors duration-200 ease-out"
+										{{
+										item.is_target_blank or item.is_external
+											? 'target="' ~ item.target ~ '" rel="noopener noreferrer"'
+										}}
+									>
+										<span itemprop="name">{{- item.title -}}</span>
+									</a>
+								</li>
+							{%- endfor -%}
+						</ul>
+					</nav>
+				{%- endif -%}
+
+				{%- if
+					(footer_settings.show_construction_notice | default(true))
+						and footer_construction_notice -%}
+					<span class="italic">{{- footer_construction_notice -}}</span>
+				{%- endif -%}
+			</div>
+		</div>
+	</div>
 </footer>

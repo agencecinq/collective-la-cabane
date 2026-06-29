@@ -1,0 +1,31 @@
+{#
+ # Footer navigation column.
+ #
+ # @param string title Column heading.
+ # @param array items Menu items.
+ # @param string label Accessible nav label (aria-label).
+ #}
+
+{%- if items | length -%}
+	<h3 class="font-heading mb-3.5 text-[1.1875rem] font-bold">{{ title }}</h3>
+
+	<nav aria-label="{{ label }}">
+		<ul class="text-charcoal m-0 flex list-none flex-col gap-2.25 p-0 text-[0.96875rem]">
+			{%- for item in items -%}
+				<li itemscope itemtype="https://schema.org/SiteNavigationElement">
+					<a
+						href="{{ item.url }}"
+						itemprop="url"
+						class="hover:text-teal no-underline transition-colors duration-200 ease-out"
+						{{
+						item.is_target_blank or item.is_external
+							? 'target="' ~ item.target ~ '" rel="noopener noreferrer"'
+						}}
+					>
+						<span itemprop="name">{{- item.title -}}</span>
+					</a>
+				</li>
+			{%- endfor -%}
+		</ul>
+	</nav>
+{%- endif -%}

@@ -1,0 +1,50 @@
+{#
+ # Blocks: Feature cards
+ #}
+
+{%- set card_shapes = ['rounded-organic', 'rounded-organic-alt', 'rounded-organic-alt', 'rounded-organic'] -%}
+{%- set card_rotations = ['-rotate-[0.6deg]', 'rotate-[0.5deg]', 'rotate-[0.6deg]', '-rotate-[0.5deg]'] -%}
+
+<section id="{{ block.id }}" class="border-ink bg-cream-light border-y-2">
+	<div class="container py-16 lg:py-19">
+		<div class="mx-auto mb-11 max-w-[40em] text-center">
+			{%- if block.content.title -%}
+				<h2 class="font-heading h2 mb-3.5">{{- block.content.title -}}</h2>
+			{%- endif -%}
+			{%- if block.content.intro -%}
+				<p class="text-charcoal text-lg">{{- block.content.intro -}}</p>
+			{%- endif -%}
+		</div>
+
+		<div class="grid gap-7 lg:grid-cols-2">
+			{%- for card in block.content.cards | default( [] ) -%}
+				<article
+					class="cabane-card p-7.5 {{ card_shapes[loop.index0 % 4] }} {{ card_rotations[loop.index0 % 4] }}"
+				>
+					<div class="mb-3 flex items-center gap-3">
+						{%- if card.icon -%}
+							<img
+								src="{{ asset('src/img/png/' ~ card.icon) }}"
+								alt=""
+								width="44"
+								height="44"
+								class="h-10 w-auto"
+								loading="lazy"
+								decoding="async"
+							/>
+						{%- endif -%}
+						{%- if card.title -%}
+							<h3 class="font-heading h5 m-0">{{- card.title -}}</h3>
+						{%- endif -%}
+					</div>
+					{%- if card.text -%}
+						<p class="text-charcoal mb-3.5 text-[1.03125rem]">{{- card.text -}}</p>
+					{%- endif -%}
+					{%- if card.meta -%}
+						<p class="text-muted m-0 text-[0.90625rem]">{{- card.meta -}}</p>
+					{%- endif -%}
+				</article>
+			{%- endfor -%}
+		</div>
+	</div>
+</section>

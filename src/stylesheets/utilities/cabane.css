@@ -1,0 +1,33 @@
+@utility animate-cabane-float {
+	animation: cabane-float 7s ease-in-out infinite;
+}
+
+@keyframes cabane-float {
+	0%,
+	100% {
+		transform: translateY(0) rotate(var(--cabane-rotate, 0deg));
+	}
+
+	50% {
+		transform: translateY(-0.625rem) rotate(var(--cabane-rotate, 0deg));
+	}
+}
+
+@layer components {
+	.cabane-card {
+		@apply border-ink bg-white shadow-brutal-sm border-2 transition-[transform,box-shadow] duration-200 ease-out;
+
+		&:hover {
+			@apply -translate-y-1;
+			box-shadow: 0.5rem 0.625rem 0 rgb(27 27 26 / 14%);
+		}
+	}
+
+	.cabane-pill {
+		@apply border-ink text-ink inline-block rounded-full border-2 px-4 py-1.75 text-[0.9375rem] no-underline transition-[background-color,color] duration-150 ease-out;
+
+		&:hover {
+			@apply bg-ink text-cream;
+		}
+	}
+}
