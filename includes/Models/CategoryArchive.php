@@ -5,13 +5,13 @@
  * Custom model for category archive pages.
  *
  * @package WordPress
- * @subpackage WPCinquanteEtUn/Models
+ * @subpackage CollectiveLaCabane/Models
  */
 
-namespace WPCinquanteEtUn\Models;
+namespace CollectiveLaCabane\Models;
 
 use Timber\Term;
-use WPCinquanteEtUn\Traits\ArchivePost;
+use CollectiveLaCabane\Traits\ArchivePost;
 
 /**
  * Class CategoryArchive

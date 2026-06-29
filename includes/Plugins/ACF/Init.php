@@ -2,21 +2,20 @@
 /**
  * ACF Init
  *
- * @package WPCinquanteEtUn
- * @subpackage WPCinquanteEtUn/Plugins/ACF
+ * @package CollectiveLaCabane
+ * @subpackage CollectiveLaCabane/Plugins/ACF
  * @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  */
 
-namespace WPCinquanteEtUn\Plugins\ACF;
+namespace CollectiveLaCabane\Plugins\ACF;
 
-use WPCinquanteEtUn\Plugins\ACF\FieldTypes\MenuItemSelect;
-use WPCinquanteEtUn\Service;
+use CollectiveLaCabane\Service;
 
 /**
  * ACF Init
  *
- * @package WPCinquanteEtUn
- * @subpackage WPCinquanteEtUn/Plugins/ACF
+ * @package CollectiveLaCabane
+ * @subpackage CollectiveLaCabane/Plugins/ACF
  * @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  */
 class Init implements Service {
@@ -28,7 +27,6 @@ class Init implements Service {
 	 */
 	public function run(): void {
 		add_action( 'acf/init', array( $this, 'add_options_pages' ) );
-		add_action( 'acf/init', array( $this, 'register_menu_item_select_field' ) );
 	}
 
 
@@ -40,7 +38,7 @@ class Init implements Service {
 	public function add_options_pages(): void {
 		acf_add_options_page(
 			array(
-				'page_title'  => __( 'Archive', 'wp-cinquante-et-un' ),
+				'page_title'  => __( 'Archive', 'collective-la-cabane' ),
 				'menu_slug'   => 'archive-post',
 				'parent_slug' => 'edit.php',
 				'position'    => '',
@@ -50,23 +48,12 @@ class Init implements Service {
 
 		acf_add_options_page(
 			array(
-				'page_title'  => __( 'Theme', 'wp-cinquante-et-un' ),
+				'page_title'  => __( 'Theme', 'collective-la-cabane' ),
 				'menu_slug'   => 'options-theme',
 				'parent_slug' => 'options-general.php',
 				'position'    => '',
 				'redirect'    => false,
 			)
 		);
-	}
-
-	/**
-	 * Registers the custom ACF field type "Menu Item Select".
-	 *
-	 * @return void
-	 */
-	public function register_menu_item_select_field(): void {
-		if ( function_exists( 'acf_register_field_type' ) ) {
-			acf_register_field_type( MenuItemSelect::class );
-		}
 	}
 }

@@ -1,7 +1,9 @@
 {#
  # Index
  #
- # @package WPCinquanteEtUn
+ # @package WordPress
+ # @subpackage CollectiveLaCabane/views
+ #
  # @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  #}
 <!DOCTYPE html>
@@ -15,35 +17,27 @@
 		{{ function( 'wp_head' ) }}
 	</head>
 
-	<body {{ body_class( 'text-bleu bg-beige antialiased' ) }}>
-		{{- function( 'wp_body_open ') -}}
+	<body {{ body_class( 'text-blue bg-off-white antialiased' ) }}>
+		{{- function( 'wp_body_open' ) -}}
 
+		{%- block header -%}
+			{{- include( 'header.html.twig' ) -}}
+		{%- endblock -%}
 
 		{%- block content -%}
-		<main id="content" role="main">
-
-			<div class="bg-[linear-gradient(225deg,#102345_0%,#08152C_100%)] text-blanc rounded-b-25 lg:rounded-b-50 -mb-6.25 lg:-mb-12.5 relative z-3">
-				{%- block header -%}
-				<div class="relative">
-					{{- include( 'header.html.twig', { classes: [ 'relative z-10' ] } ) -}}
+			<main id="content" role="main">
+				<div class="container">
+					{{ yoast_breadcrumb() }}
+					<h1>{{- post.title -}}</h1>
 				</div>
-			{%- endblock -%}
 
-			<div class="container space-y-5 lg:space-y-20 pb-20 pt-5 lg:pt-12.5">
-				{{ yoast_breadcrumb() }}
-				<h1 class="h2 text-vert">{{- post.title -}}</h1>
-			</div>
-		</div>
+				{%- if post.content -%}
+					<div class="container">
+						{{- post.content -}}
+					</div>
+				{%- endif -%}
 
-		{%- if post.content -%}
-			<div class="container grid grid-cols-12 gap-5 pb-20 pt-26.25 lg:pt-32.5">
-				<div class="col-span-full lg:col-span-6 lg:col-start-4 wysiwyg">
-					{{- post.content -}}
-				</div>
-			</div>
-		{%- endif -%}
-
-		{{-
+				{{-
 					include(
 						'blocks/blocks.html.twig',
 						{
@@ -51,8 +45,17 @@
 						}
 					)
 				-}}
-	</main>
-{%- endblock -%}
+			</main>
+		{%- endblock -%}
 
-{%- block footer -%}
-{{- include('footer.html.twig') -}}{%- endblock -%}{{- function( 'wp_footer' ) -}}<div id="svg-sprite" style="display: none;">{{- include('public/sprite.svg', ignore_missing: true) -}}</div></body></html>
+		{%- block footer -%}
+			{{- include( 'footer.html.twig' ) -}}
+		{%- endblock -%}
+
+		{{- function( 'wp_footer' ) -}}
+
+		<div id="svg-sprite" style="display: none;">
+			{{- include( 'public/sprite.svg', ignore_missing: true ) -}}
+		</div>
+	</body>
+</html>

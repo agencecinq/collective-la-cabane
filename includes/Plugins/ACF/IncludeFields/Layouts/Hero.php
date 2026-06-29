@@ -3,12 +3,12 @@
  * ACF layout: Hero
  *
  * @package WordPress
- * @subpackage WPCinquanteEtUn/Plugins/ACF/IncludeFields/Layouts
+ * @subpackage CollectiveLaCabane/Plugins/ACF/IncludeFields/Layouts
  */
 
-namespace WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts;
+namespace CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts;
 
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\AcfFieldHelpers;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\AcfFieldHelpers;
 
 /**
  * Hero block layout.
@@ -25,39 +25,39 @@ class Hero {
 		return array(
 			'key'        => 'layout_' . $key . '_hero',
 			'name'       => 'hero',
-			'label'      => __( 'Hero', 'wp-cinquante-et-un' ),
+			'label'      => __( 'Hero', 'collective-la-cabane' ),
 			'display'    => 'block',
 			'sub_fields' => array(
 				...AcfFieldHelpers::settings( $key . '_hero' ),
 				...AcfFieldHelpers::media( $key . '_hero' ),
 				array(
 					'key'        => 'field_' . $key . '_hero_content_tab',
-					'label'      => __( 'Content', 'wp-cinquante-et-un' ),
-					'aria-label' => __( 'Content', 'wp-cinquante-et-un' ),
+					'label'      => __( 'Content', 'collective-la-cabane' ),
+					'aria-label' => __( 'Content', 'collective-la-cabane' ),
 					'type'       => 'tab',
 				),
 				array(
 					'key'        => 'field_' . $key . '_hero_content',
-					'label'      => __( 'Content', 'wp-cinquante-et-un' ),
+					'label'      => __( 'Content', 'collective-la-cabane' ),
 					'name'       => 'content',
-					'aria-label' => __( 'Content', 'wp-cinquante-et-un' ),
+					'aria-label' => __( 'Content', 'collective-la-cabane' ),
 					'type'       => 'group',
 					'layout'     => 'block',
 					'sub_fields' => array(
 						array(
 							'key'           => 'field_' . $key . '_hero_content_title',
-							'label'         => __( 'Title', 'wp-cinquante-et-un' ),
+							'label'         => __( 'Title', 'collective-la-cabane' ),
 							'name'          => 'title',
-							'aria-label'    => __( 'Title', 'wp-cinquante-et-un' ),
+							'aria-label'    => __( 'Title', 'collective-la-cabane' ),
 							'type'          => 'text',
-							'placeholder'   => __( 'Enter the title of the block', 'wp-cinquante-et-un' ),
+							'placeholder'   => __( 'Enter the title of the block', 'collective-la-cabane' ),
 							'default_value' => '',
 						),
 						array(
 							'key'        => 'field_' . $key . '_hero_content_heading',
-							'label'      => __( 'Heading', 'wp-cinquante-et-un' ),
+							'label'      => __( 'Heading', 'collective-la-cabane' ),
 							'name'       => 'heading',
-							'aria-label' => __( 'Heading', 'wp-cinquante-et-un' ),
+							'aria-label' => __( 'Heading', 'collective-la-cabane' ),
 							'type'       => 'clone',
 							'clone'      => array( 'field_clones_heading' ),
 							'display'    => 'seamless',
@@ -65,47 +65,47 @@ class Hero {
 						),
 						array(
 							'key'           => 'field_' . $key . '_hero_content_link',
-							'label'         => __( 'Link', 'wp-cinquante-et-un' ),
+							'label'         => __( 'Link', 'collective-la-cabane' ),
 							'name'          => 'link',
-							'aria-label'    => __( 'Link', 'wp-cinquante-et-un' ),
+							'aria-label'    => __( 'Link', 'collective-la-cabane' ),
 							'type'          => 'link',
-							'placeholder'   => __( 'Enter the URL of the link', 'wp-cinquante-et-un' ),
+							'placeholder'   => __( 'Enter the URL of the link', 'collective-la-cabane' ),
 							'default_value' => '',
 						),
 					),
 				),
 				array(
 					'key'        => 'field_' . $key . '_hero_footer_tab',
-					'label'      => __( 'Footer', 'wp-cinquante-et-un' ),
-					'aria-label' => __( 'Footer', 'wp-cinquante-et-un' ),
+					'label'      => __( 'Footer', 'collective-la-cabane' ),
+					'aria-label' => __( 'Footer', 'collective-la-cabane' ),
 					'type'       => 'tab',
 				),
 				array(
 					'key'        => 'field_' . $key . '_hero_footer',
-					'label'      => __( 'Footer', 'wp-cinquante-et-un' ),
+					'label'      => __( 'Footer', 'collective-la-cabane' ),
 					'name'       => 'footer',
-					'aria-label' => __( 'Footer', 'wp-cinquante-et-un' ),
+					'aria-label' => __( 'Footer', 'collective-la-cabane' ),
 					'type'       => 'group',
 					'layout'     => 'block',
 					'sub_fields' => array(
 						array(
 							'key'          => 'field_' . $key . '_hero_footer_items',
-							'label'        => __( 'Items', 'wp-cinquante-et-un' ),
+							'label'        => __( 'Items', 'collective-la-cabane' ),
 							'name'         => 'items',
-							'aria-label'   => __( 'Items', 'wp-cinquante-et-un' ),
+							'aria-label'   => __( 'Items', 'collective-la-cabane' ),
 							'type'         => 'repeater',
-							'instructions' => __( 'Add up to 3 items. Leave empty to hide the footer.', 'wp-cinquante-et-un' ),
+							'instructions' => __( 'Add up to 3 items. Leave empty to hide the footer.', 'collective-la-cabane' ),
 							'layout'       => 'block',
 							'max'          => 3,
-							'button_label' => __( 'Add Item', 'wp-cinquante-et-un' ),
+							'button_label' => __( 'Add Item', 'collective-la-cabane' ),
 							'sub_fields'   => array(
 								array(
 									'key'     => 'field_' . $key . '_hero_footer_items_image',
-									'label'   => __( 'Image', 'wp-cinquante-et-un' ),
+									'label'   => __( 'Image', 'collective-la-cabane' ),
 									'name'    => 'image',
-									'aria-label' => __( 'Image', 'wp-cinquante-et-un' ),
+									'aria-label' => __( 'Image', 'collective-la-cabane' ),
 									'type'    => 'image',
-									'instructions' => '<em>' . __( 'Optional', 'wp-cinquante-et-un' ) . '</em>',
+									'instructions' => '<em>' . __( 'Optional', 'collective-la-cabane' ) . '</em>',
 									'wrapper' => array(
 										'width' => 4 * 100 / 12,
 									),
@@ -115,14 +115,14 @@ class Hero {
 								),
 								array(
 									'key'     => 'field_' . $key . '_hero_footer_items_title',
-									'label'   => __( 'Title', 'wp-cinquante-et-un' ),
+									'label'   => __( 'Title', 'collective-la-cabane' ),
 									'name'    => 'title',
-									'aria-label' => __( 'Title', 'wp-cinquante-et-un' ),
+									'aria-label' => __( 'Title', 'collective-la-cabane' ),
 									'type'    => 'text',
 									'wrapper' => array(
 										'width' => 8 * 100 / 12,
 									),
-									'placeholder' => __( 'Enter the title of the item', 'wp-cinquante-et-un' ),
+									'placeholder' => __( 'Enter the title of the item', 'collective-la-cabane' ),
 									'parent_repeater' => 'field_' . $key . '_hero_footer_items',
 								),
 							),
@@ -131,23 +131,23 @@ class Hero {
 				),
 				array(
 					'key'        => 'field_' . $key . '_hero_featured_posts_tab',
-					'label'      => __( 'Featured Posts', 'wp-cinquante-et-un' ),
-					'aria-label' => __( 'Featured Posts', 'wp-cinquante-et-un' ),
+					'label'      => __( 'Featured Posts', 'collective-la-cabane' ),
+					'aria-label' => __( 'Featured Posts', 'collective-la-cabane' ),
 					'type'       => 'tab',
 				),
 				array(
 					'key'        => 'field_' . $key . '_hero_featured_posts',
-					'label'      => __( 'Featured Posts', 'wp-cinquante-et-un' ),
+					'label'      => __( 'Featured Posts', 'collective-la-cabane' ),
 					'name'       => 'featured_posts',
-					'aria-label' => __( 'Featured Posts', 'wp-cinquante-et-un' ),
+					'aria-label' => __( 'Featured Posts', 'collective-la-cabane' ),
 					'type'       => 'group',
 					'layout'     => 'block',
 					'sub_fields' => array(
 						array(
 							'key'           => 'field_' . $key . '_hero_featured_posts_posts',
-							'label'         => __( 'Posts', 'wp-cinquante-et-un' ),
+							'label'         => __( 'Posts', 'collective-la-cabane' ),
 							'name'          => 'posts',
-							'aria-label'    => __( 'Posts', 'wp-cinquante-et-un' ),
+							'aria-label'    => __( 'Posts', 'collective-la-cabane' ),
 							'type'          => 'relationship',
 							'post_type'     => 'post',
 							'multiple'      => true,

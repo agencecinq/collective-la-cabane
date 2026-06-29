@@ -4,7 +4,7 @@
  *
  * Helpers are auto-loaded via composer.json "files" directive.
  *
- * @package WPCinquanteEtUn
+ * @package CollectiveLaCabane
  * @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  */
 
@@ -53,83 +53,36 @@ function html_class( string $c = '' ): string {
 
 
 /**
- * Get the destination languages for the Weglot plugin.
+ * List webfonts used by the theme.
  *
- * @param array $args
- *   - class: string
- *   - id: string
- *   - show_flags: bool
- *   - show_names: bool
- *   - name_format: string
- *   - include_original: bool
- * @return array
+ * Returns an associative array of handle suffix => stylesheet URL.
+ * Empty by default in the starter; fill per project (Google Fonts, Typekit, etc.).
+ *
+ * @return array<string, string>
  */
-function cinq_custom_language_selector( array $args = array() ): array {
+function get_webfonts(): array {
+	$webfonts = array(
+		'google-fonts' => 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Shantell+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap',
+	);
 
-	if ( ! function_exists( 'weglot_get_current_language' ) ) {
+	/**
+	 * Filter theme webfont stylesheets.
+	 *
+	 * @param array<string, string> $webfonts Handle suffix => URL.
+	 */
+	return apply_filters( 'cinq_webfonts', $webfonts );
+}
+
+
+/**
+ * Return the Vite build manifest.
+ *
+ * @return array<string, array<string, mixed>>
+ */
+function get_theme_manifest(): array {
+	if ( ! class_exists( '\CollectiveLaCabane\Vite' ) ) {
 		return array();
 	}
 
-	$defaults = array(
-		'class'            => 'weglot-custom-select',
-		'id'               => 'weglot-language-selector',
-		'show_flags'       => false,
-		'show_names'       => true,
-		'name_format'      => 'local', // 'local', 'english', 'code'
-		'include_original' => true,
-	);
-
-	$args = wp_parse_args( $args, $defaults );
-
-	$current_language    = weglot_get_current_language();
-	$service             = weglot_get_service( 'Language_Service_Weglot' );
-	$request_url_service = weglot_get_request_url_service();
-	$languages           = $service->get_original_and_destination_languages(
-		$request_url_service->is_allowed_private()
-	);
-
-	$original_language = $service->get_original_language();
-
-	if ( empty( $languages ) ) {
-		return array();
-	}
-
-	$options = array();
-
-	foreach ( $languages as $language ) {
-		if ( ! $args['include_original'] &&
-			$language->getInternalCode() === $original_language->getInternalCode() ) {
-			continue;
-		}
-
-		$language_url = $request_url_service->get_weglot_url()->getForLanguage( $language, true );
-
-		if ( ! $language_url ) {
-			continue;
-		}
-
-		$display_name = '';
-		switch ( $args['name_format'] ) {
-			case 'english':
-				$display_name = $language->getEnglishName();
-				break;
-			case 'code':
-				$display_name = strtoupper( $language->getExternalCode() );
-				break;
-			case 'local':
-			default:
-				$display_name = $language->getLocalName();
-				break;
-		}
-
-		$options[] = array(
-			'code'          => $language->getInternalCode(),
-			'external_code' => $language->getExternalCode(),
-			'name'          => $display_name,
-			'url'           => $language_url,
-			'current'    => $language->getInternalCode() === $current_language,
-		);
-	}
-
-	return $options;
+	return \CollectiveLaCabane\Vite::get_manifest();
 }

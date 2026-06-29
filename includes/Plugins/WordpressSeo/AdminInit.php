@@ -2,13 +2,13 @@
 /**
  * Admin Init
  *
- * @package WPCinquanteEtUn
- * @subpackage WPCinquanteEtUn/Plugins/Yoast
+ * @package CollectiveLaCabane
+ * @subpackage CollectiveLaCabane/Plugins/Yoast
  */
 
-namespace WPCinquanteEtUn\Plugins\WordpressSeo;
+namespace CollectiveLaCabane\Plugins\WordpressSeo;
 
-use WPCinquanteEtUn\Service;
+use CollectiveLaCabane\Service;
 use WP_Post;
 
 /**

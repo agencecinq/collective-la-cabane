@@ -2,18 +2,18 @@
 /**
  * Vite
  *
- * @package WPCinquanteEtUn
+ * @package CollectiveLaCabane
  * @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  */
 
-namespace WPCinquanteEtUn;
+namespace CollectiveLaCabane;
 
 use Exception;
 
 /**
  * Vite
  *
- * @package WPCinquanteEtUn
+ * @package CollectiveLaCabane
  */
 class Vite implements Service {
 
@@ -100,7 +100,7 @@ class Vite implements Service {
 		$manifest_path = static::build_path() . '/.vite/manifest.json';
 
 		if ( ! file_exists( $manifest_path ) ) {
-			throw new Exception( esc_html( __( 'No Vite Manifest exists. Should hot server be running?', 'wp-cinquante-et-un' ) ) );
+			throw new Exception( esc_html( __( 'No Vite Manifest exists. Should hot server be running?', 'collective-la-cabane' ) ) );
 		}
 
 		// Store our manifest contents.
@@ -145,10 +145,35 @@ class Vite implements Service {
 
 		if ( ! array_key_exists( $asset, static::$manifest ) ) {
 			/* translators: %s: asset path */
-			throw new Exception( esc_html( sprintf( __( 'Unknown Vite build asset: %s', 'wp-cinquante-et-un' ), $asset ) ) );
+			throw new Exception( esc_html( sprintf( __( 'Unknown Vite build asset: %s', 'collective-la-cabane' ), $asset ) ) );
 		}
 
 		return implode( '/', array( get_stylesheet_directory_uri(), static::$build_path, static::$manifest[ $asset ]['file'] ) );
+	}
+
+	/**
+	 * Return the Vite manifest (production build only).
+	 *
+	 * @return array<string, array<string, mixed>>
+	 */
+	public static function get_manifest(): array {
+		if ( is_admin() || wp_doing_ajax() || wp_is_json_request() ) {
+			return array();
+		}
+
+		if ( static::$is_hot ) {
+			return array();
+		}
+
+		if ( empty( static::$manifest ) ) {
+			try {
+				static::boot( null, false );
+			} catch ( Exception $e ) {
+				return array();
+			}
+		}
+
+		return static::$manifest;
 	}
 
 	/**

@@ -2,22 +2,22 @@
 /**
  * Enqueue
  *
- * @package WPCinquanteEtUn
- * @subpackage WPCinquanteEtUn/Setup
+ * @package CollectiveLaCabane
+ * @subpackage CollectiveLaCabane/Setup
  * @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  */
 
-namespace WPCinquanteEtUn\Setup;
+namespace CollectiveLaCabane\Setup;
 
-use WPCinquanteEtUn\{ Service, Vite };
+use CollectiveLaCabane\{ Service, Vite };
 
 /**
  * Theme asset enqueue setup.
  *
  * Registers and enqueues stylesheets and scripts used by the theme.
  *
- * @package WPCinquanteEtUn
- * @subpackage WPCinquanteEtUn\Setup
+ * @package CollectiveLaCabane
+ * @subpackage CollectiveLaCabane\Setup
  */
 class Enqueue implements Service {
 
@@ -31,6 +31,8 @@ class Enqueue implements Service {
 		add_action( 'wp_enqueue_scripts', array( $this, 'dequeue_styles' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 
+		add_action( 'wp_head', array( $this, 'preconnect_webfonts' ), 1 );
+		add_action( 'wp_head', array( $this, 'preload_fonts' ), 2 );
 		add_action( 'wp_head', array( $this, 'preload_wp_scripts' ) );
 		add_action( 'wp_head', array( $this, 'preload_wp_styles' ) );
 	}
@@ -47,9 +49,15 @@ class Enqueue implements Service {
 	public function enqueue_styles(): void {
 		$deps = array();
 
-		// Google Fonts.
-		wp_register_style( 'google-fonts-montserrat', '//fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap', array(), null );
-		$deps[] = 'google-fonts-montserrat';
+		foreach ( get_webfonts() as $name => $url ) {
+			if ( empty( $url ) ) {
+				continue;
+			}
+
+			$handle = 'font-' . sanitize_key( $name );
+			wp_register_style( $handle, $url, array(), null );
+			$deps[] = $handle;
+		}
 
 		// register theme-style-css.
 		$filename = Vite::asset( 'src/stylesheets/styles.css' );
@@ -57,6 +65,89 @@ class Enqueue implements Service {
 		// enqueue theme-style-css into our head.
 		wp_enqueue_style( get_theme_text_domain() . '-main', $filename, $deps, null );
 		wp_enqueue_style( get_theme_text_domain() . '-style', get_stylesheet_uri(), array( get_theme_text_domain() . '-main' ), null );
+	}
+
+
+	/**
+	 * Preconnect to third-party font hosts when webfonts are configured.
+	 *
+	 * @return void
+	 */
+	public function preconnect_webfonts(): void {
+		$urls = get_webfonts();
+
+		if ( empty( $urls ) ) {
+			return;
+		}
+
+		$hosts = array();
+
+		foreach ( $urls as $url ) {
+			if ( empty( $url ) ) {
+				continue;
+			}
+
+			$host = wp_parse_url( $url, PHP_URL_HOST );
+
+			if ( ! $host ) {
+				continue;
+			}
+
+			if ( str_contains( $host, 'fonts.googleapis.com' ) ) {
+				$hosts['https://fonts.googleapis.com'] = false;
+				$hosts['https://fonts.gstatic.com']    = true;
+			}
+		}
+
+		foreach ( $hosts as $href => $crossorigin ) {
+			if ( $crossorigin ) {
+				printf(
+					'<link rel="preconnect" href="%s" crossorigin>',
+					esc_url( $href )
+				);
+				continue;
+			}
+
+			printf(
+				'<link rel="preconnect" href="%s">',
+				esc_url( $href )
+			);
+		}
+	}
+
+
+	/**
+	 * Preload self-hosted fonts from the Vite manifest.
+	 *
+	 * @return void
+	 */
+	public function preload_fonts(): void {
+		$allowed_extensions = array( 'woff2', 'woff', 'ttf', 'otf' );
+
+		foreach ( get_theme_manifest() as $entry ) {
+			if ( ! is_array( $entry ) || empty( $entry['file'] ) ) {
+				continue;
+			}
+
+			$extension = strtolower( pathinfo( $entry['file'], PATHINFO_EXTENSION ) );
+
+			if ( ! in_array( $extension, $allowed_extensions, true ) ) {
+				continue;
+			}
+
+			$href = trailingslashit( get_stylesheet_directory_uri() ) . 'dist/' . ltrim( $entry['file'], '/' );
+			$type = match ( $extension ) {
+				'woff2' => 'font/woff2',
+				'woff'  => 'font/woff',
+				default => 'font/' . $extension,
+			};
+
+			printf(
+				'<link rel="preload" as="font" href="%s" type="%s" crossorigin>',
+				esc_url( $href ),
+				esc_attr( $type )
+			);
+		}
 	}
 
 

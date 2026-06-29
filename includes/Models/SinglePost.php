@@ -3,10 +3,10 @@
  * Single Post
  *
  * @package WordPress
- * @subpackage WPCinquanteEtUn/Models
+ * @subpackage CollectiveLaCabane/Models
  */
 
-namespace WPCinquanteEtUn\Models;
+namespace CollectiveLaCabane\Models;
 
 use Timber\{ Timber, Post, PostCollectionInterface };
 
@@ -16,7 +16,7 @@ use Timber\{ Timber, Post, PostCollectionInterface };
  * Custom model for single post pages.
  *
  * @package WordPress
- * @subpackage WPCinquanteEtUn/Models
+ * @subpackage CollectiveLaCabane/Models
  */
 class SinglePost extends Post {
 

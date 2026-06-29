@@ -1,8 +1,8 @@
 <?php
 /**
- * WP CINQ functions and definitions
+ * Collective La Cabane functions and definitions
  *
- * @package WPCinquanteEtUn
+ * @package CollectiveLaCabane
  * @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  */
 
@@ -16,4 +16,4 @@ Timber::init();
 Timber::$locations = array( 'views', 'public' );
 
 // Run the setup.
-WPCinquanteEtUn\Init::run_services();
+CollectiveLaCabane\Init::run_services();

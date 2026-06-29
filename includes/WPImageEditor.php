@@ -2,11 +2,11 @@
 /**
  * WP Image Editor
  *
- * @package WPCinquanteEtUn
+ * @package CollectiveLaCabane
  * @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  */
 
-namespace WPCinquanteEtUn;
+namespace CollectiveLaCabane;
 
 /**
  * WP Image editor

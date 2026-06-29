@@ -4,21 +4,21 @@
  *
  * Handles loading and redirecting template-related functionality.
  *
- * @package WPCinquanteEtUn
- * @subpackage WPCinquanteEtUn/Template
+ * @package CollectiveLaCabane
+ * @subpackage CollectiveLaCabane/Template
  * @see https://developer.wordpress.org/reference/hooks/template_redirect/
  * @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  */
 
-namespace WPCinquanteEtUn\Template;
+namespace CollectiveLaCabane\Template;
 
-use WPCinquanteEtUn\Service;
+use CollectiveLaCabane\Service;
 
 /**
  * Handles loading and redirecting template-related functionality.
  *
  * @package WordPress
- * @subpackage WPCinquanteEtUn
+ * @subpackage CollectiveLaCabane
  */
 class Loader implements Service {
 

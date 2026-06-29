@@ -3,12 +3,12 @@
  * ACF layout: AccordionGroup
  *
  * @package WordPress
- * @subpackage WPCinquanteEtUn/Plugins/ACF/IncludeFields/Layouts
+ * @subpackage CollectiveLaCabane/Plugins/ACF/IncludeFields/Layouts
  */
 
-namespace WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts;
+namespace CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts;
 
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\AcfFieldHelpers;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\AcfFieldHelpers;
 
 /**
  * AccordionGroup block layout.
@@ -25,90 +25,90 @@ class AccordionGroup {
 		return array(
 			'key'        => 'layout_' . $key . '_accordion_group',
 			'name'       => 'accordion_group',
-			'label'      => __( 'Accordion Group', 'wp-cinquante-et-un' ),
+			'label'      => __( 'Accordion Group', 'collective-la-cabane' ),
 			'display'    => 'block',
 			'sub_fields' => array(
 				...AcfFieldHelpers::settings( $key . '_accordion_group' ),
 				AcfFieldHelpers::radius( $key . '_accordion_group' ),
 				array(
 					'key'        => 'field_' . $key . '_accordion_group_tab_content',
-					'label'      => __( 'Content', 'wp-cinquante-et-un' ),
-					'aria-label' => __( 'Content', 'wp-cinquante-et-un' ),
+					'label'      => __( 'Content', 'collective-la-cabane' ),
+					'aria-label' => __( 'Content', 'collective-la-cabane' ),
 					'type'       => 'tab',
 				),
 				array(
 					'key'        => 'field_' . $key . '_accordion_group_content',
-					'label'      => __( 'Content', 'wp-cinquante-et-un' ),
+					'label'      => __( 'Content', 'collective-la-cabane' ),
 					'name'       => 'content',
-					'aria-label' => __( 'Content', 'wp-cinquante-et-un' ),
+					'aria-label' => __( 'Content', 'collective-la-cabane' ),
 					'type'       => 'group',
 					'layout'     => 'block',
 					'sub_fields' => array(
 						array(
 							'key'           => 'field_' . $key . '_accordion_group_content_overline',
-							'label'         => __( 'Overline', 'wp-cinquante-et-un' ),
+							'label'         => __( 'Overline', 'collective-la-cabane' ),
 							'name'          => 'overline',
-							'aria-label'    => __( 'Overline', 'wp-cinquante-et-un' ),
+							'aria-label'    => __( 'Overline', 'collective-la-cabane' ),
 							'type'          => 'text',
-							'placeholder'   => __( 'Overline of the block', 'wp-cinquante-et-un' ),
-							'instructions'  => __( 'Optional text shown above the main title.', 'wp-cinquante-et-un' ),
+							'placeholder'   => __( 'Overline of the block', 'collective-la-cabane' ),
+							'instructions'  => __( 'Optional text shown above the main title.', 'collective-la-cabane' ),
 							'default_value' => '',
 						),
 						array(
 							'key'           => 'field_' . $key . '_accordion_group_content_title',
-							'label'         => __( 'Title', 'wp-cinquante-et-un' ),
+							'label'         => __( 'Title', 'collective-la-cabane' ),
 							'name'          => 'title',
-							'aria-label'    => __( 'Title', 'wp-cinquante-et-un' ),
+							'aria-label'    => __( 'Title', 'collective-la-cabane' ),
 							'type'          => 'text',
-							'placeholder'   => __( 'Title of the block', 'wp-cinquante-et-un' ),
+							'placeholder'   => __( 'Title of the block', 'collective-la-cabane' ),
 							'default_value' => '',
 						),
 						array(
 							'key'        => 'field_' . $key . '_accordion_group_content_contact',
-							'label'      => __( 'Contact', 'wp-cinquante-et-un' ),
+							'label'      => __( 'Contact', 'collective-la-cabane' ),
 							'name'       => 'contact',
-							'aria-label' => __( 'Contact', 'wp-cinquante-et-un' ),
+							'aria-label' => __( 'Contact', 'collective-la-cabane' ),
 							'type'       => 'group',
 							'layout'     => 'block',
 							'sub_fields' => array(
 
 								array(
 									'key'           => 'field_' . $key . '_accordion_group_content_contact_image',
-									'label'         => __( 'Image', 'wp-cinquante-et-un' ),
+									'label'         => __( 'Image', 'collective-la-cabane' ),
 									'name'          => 'image',
-									'aria-label'    => __( 'Image', 'wp-cinquante-et-un' ),
-									'instructions'  => __( 'Select or upload an image.', 'wp-cinquante-et-un' ),
+									'aria-label'    => __( 'Image', 'collective-la-cabane' ),
+									'instructions'  => __( 'Select or upload an image.', 'collective-la-cabane' ),
 									'type'          => 'image',
 									'return_format' => 'id',
 								),
 								array(
 									'key'           => 'field_' . $key . '_accordion_group_content_contact_title',
-									'label'         => __( 'Title', 'wp-cinquante-et-un' ),
+									'label'         => __( 'Title', 'collective-la-cabane' ),
 									'name'          => 'title',
-									'aria-label'    => __( 'Title', 'wp-cinquante-et-un' ),
+									'aria-label'    => __( 'Title', 'collective-la-cabane' ),
 									'type'          => 'text',
-									'placeholder'   => __( 'Title of the contact', 'wp-cinquante-et-un' ),
-									'instructions'  => __( 'Contact name or title.', 'wp-cinquante-et-un' ),
+									'placeholder'   => __( 'Title of the contact', 'collective-la-cabane' ),
+									'instructions'  => __( 'Contact name or title.', 'collective-la-cabane' ),
 									'default_value' => '',
 								),
 								array(
 									'key'           => 'field_' . $key . '_accordion_group_content_contact_text',
-									'label'         => __( 'Text', 'wp-cinquante-et-un' ),
+									'label'         => __( 'Text', 'collective-la-cabane' ),
 									'name'          => 'text',
-									'aria-label'    => __( 'Text', 'wp-cinquante-et-un' ),
-									'instructions'  => __( 'Short description or bio.', 'wp-cinquante-et-un' ),
+									'aria-label'    => __( 'Text', 'collective-la-cabane' ),
+									'instructions'  => __( 'Short description or bio.', 'collective-la-cabane' ),
 									'default_value' => '',
-									'placeholder'   => __( 'Text of the contact', 'wp-cinquante-et-un' ),
+									'placeholder'   => __( 'Text of the contact', 'collective-la-cabane' ),
 									'type'          => 'textarea',
 									'rows'          => 2,
 								),
 								array(
 									'key'          => 'field_' . $key . '_accordion_group_content_contact_link',
-									'label'        => __( 'Link', 'wp-cinquante-et-un' ),
+									'label'        => __( 'Link', 'collective-la-cabane' ),
 									'name'         => 'link',
-									'aria-label'   => __( 'Link', 'wp-cinquante-et-un' ),
+									'aria-label'   => __( 'Link', 'collective-la-cabane' ),
 									'type'         => 'link',
-									'instructions' => __( 'Enter the link URL.', 'wp-cinquante-et-un' ),
+									'instructions' => __( 'Enter the link URL.', 'collective-la-cabane' ),
 								),
 							),
 						),
@@ -116,37 +116,37 @@ class AccordionGroup {
 				),
 				array(
 					'key'        => 'field_' . $key . '_accordion_group_tab_accordions',
-					'label'      => __( 'Accordions', 'wp-cinquante-et-un' ),
-					'aria-label' => __( 'Accordions', 'wp-cinquante-et-un' ),
+					'label'      => __( 'Accordions', 'collective-la-cabane' ),
+					'aria-label' => __( 'Accordions', 'collective-la-cabane' ),
 					'type'       => 'tab',
 				),
 				array(
 					'key'          => 'field_' . $key . '_accordion_group_accordions',
-					'label'        => __( 'Accordions', 'wp-cinquante-et-un' ),
+					'label'        => __( 'Accordions', 'collective-la-cabane' ),
 					'name'         => 'accordions',
-					'aria-label'   => __( 'Accordions', 'wp-cinquante-et-un' ),
+					'aria-label'   => __( 'Accordions', 'collective-la-cabane' ),
 					'type'         => 'repeater',
 					'layout'       => 'block',
-					'button_label' => __( 'Add Accordion', 'wp-cinquante-et-un' ),
+					'button_label' => __( 'Add Accordion', 'collective-la-cabane' ),
 					'sub_fields'   => array(
 						array(
 							'key'           => 'field_' . $key . '_accordion_group_accordions_header',
-							'label'         => __( 'Header', 'wp-cinquante-et-un' ),
+							'label'         => __( 'Header', 'collective-la-cabane' ),
 							'name'          => 'header',
-							'aria-label'    => __( 'Header', 'wp-cinquante-et-un' ),
+							'aria-label'    => __( 'Header', 'collective-la-cabane' ),
 							'type'          => 'text',
-							'placeholder'   => __( 'Enter the title of the accordion', 'wp-cinquante-et-un' ),
+							'placeholder'   => __( 'Enter the title of the accordion', 'collective-la-cabane' ),
 							'default_value' => '',
 						),
 						array(
 							'key'           => 'field_' . $key . '_accordion_group_accordions_content',
-							'label'         => __( 'Content', 'wp-cinquante-et-un' ),
+							'label'         => __( 'Content', 'collective-la-cabane' ),
 							'name'          => 'content',
-							'aria-label'    => __( 'Content', 'wp-cinquante-et-un' ),
+							'aria-label'    => __( 'Content', 'collective-la-cabane' ),
 							'type'          => 'textarea',
 							'new_lines'     => 'br',
 							'rows'          => 4,
-							'placeholder'   => __( 'Enter the content of the accordion', 'wp-cinquante-et-un' ),
+							'placeholder'   => __( 'Enter the content of the accordion', 'collective-la-cabane' ),
 							'default_value' => '',
 						),
 					),

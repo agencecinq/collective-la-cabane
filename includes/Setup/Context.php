@@ -2,16 +2,16 @@
 /**
  * Context
  *
- * @package WPCinquanteEtUn
- * @subpackage WPCinquanteEtUn/Setup
+ * @package CollectiveLaCabane
+ * @subpackage CollectiveLaCabane/Setup
  * @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  */
 
-namespace WPCinquanteEtUn\Setup;
+namespace CollectiveLaCabane\Setup;
 
-use WPCinquanteEtUn\Service;
+use CollectiveLaCabane\Service;
 use Timber\{Timber, Site };
-use WPCinquanteEtUn\Models\{ CategoryArchive, Page, Home, SinglePost };
+use CollectiveLaCabane\Models\{ CategoryArchive, Page, Home, SinglePost };
 use WP_Post;
 
 /**
@@ -19,7 +19,7 @@ use WP_Post;
  *
  * Adds custom data to the global context.
  *
- * @package WPCinquanteEtUn
+ * @package CollectiveLaCabane
  */
 class Context extends Site implements Service {
 
@@ -87,7 +87,6 @@ class Context extends Site implements Service {
 		$context['home_url']           = home_url( '/' );
 
 		$context['theme'] = get_field( 'theme', 'option' );
-		$context['menus'] = get_field( 'menus', 'option' );
 
 		return $context;
 	}

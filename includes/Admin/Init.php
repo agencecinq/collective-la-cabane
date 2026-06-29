@@ -4,20 +4,20 @@
  *
  * Initializes and manages admin-specific functionality for the WP_CINQ theme.
  *
- * @package WPCinquanteEtUn
- * @subpackage WPCinquanteEtUn/Admin
+ * @package CollectiveLaCabane
+ * @subpackage CollectiveLaCabane/Admin
  * @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  */
 
-namespace WPCinquanteEtUn\Admin;
+namespace CollectiveLaCabane\Admin;
 
-use WPCinquanteEtUn\Service;
+use CollectiveLaCabane\Service;
 
 /**
  * Init
  *
  * @package WordPress
- * @subpackage WPCinquanteEtUn/Admin
+ * @subpackage CollectiveLaCabane/Admin
  */
 class Init implements Service {
 

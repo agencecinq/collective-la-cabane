@@ -3,12 +3,12 @@
  * ACF layout: Gallery
  *
  * @package WordPress
- * @subpackage WPCinquanteEtUn/Plugins/ACF/IncludeFields/Layouts
+ * @subpackage CollectiveLaCabane/Plugins/ACF/IncludeFields/Layouts
  */
 
-namespace WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts;
+namespace CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts;
 
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\AcfFieldHelpers;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\AcfFieldHelpers;
 
 /**
  * Gallery block layout.
@@ -25,17 +25,17 @@ class Gallery {
 		return array(
 			'key'        => 'layout_' . $key . '_gallery',
 			'name'       => 'gallery',
-			'label'      => __( 'Gallery', 'wp-cinquante-et-un' ),
+			'label'      => __( 'Gallery', 'collective-la-cabane' ),
 			'display'    => 'block',
 			'sub_fields' => array(
 				...AcfFieldHelpers::settings( $key . '_gallery' ),
 				array(
 					'key'           => 'field_' . $key . '_gallery_images_per_row',
-					'label'         => __( 'Images per row', 'wp-cinquante-et-un' ),
+					'label'         => __( 'Images per row', 'collective-la-cabane' ),
 					'name'          => 'images_per_row',
-					'aria-label'    => __( 'Images per row', 'wp-cinquante-et-un' ),
+					'aria-label'    => __( 'Images per row', 'collective-la-cabane' ),
 					'type'          => 'number',
-					'instructions'  => __( 'Number of images per row on desktop.', 'wp-cinquante-et-un' ),
+					'instructions'  => __( 'Number of images per row on desktop.', 'collective-la-cabane' ),
 					'default_value' => 4,
 					'min'           => 1,
 					'max'           => 12,
@@ -46,44 +46,44 @@ class Gallery {
 				),
 				array(
 					'key'           => 'field_' . $key . '_gallery_marquee',
-					'label'         => __( 'Enable marquee mode', 'wp-cinquante-et-un' ),
+					'label'         => __( 'Enable marquee mode', 'collective-la-cabane' ),
 					'name'          => 'marquee',
-					'aria-label'    => __( 'Enable marquee mode', 'wp-cinquante-et-un' ),
+					'aria-label'    => __( 'Enable marquee mode', 'collective-la-cabane' ),
 					'type'          => 'true_false',
 					'default_value' => 0,
-					'message'       => __( 'Display images in a horizontal scrolling row instead of a fixed grid.', 'wp-cinquante-et-un' ),
+					'message'       => __( 'Display images in a horizontal scrolling row instead of a fixed grid.', 'collective-la-cabane' ),
 					'wrapper'       => array(
 						'width' => 6 * 100 / 12,
 					),
 				),
 				array(
 					'key'        => 'field_' . $key . '_gallery_tab_content',
-					'label'      => __( 'Content', 'wp-cinquante-et-un' ),
-					'aria-label' => __( 'Content', 'wp-cinquante-et-un' ),
+					'label'      => __( 'Content', 'collective-la-cabane' ),
+					'aria-label' => __( 'Content', 'collective-la-cabane' ),
 					'type'       => 'tab',
 				),
 				array(
 					'key'        => 'field_' . $key . '_gallery_content',
-					'label'      => __( 'Content', 'wp-cinquante-et-un' ),
+					'label'      => __( 'Content', 'collective-la-cabane' ),
 					'name'       => 'content',
-					'aria-label' => __( 'Content', 'wp-cinquante-et-un' ),
+					'aria-label' => __( 'Content', 'collective-la-cabane' ),
 					'type'       => 'group',
 					'layout'     => 'block',
 					'sub_fields' => array(
 						array(
 							'key'           => 'field_' . $key . '_gallery_content_title',
-							'label'         => __( 'Title', 'wp-cinquante-et-un' ),
+							'label'         => __( 'Title', 'collective-la-cabane' ),
 							'name'          => 'title',
-							'aria-label'    => __( 'Title', 'wp-cinquante-et-un' ),
+							'aria-label'    => __( 'Title', 'collective-la-cabane' ),
 							'type'          => 'text',
-							'placeholder'   => __( 'Enter the title of the block', 'wp-cinquante-et-un' ),
+							'placeholder'   => __( 'Enter the title of the block', 'collective-la-cabane' ),
 							'default_value' => '',
 						),
 						array(
 							'key'        => 'field_' . $key . '_gallery_content_gallery',
-							'label'      => __( 'Gallery', 'wp-cinquante-et-un' ),
+							'label'      => __( 'Gallery', 'collective-la-cabane' ),
 							'name'       => 'gallery',
-							'aria-label' => __( 'Gallery', 'wp-cinquante-et-un' ),
+							'aria-label' => __( 'Gallery', 'collective-la-cabane' ),
 							'type'       => 'gallery',
 						),
 					),

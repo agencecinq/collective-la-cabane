@@ -2,17 +2,17 @@
 /**
  * Twig
  *
- * @package WPCinquanteEtUn
- * @subpackage WPCinquanteEtUn/Setup
+ * @package CollectiveLaCabane
+ * @subpackage CollectiveLaCabane/Setup
  * @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  */
 
-namespace WPCinquanteEtUn\Setup;
+namespace CollectiveLaCabane\Setup;
 
 use Twig\Extra\Html\{ HtmlExtension };
 use Twig\Extra\Intl\{ IntlExtension };
 use Twig\{ TwigFunction };
-use WPCinquanteEtUn\{ Service, Vite };
+use CollectiveLaCabane\{ Service, Vite };
 
 /**
  * Twig
@@ -173,17 +173,6 @@ class Twig implements Service {
 				'get_search_query',
 				function () {
 					return get_search_query();
-				}
-			)
-		);
-
-		$twig->addFunction(
-			new TwigFunction(
-				'get_language_selector',
-				function () {
-					if ( function_exists( 'cinq_custom_language_selector' ) ) {
-						return cinq_custom_language_selector();
-					}
 				}
 			)
 		);

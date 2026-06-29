@@ -2,13 +2,13 @@
 /**
  * ACF Format Value
  *
- * @package WPCinquanteEtUn
- * @subpackage WPCinquanteEtUn/Plugins/ACF
+ * @package CollectiveLaCabane
+ * @subpackage CollectiveLaCabane/Plugins/ACF
  */
 
-namespace WPCinquanteEtUn\Plugins\ACF;
+namespace CollectiveLaCabane\Plugins\ACF;
 
-use WPCinquanteEtUn\Service;
+use CollectiveLaCabane\Service;
 use Timber\Timber;
 
 /**

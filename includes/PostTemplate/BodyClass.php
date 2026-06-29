@@ -4,23 +4,23 @@
  *
  * Addd custom body classes to the current post or page.
  *
- * @package WPCinquanteEtUn
- * @subpackage WPCinquanteEtUn/PostTemplate
+ * @package CollectiveLaCabane
+ * @subpackage CollectiveLaCabane/PostTemplate
  * @see https://developer.wordpress.org/reference/hooks/body_class/
  * @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  */
 
-namespace WPCinquanteEtUn\PostTemplate;
+namespace CollectiveLaCabane\PostTemplate;
 
-use WPCinquanteEtUn\Service;
+use CollectiveLaCabane\Service;
 
 /**
  * BodyClass
  *
  * @see https://developer.wordpress.org/reference/hooks/body_class/
  *
- * @package WPCinquanteEtUn
- * @subpackage WPCinquanteEtUn/PostTemplate
+ * @package CollectiveLaCabane
+ * @subpackage CollectiveLaCabane/PostTemplate
  */
 class BodyClass implements Service {
 

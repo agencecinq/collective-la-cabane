@@ -5,33 +5,33 @@
  * Registers ACF field group includes for blocks.
  *
  * @package WordPress
- * @subpackage WPCinquanteEtUn/Plugins/ACF/IncludeFields
+ * @subpackage CollectiveLaCabane/Plugins/ACF/IncludeFields
  */
 
-namespace WPCinquanteEtUn\Plugins\ACF\IncludeFields;
+namespace CollectiveLaCabane\Plugins\ACF\IncludeFields;
 
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\AccordionGroup;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\ChildPages;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\ChildPagesByParent;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\Columns;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\Contact;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\Form;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\Gallery;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\Grid;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\Hero;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\KeyFigures;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\LatestPosts;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\Marquee;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\MediaText;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\MultiColumn;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\PageIntroduction;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\Presentation;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\Process;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\Push;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\Styleguide;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\Support;
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts\Team;
-use WPCinquanteEtUn\Service;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\AccordionGroup;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\ChildPages;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\ChildPagesByParent;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Columns;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Contact;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Form;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Gallery;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Grid;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Hero;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\KeyFigures;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\LatestPosts;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Marquee;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\MediaText;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\MultiColumn;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\PageIntroduction;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Presentation;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Process;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Push;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Styleguide;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Support;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Team;
+use CollectiveLaCabane\Service;
 
 /**
  * Blocks Fields
@@ -100,13 +100,13 @@ class BlocksFields implements Service {
 		$fields = array(
 			array(
 				'key'          => 'field_' . $key,
-				'label'        => __( 'Blocks', 'wp-cinquante-et-un' ),
+				'label'        => __( 'Blocks', 'collective-la-cabane' ),
 				'name'         => 'blocks',
-				'aria-label'   => __( 'Blocks', 'wp-cinquante-et-un' ),
+				'aria-label'   => __( 'Blocks', 'collective-la-cabane' ),
 				'type'         => 'flexible_content',
-				'instructions' => __( 'Add and arrange blocks to build the page content.', 'wp-cinquante-et-un' ),
+				'instructions' => __( 'Add and arrange blocks to build the page content.', 'collective-la-cabane' ),
 				'layouts'      => AcfFieldHelpers::get_layouts_from( $key, self::$layouts ),
-				'button_label' => __( 'Add Block', 'wp-cinquante-et-un' ),
+				'button_label' => __( 'Add Block', 'collective-la-cabane' ),
 			),
 		);
 
@@ -114,7 +114,7 @@ class BlocksFields implements Service {
 			acf_add_local_field_group(
 				array(
 					'key'        => 'group_' . $key,
-					'title'      => __( 'Blocks Fields', 'wp-cinquante-et-un' ),
+					'title'      => __( 'Blocks Fields', 'collective-la-cabane' ),
 					'fields'     => $fields,
 					'location'   => $location,
 					'menu_order' => 1,

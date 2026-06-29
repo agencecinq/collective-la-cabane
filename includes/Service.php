@@ -2,10 +2,10 @@
 /**
  * Service contract for theme bootstrap.
  *
- * @package WPCinquanteEtUn
+ * @package CollectiveLaCabane
  */
 
-namespace WPCinquanteEtUn;
+namespace CollectiveLaCabane;
 
 /**
  * Service

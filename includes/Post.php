@@ -2,13 +2,13 @@
 /**
  * Post
  *
- * @package WPCinquanteEtUn
- * @subpackage WPCinquanteEtUn/Post
+ * @package CollectiveLaCabane
+ * @subpackage CollectiveLaCabane/Post
  */
 
-namespace WPCinquanteEtUn;
+namespace CollectiveLaCabane;
 
-use WPCinquanteEtUn\Service;
+use CollectiveLaCabane\Service;
 
 /**
  * Post class

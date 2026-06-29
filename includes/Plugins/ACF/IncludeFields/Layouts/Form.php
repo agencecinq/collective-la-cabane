@@ -3,12 +3,12 @@
  * ACF layout: Form
  *
  * @package WordPress
- * @subpackage WPCinquanteEtUn/Plugins/ACF/IncludeFields/Layouts
+ * @subpackage CollectiveLaCabane/Plugins/ACF/IncludeFields/Layouts
  */
 
-namespace WPCinquanteEtUn\Plugins\ACF\IncludeFields\Layouts;
+namespace CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts;
 
-use WPCinquanteEtUn\Plugins\ACF\IncludeFields\AcfFieldHelpers;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\AcfFieldHelpers;
 
 /**
  * Form block layout.
@@ -25,30 +25,30 @@ class Form {
 		return array(
 			'key'        => 'layout_' . $key . '_form',
 			'name'       => 'form',
-			'label'      => __( 'Form', 'wp-cinquante-et-un' ),
+			'label'      => __( 'Form', 'collective-la-cabane' ),
 			'display'    => 'block',
 			'max'        => 1,
 			'sub_fields' => array(
 				...AcfFieldHelpers::settings( $key . '_form' ),
 				array(
 					'key'        => 'field_' . $key . '_form_tab_content',
-					'label'      => __( 'Content', 'wp-cinquante-et-un' ),
-					'aria-label' => __( 'Content', 'wp-cinquante-et-un' ),
+					'label'      => __( 'Content', 'collective-la-cabane' ),
+					'aria-label' => __( 'Content', 'collective-la-cabane' ),
 					'type'       => 'tab',
 				),
 				array(
 					'key'        => 'field_' . $key . '_form_content',
-					'label'      => __( 'Content', 'wp-cinquante-et-un' ),
+					'label'      => __( 'Content', 'collective-la-cabane' ),
 					'name'       => 'content',
-					'aria-label' => __( 'Content', 'wp-cinquante-et-un' ),
+					'aria-label' => __( 'Content', 'collective-la-cabane' ),
 					'type'       => 'group',
 					'layout'     => 'block',
 					'sub_fields' => array(
 						array(
 							'key'           => 'field_' . $key . '_form_content_form',
-							'label'         => __( 'Form', 'wp-cinquante-et-un' ),
+							'label'         => __( 'Form', 'collective-la-cabane' ),
 							'name'          => 'form',
-							'aria-label'    => __( 'Form', 'wp-cinquante-et-un' ),
+							'aria-label'    => __( 'Form', 'collective-la-cabane' ),
 							'type'          => 'post_object',
 							'post_type'     => 'wpcf7_contact_form',
 							'return_format' => 'id',

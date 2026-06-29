@@ -5,7 +5,7 @@
  * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
  *
  * @package WordPress
- * @subpackage WPCinquanteEtUn
+ * @subpackage CollectiveLaCabane
  * @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  */
 
@@ -14,8 +14,8 @@ use Timber\{ Timber };
 $templates    = array( 'pages/404.html.twig' );
 $data         = Timber::context();
 $data['post'] = array(
-	'title'   => __( 'Oups', 'wp-cinquante-et-un' ),
-	'content' => __( 'Page does not exist', 'wp-cinquante-et-un' ),
+	'title'   => __( 'Oups', 'collective-la-cabane' ),
+	'content' => __( 'Page does not exist', 'collective-la-cabane' ),
 );
 
 Timber::render( $templates, $data );

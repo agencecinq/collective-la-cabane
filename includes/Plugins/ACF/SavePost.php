@@ -2,14 +2,14 @@
 /**
  * SavePost Class
  *
- * @package WPCinquanteEtUn
- * @subpackage WPCinquanteEtUn/Plugins/ACF
+ * @package CollectiveLaCabane
+ * @subpackage CollectiveLaCabane/Plugins/ACF
  * @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  */
 
-namespace WPCinquanteEtUn\Plugins\ACF;
+namespace CollectiveLaCabane\Plugins\ACF;
 
-use WPCinquanteEtUn\Service;
+use CollectiveLaCabane\Service;
 
 /**
  * SavePost Class

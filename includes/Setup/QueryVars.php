@@ -2,15 +2,15 @@
 /**
  * Query Vars
  *
- * @package WPCinquanteEtUn
- * @subpackage WPCinquanteEtUn/Setup
+ * @package CollectiveLaCabane
+ * @subpackage CollectiveLaCabane/Setup
  * @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  */
 
-namespace WPCinquanteEtUn\Setup;
+namespace CollectiveLaCabane\Setup;
 
-use WPCinquanteEtUn\Taxonomy\PageCat;
-use WPCinquanteEtUn\Service;
+use CollectiveLaCabane\Taxonomy\PageCat;
+use CollectiveLaCabane\Service;
 use WP_Post;
 
 /**
@@ -19,7 +19,7 @@ use WP_Post;
  * Add custom query vars and rewrite rules for page_cat in page URLs.
  *
  * @package WordPress
- * @subpackage WPCinquanteEtUn/Setup
+ * @subpackage CollectiveLaCabane/Setup
  */
 class QueryVars implements Service {
 

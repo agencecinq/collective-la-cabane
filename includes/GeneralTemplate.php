@@ -2,17 +2,17 @@
 /**
  * GeneralTemplate
  *
- * @package WPCinquanteEtUn
+ * @package CollectiveLaCabane
  */
 
-namespace WPCinquanteEtUn;
+namespace CollectiveLaCabane;
 
 use Timber\Timber;
 
 /**
  * GeneralTemplate
  *
- * @package WPCinquanteEtUn
+ * @package CollectiveLaCabane
  */
 class GeneralTemplate implements Service {
 
