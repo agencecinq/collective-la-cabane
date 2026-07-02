@@ -6,9 +6,9 @@
 	{{- include( 'components/image.html.twig', { image: media.images[0], classes: [
 		media.images[1] ? 'block lg:hidden' : 'block',
 		classes | default('') | join(' ')
-	] } ) -}}
+	], loading: loading | default( 'lazy' ) } ) -}}
 	{{- include( 'components/image.html.twig', { image: media.images[1], classes: [
 		media.images[0] ? 'hidden lg:block' : 'block',
 		classes | default('') | join(' ')
-	] } ) -}}
+	], loading: loading | default( 'lazy' ) } ) -}}
 {%- endif -%}

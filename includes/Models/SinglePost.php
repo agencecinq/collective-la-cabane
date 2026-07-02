@@ -8,6 +8,7 @@
 
 namespace CollectiveLaCabane\Models;
 
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\PostFields;
 use Timber\{ Timber, Post, PostCollectionInterface };
 
 /**
@@ -19,6 +20,142 @@ use Timber\{ Timber, Post, PostCollectionInterface };
  * @subpackage CollectiveLaCabane/Models
  */
 class SinglePost extends Post {
+
+	/**
+	 * French abbreviated month labels.
+	 *
+	 * @var array<int, string>
+	 */
+	private const FRENCH_MONTHS = array(
+		1  => 'janv.',
+		2  => 'févr.',
+		3  => 'mars',
+		4  => 'avr.',
+		5  => 'mai',
+		6  => 'juin',
+		7  => 'juil.',
+		8  => 'août',
+		9  => 'sept.',
+		10 => 'oct.',
+		11 => 'nov.',
+		12 => 'déc.',
+	);
+
+	/**
+	 * Returns the general ACF group values.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function general(): array {
+		$general = get_field( PostFields::GENERAL_GROUP, $this->ID );
+
+		return is_array( $general ) ? $general : array();
+	}
+
+	/**
+	 * Returns the optional event date stored by ACF (Ymd).
+	 *
+	 * @return string|null
+	 */
+	public function event_date(): ?string {
+		$general = $this->general();
+		$date    = $general['event_date'] ?? null;
+
+		return is_string( $date ) && '' !== $date ? $date : null;
+	}
+
+	/**
+	 * Returns the day number for the date badge.
+	 *
+	 * @return string
+	 */
+	public function day(): string {
+		$date = $this->event_date();
+
+		if ( ! $date ) {
+			return '';
+		}
+
+		return wp_date( 'j', strtotime( $date ) );
+	}
+
+	/**
+	 * Returns the abbreviated month label for the date badge.
+	 *
+	 * @return string
+	 */
+	public function month(): string {
+		$date = $this->event_date();
+
+		if ( ! $date ) {
+			return '';
+		}
+
+		$month = (int) wp_date( 'n', strtotime( $date ) );
+
+		return self::FRENCH_MONTHS[ $month ] ?? '';
+	}
+
+	/**
+	 * Returns the Tailwind text color class for the date badge.
+	 *
+	 * @return string
+	 */
+	public function color(): string {
+		$general = $this->general();
+
+		return (string) ( $general['color'] ?? 'text-teal' );
+	}
+
+	/**
+	 * Returns the short text shown in listing cards.
+	 *
+	 * @return string
+	 */
+	public function text(): string {
+		$general  = $this->general();
+		$subtitle = $general['subtitle'] ?? '';
+
+		if ( is_string( $subtitle ) && '' !== $subtitle ) {
+			return $subtitle;
+		}
+
+		return $this->excerpt() ? (string) $this->excerpt() : '';
+	}
+
+	/**
+	 * Returns the Tailwind text color class for the primary category label.
+	 *
+	 * @return string
+	 */
+	public function accent_color(): string {
+		$categories = $this->categories();
+
+		if ( empty( $categories ) ) {
+			return 'text-teal';
+		}
+
+		$slug = $categories[0]->slug ?? '';
+
+		return match ( $slug ) {
+			'evenements' => 'text-teal',
+			'appels'     => 'text-sky',
+			'projets'    => 'text-gold',
+			'reflexions' => 'text-teal',
+			default      => 'text-teal',
+		};
+	}
+
+	/**
+	 * Returns the primary category name for cards.
+	 *
+	 * @return string
+	 */
+	public function primary_category_name(): string {
+		$categories = $this->categories();
+
+		return ! empty( $categories[0]->name ) ? (string) $categories[0]->name : '';
+	}
 
 	/**
 	 * Generates and returns the table of contents for a single post.

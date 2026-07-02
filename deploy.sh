@@ -101,7 +101,7 @@ FILES_TO_REMOVE=(
     "phpcs.xml"
     "deploy.sh"
     ".DS_Store"
-    ".env.example"
+    ".env.sample"
 )
 
 for file in "${FILES_TO_REMOVE[@]}"; do

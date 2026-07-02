@@ -10,6 +10,15 @@ export default defineConfig({
 		manifest: true,
 		outDir: "dist",
 		assetsDir: "src",
+		rollupOptions: {
+			output: {
+				manualChunks(id) {
+					if (id.includes("node_modules/piecesjs")) {
+						return "piecesjs";
+					}
+				},
+			},
+		},
 	},
 	plugins: [
 		tailwindcss(),

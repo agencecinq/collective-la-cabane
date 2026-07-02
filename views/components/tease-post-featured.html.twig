@@ -1,0 +1,44 @@
+{#
+ # Featured archive post card.
+ #
+ # @param SinglePost post
+ #}
+
+<a
+	href="{{ post.link }}"
+	class="border-ink bg-white text-ink shadow-brutal-md grid overflow-hidden rounded-[1.25rem] border-2 no-underline transition-transform duration-200 ease-out hover:-translate-y-0.5 lg:grid-cols-[1.1fr_0.9fr]"
+>
+	<div class="border-ink bg-cream/60 relative min-h-70 overflow-hidden border-b-2 lg:min-h-0 lg:border-r-2 lg:border-b-0">
+		{%- if post.thumbnail -%}
+			{{-
+				include(
+					'components/image.html.twig',
+					{
+						image: post.thumbnail,
+						classes: ['size-full object-cover object-center']
+					}
+				)
+			-}}
+		{%- else -%}
+			<div class="text-muted flex size-full min-h-70 items-center justify-center font-mono text-xs">
+				{{- __('Featured visual', 'collective-la-cabane') -}}
+			</div>
+		{%- endif -%}
+	</div>
+
+	<div class="p-8 lg:p-8.5">
+		{%- if post.primary_category_name -%}
+			<span class="border-ink bg-gold font-heading text-ink mb-3.5 inline-block rounded-full border-2 px-3 py-1 text-[0.8125rem] font-semibold">
+				{{- __('Featured', 'collective-la-cabane') ~ ' · ' ~ post.primary_category_name -}}
+			</span>
+		{%- endif -%}
+
+		<h2 class="font-heading mb-3 text-[clamp(1.5rem,3vw,2.125rem)] leading-tight font-bold">
+			{{- post.title -}}
+		</h2>
+
+		{%- if post.text -%}
+			<p class="text-muted m-0 text-[1.03125rem]">{{- post.text -}}</p>
+		{%- endif -%}
+	</div>
+</a>

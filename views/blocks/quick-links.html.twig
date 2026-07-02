@@ -1,25 +1,46 @@
 {#
  # Blocks: Quick links
+ #
+ # Mobile (Accueil mobile): horizontal scroll, no label, pills 14px on white.
+ # Desktop (Accueil): flex-wrap in container, "Explorer :" label, pills 15px.
  #}
 
-<section id="{{ block.id }}" class="pb-10 lg:pb-14">
-	<div class="container">
-		<div class="flex flex-wrap items-center gap-3">
-			{%- if block.content.label -%}
-				<span class="font-heading text-muted mr-1 text-base font-semibold">
-					{{- block.content.label -}}
-				</span>
-			{%- endif -%}
+<section id="{{ block.id }}" class="pt-1 pb-5.5 lg:pt-4.5 lg:pb-14">
+	<div class="scrollbar-hidden flex gap-2.25 overflow-x-auto px-5 lg:hidden">
+		{%- for item in block.content.links | default( [] ) -%}
+			{{-
+				include(
+					'components/pill.html.twig',
+					{
+						title: item.link.title,
+						url: item.link.url,
+						target: item.link.target,
+						classes: ['shrink-0', 'whitespace-nowrap']
+					}
+				)
+			-}}
+		{%- endfor -%}
+	</div>
 
-			{%- for item in block.content.links | default( [] ) -%}
-				{%- if item.link.url -%}
-					<a href="{{ item.link.url }}" class="cabane-pill" {{
-					item.link.target == '_blank' ? 'target="_blank" rel="noopener noreferrer"' : ''
-					}}>
-						{{- item.link.title -}}
-					</a>
-				{%- endif -%}
-			{%- endfor -%}
-		</div>
+	<div class="container hidden flex-wrap items-center gap-3 lg:flex">
+		{%- if block.content.label -%}
+			<span class="font-heading text-muted mr-1 shrink-0 text-base font-semibold">
+				{{- block.content.label -}}
+			</span>
+		{%- endif -%}
+
+		{%- for item in block.content.links | default( [] ) -%}
+			{{-
+				include(
+					'components/pill.html.twig',
+					{
+						title: item.link.title,
+						url: item.link.url,
+						target: item.link.target,
+						classes: ['shrink-0', 'lg:bg-transparent']
+					}
+				)
+			-}}
+		{%- endfor -%}
 	</div>
 </section>

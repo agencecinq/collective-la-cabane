@@ -1,0 +1,26 @@
+{#
+ # Post card with date badge for category listings.
+ #
+ # @param SinglePost post Timber post.
+ #}
+
+<article class="border-ink bg-cream text-ink rounded-16 lg:rounded-18 border-2 p-4.5 shadow-[0.3125rem_0.375rem_0_rgb(27_27_26_/_25%)] lg:border-[2.5px] lg:p-6">
+	{%- if post.day -%}
+		<div class="font-heading mb-2.5 flex items-baseline gap-1.75 font-bold lg:mb-3.5 lg:gap-2">
+			<span class="text-[1.875rem] leading-none lg:text-[2.375rem] {{ post.color }}">
+				{{- post.day -}}
+			</span>
+			<span class="text-[0.9375rem] lg:text-[1.0625rem]">{{- post.month -}}</span>
+		</div>
+	{%- endif -%}
+
+	{%- if post.title -%}
+		<h3 class="font-heading mb-2 text-[1.0625rem] font-bold lg:text-[1.1875rem]">
+			<a href="{{ post.link }}" class="text-ink no-underline">{{- post.title -}}</a>
+		</h3>
+	{%- endif -%}
+
+	{%- if post.text -%}
+		<p class="text-muted m-0 text-[0.9375rem]">{{- post.text -}}</p>
+	{%- endif -%}
+</article>

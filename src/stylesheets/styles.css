@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source "../../includes/**/*.php";
+@source "../../views/**/*.twig";
 @import "@splidejs/splide/dist/css/splide-core.min.css";
 
 @import "./theme.css";

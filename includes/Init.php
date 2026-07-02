@@ -51,6 +51,8 @@ class Init {
 			Plugins\ACF\Init::class,
 			Plugins\ACF\SavePost::class,
 			Plugins\ACF\FormatValue::class,
+			Plugins\ACF\Wysiwyg\TinyMce::class,
+			Plugins\ACF\Wysiwyg\InlineColorFormatter::class,
 			Plugins\ACF\IncludeFields\ArchivePostsFields::class,
 			Plugins\ACF\IncludeFields\BlocksFields::class,
 			Plugins\ACF\IncludeFields\ClonesFields::class,
@@ -59,7 +61,6 @@ class Init {
 			Plugins\ACF\IncludeFields\PostFields::class,
 			// Yoast.
 			Plugins\WordpressSeo\AdminInit::class,
-			Post\Page::class,
 		);
 	}
 

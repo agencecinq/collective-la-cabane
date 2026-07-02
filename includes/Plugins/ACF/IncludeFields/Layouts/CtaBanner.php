@@ -8,6 +8,8 @@
 
 namespace CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts;
 
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\AcfFieldHelpers;
+
 /**
  * CTA banner block.
  */
@@ -34,6 +36,7 @@ class CtaBanner {
 					'type'       => 'message',
 					'message'    => __( 'Full-width dark call-to-action band with centered title, text and up to 2 buttons. Ideal at the bottom of a page to drive membership, contact or external actions.', 'collective-la-cabane' ),
 				),
+				...AcfFieldHelpers::settings( $key . '_cta_banner' ),
 				array(
 					'key'           => 'field_' . $key . '_cta_banner_show_stars',
 					'label'         => __( 'Decorative stars', 'collective-la-cabane' ),
@@ -43,6 +46,12 @@ class CtaBanner {
 					'instructions'  => __( 'Display star illustrations on desktop.', 'collective-la-cabane' ),
 					'default_value' => 1,
 					'ui'            => 1,
+				),
+				array(
+					'key'        => 'field_' . $key . '_cta_banner_content_tab',
+					'label'      => __( 'Content', 'collective-la-cabane' ),
+					'aria-label' => __( 'Content', 'collective-la-cabane' ),
+					'type'       => 'tab',
 				),
 				array(
 					'key'        => 'field_' . $key . '_cta_banner_content',
@@ -96,10 +105,10 @@ class CtaBanner {
 									'type'            => 'select',
 									'instructions'    => __( 'Button color variant.', 'collective-la-cabane' ),
 									'choices'         => array(
-										'discord' => __( 'Discord', 'collective-la-cabane' ),
-										'gold'    => __( 'Gold', 'collective-la-cabane' ),
+										'bg-discord text-white' => __( 'Discord', 'collective-la-cabane' ),
+										'bg-gold text-ink' => __( 'Gold', 'collective-la-cabane' ),
 									),
-									'default_value'   => 'discord',
+									'default_value'   => 'bg-discord text-white',
 									'parent_repeater' => 'field_' . $key . '_cta_banner_content_links',
 								),
 							),

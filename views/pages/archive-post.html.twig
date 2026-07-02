@@ -1,5 +1,5 @@
 {#
- # Page: Archive: Post
+ # Page: Archive: Post (Actualités)
  #
  # @package CollectiveLaCabane
  #}
@@ -7,97 +7,131 @@
 {% extends 'index.html.twig' %}
 
 {%- block content -%}
-	<main id="content" role="main">
-		<div
-			class="rounded-b-25 lg:rounded-b-50 relative z-3 -mb-6.25 lg:-mb-12.5"
-		>
-			{%- block header -%}
-				{{- include('header.html.twig', { classes: [ 'relative z-10' ] } ) -}}
-			{%- endblock -%}
+	{%- set active_category = post.active_category() -%}
+	{%- set hero = post.hero | default({}) -%}
+	{%- set featured_post = post.featured_sticky_post() -%}
+	{%- set grid_posts = featured_post ? posts|filter(item => item.id != featured_post.id) : posts -%}
+	{%- set load_more_per_page = 9 -%}
+	{%- set displayed_count = (featured_post ? 1 : 0) + grid_posts|length -%}
 
-			<div class="container grid grid-cols-12 gap-5 pt-5 pb-20 lg:pt-12.5">
-				<div class="col-span-full space-y-15 text-center lg:col-span-10 lg:col-start-2">
-					<div class="space-y-5">
-						{{- yoast_breadcrumb() -}}
-						<h1 class="h2 text-green">{{- post.hero.title|default(post.title) -}}</h1>
-					</div>
+	<main id="content" role="main" class="bg-cream text-ink">
+		{%- block header -%}
+			{{- include('header.html.twig') -}}
+		{%- endblock -%}
 
-					<ul
-						class="scrollbar-hidden -mx-2.5 flex justify-center-safe gap-3 overflow-x-auto px-2.5 lg:mx-0 lg:flex-wrap lg:px-0"
-					>
-						<li class="whitespace-nowrap">
-							{{-
-								include(
-									'components/chip.html.twig',
-									{
-										title: __('All posts', 'collective-la-cabane'),
-										url: posts_url,
-										active: category.term_id == post.category.term_id,
-										mode: 'dark'
-									}
-								)
-							-}}
-						</li>
-						{%- for category in post.categories -%}
-							<li class="whitespace-nowrap">
-								{{-
-									include(
-										'components/chip.html.twig',
-										{
-											title: category.name,
-											url: category.link,
-											active: category.term_id == post.category.term_id,
-											mode: 'dark'
-										}
-									)
-								-}}
-							</li>
-						{%- endfor -%}
-					</ul>
-				</div>
-			</div>
-		</div>
-
-		<div class="pt-27.5 pb-20 lg:pt-32.5">
+		<section class="relative overflow-hidden pt-17.5 pb-6 lg:pt-17.5 lg:pb-8">
 			<div class="container">
-				<div class="grid grid-cols-12 gap-5">
-					<div
-						class="col-span-full grid grid-cols-12 gap-x-2.5 gap-y-10 lg:col-span-10 lg:col-start-2 lg:gap-x-5 lg:gap-y-20"
-					>
-						{%- for post in posts -%}
-							<div
-								class="{{
-								html_classes(
-									'lg:col-span-4',
-									loop.first ? 'col-span-full' : 'col-span-6'
-								)
-								}}"
-							>
-								{{-
-									include(
-										'components/tease-post.html.twig',
-										{
-											post: post
-										}
-									)
-								-}}
-							</div>
-						{%- endfor -%}
+				<p class="font-heading text-teal mb-3.5 rotate-[-1.5deg] text-[1.0625rem] font-semibold">
+					{{- __('News', 'collective-la-cabane') -}}
+				</p>
+				<h1 class="font-heading h1 max-w-[18ch]">
+					{%- if active_category -%}
+						{{- hero.title|default(active_category.name) -}}
+					{%- else -%}
+						{{- hero.title|default(__('What\'s happening at La Cabane', 'collective-la-cabane')) -}}
+					{%- endif -%}
+				</h1>
+				{%- if hero.intro -%}
+					<p class="text-muted mt-5 max-w-[40em] text-[1.15625rem]">{{- hero.intro -}}</p>
+				{%- endif -%}
+			</div>
+		</section>
 
+		{%- if post.categories()|length -%}
+			<section class="pb-2">
+				<div class="container">
+					<div class="flex flex-wrap gap-2.5">
 						{{-
 							include(
-								'components/pagination.html.twig',
+								'components/pill.html.twig',
 								{
-									classes: ['col-span-full', 'mx-auto'],
-									pagination: posts.pagination({
-										mid_size: 1
-									})
+									title: __('All', 'collective-la-cabane'),
+									url: posts_url,
+									classes: active_category ? [] : ['!bg-ink !text-cream !border-ink']
 								}
 							)
 						-}}
+						{%- for category in post.categories() -%}
+							{{-
+								include(
+									'components/pill.html.twig',
+									{
+										title: category.name,
+										url: category.link,
+										classes: active_category and active_category.term_id == category.term_id ? ['!bg-ink !text-cream !border-ink'] : []
+									}
+								)
+							-}}
+						{%- endfor -%}
 					</div>
 				</div>
+			</section>
+		{%- endif -%}
+
+		{%- if featured_post -%}
+			<section class="pt-6 pb-0">
+				<div class="container">
+					{{-
+						include(
+							'components/tease-post-featured.html.twig',
+							{
+								post: featured_post
+							}
+						)
+					-}}
+				</div>
+			</section>
+		{%- endif -%}
+
+		<section class="py-9 lg:py-9">
+			<div class="container">
+				{%- if posts|length -%}
+					<cinq-load-more-posts
+						class="block space-y-10 [&[loading]_[data-dom=button]]:pointer-events-none [&[loading]_[data-dom=button]]:opacity-60 [&[loading]_[data-dom=container]]:opacity-50 [&[loading]_[data-dom=container]]:transition-opacity"
+						data-post-type="post"
+						data-posts-per-page="{{ load_more_per_page }}"
+						data-found-posts="{{ posts.found_posts }}"
+						data-initial-offset="{{ featured_post ? 1 : 0 }}"
+					>
+						{%- if active_category -%}
+							<input
+								type="hidden"
+								name="category"
+								value="{{ active_category.term_id }}"
+								data-dom="filter"
+							/>
+						{%- endif -%}
+
+						<div
+							class="grid grid-cols-1 gap-5.5 lg:grid-cols-3 lg:gap-5.5"
+							data-dom="container"
+						>
+							{{-
+								include(
+									'components/collection-post.html.twig',
+									{
+										posts: grid_posts
+									}
+								)
+							-}}
+						</div>
+
+						<button
+							type="button"
+							data-dom="button"
+							aria-busy="false"
+							class="border-ink bg-gold text-ink shadow-brutal-sm font-heading mx-auto block rounded-organic border-2 px-6.5 py-3.25 text-base font-bold"
+							style="{{ displayed_count < posts.found_posts ? 'display: block' : 'display: none' }}"
+						>
+							{{- __('See more', 'collective-la-cabane') -}}
+						</button>
+					</cinq-load-more-posts>
+				{%- else -%}
+					<p class="font-heading text-muted text-lg">
+						{{- __('No posts found.', 'collective-la-cabane') -}}
+					</p>
+				{%- endif -%}
 			</div>
-		</div>
+		</section>
 	</main>
 {%- endblock -%}

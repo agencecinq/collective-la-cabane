@@ -13,6 +13,16 @@ WordPress theme for **Collective La Cabane**, built by [CINQ](https://agencecinq
 
 ## Getting started
 
+Copy the environment template and set your local WordPress URL (used by the Vite dev server for full-page refresh):
+
+```bash
+cp .env.sample .env
+```
+
+Then edit `.env` and set `APP_URL` to your local site URL, derived from the project slug: `APP_URL = https://<slug>.local` (e.g. `https://collective-la-cabane.local`), without a trailing slash.
+
+Then install dependencies and start the dev server:
+
 ```bash
 composer install
 pnpm install

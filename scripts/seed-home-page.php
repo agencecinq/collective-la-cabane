@@ -12,6 +12,9 @@ if ( ! function_exists( 'update_field' ) ) {
 	return;
 }
 
+define( 'CABANE_SKIP_CATEGORY_POSTS_SEED_OUTPUT', true );
+require_once __DIR__ . '/seed-category-posts.php';
+
 $front_page_id = (int) get_option( 'page_on_front' );
 
 if ( ! $front_page_id ) {
@@ -46,14 +49,98 @@ function cabane_link( string $title, string $slug ): array {
 	);
 }
 
+/**
+ * Returns the attachment ID for a theme asset, importing it if needed.
+ *
+ * @param string $filename Asset filename in src/img/png/.
+ * @return int Attachment ID, or 0 on failure.
+ */
+function cabane_theme_png_attachment_id( string $filename ): int {
+	$existing = get_posts(
+		array(
+			'post_type'      => 'attachment',
+			'post_status'    => 'inherit',
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'meta_query'     => array(
+				array(
+					'key'     => '_wp_attached_file',
+					'value'   => $filename,
+					'compare' => 'LIKE',
+				),
+			),
+		)
+	);
+
+	if ( ! empty( $existing[0] ) ) {
+		return (int) $existing[0];
+	}
+
+	$theme_dir = get_template_directory();
+	$file_path = $theme_dir . '/src/img/png/' . $filename;
+
+	if ( ! is_readable( $file_path ) ) {
+		return 0;
+	}
+
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+
+	$tmp_file = wp_tempnam( $filename );
+
+	if ( false === $tmp_file || ! copy( $file_path, $tmp_file ) ) {
+		return 0;
+	}
+
+	$attachment_id = media_handle_sideload(
+		array(
+			'name'     => $filename,
+			'tmp_name' => $tmp_file,
+		),
+		0
+	);
+
+	if ( is_wp_error( $attachment_id ) ) {
+		wp_delete_file( $tmp_file );
+		return 0;
+	}
+
+	return (int) $attachment_id;
+}
+
+/**
+ * Builds an ACF media clone array.
+ *
+ * @param int $image_id Attachment ID for the desktop image.
+ * @return array<string, mixed>
+ */
+function cabane_media( int $image_id = 0 ): array {
+	return array(
+		'video'  => array(
+			'file'   => false,
+			'poster' => false,
+		),
+		'images' => array(
+			0 => false,
+			1 => $image_id ?: false,
+		),
+	);
+}
+
+$hero_logo_id = cabane_theme_png_attachment_id( 'logo-cabane-trim.png' );
+
 $blocks = array(
 	array(
-		'acf_fc_layout' => 'hero_intro',
-		'show_stars'    => 1,
-		'media'         => array(
-			'image' => 0,
-			'video' => '',
+		'acf_fc_layout' => 'hero',
+		'layout'        => array(
+			'paddings' => array(
+				'top'    => 72,
+				'bottom' => 72,
+			),
 		),
+		'show_stars'    => 1,
+		'media'         => cabane_media( $hero_logo_id ),
 		'content'       => array(
 			'overline' => 'Association culturelle · Marseille & son territoire',
 			'title'    => 'Un lieu ressource pour faire vivre la culture,<br><span style="color:#2E8AD6">ensemble.</span>',
@@ -61,17 +148,23 @@ $blocks = array(
 			'links'    => array(
 				array(
 					'link'    => cabane_link( 'Découvrir l\'accompagnement', 'accompagnement' ),
-					'variant' => 'teal',
+					'variant' => 'bg-teal text-cream',
 				),
 				array(
 					'link'    => cabane_link( 'Nous écrire', 'contact' ),
-					'variant' => 'cream',
+					'variant' => 'bg-cream text-ink',
 				),
 			),
 		),
 	),
 	array(
 		'acf_fc_layout' => 'quick_links',
+		'layout'        => array(
+			'paddings' => array(
+				'top'    => 0,
+				'bottom' => 56,
+			),
+		),
 		'content'       => array(
 			'label' => 'Explorer :',
 			'links' => array(
@@ -103,15 +196,18 @@ $blocks = array(
 	),
 	array(
 		'acf_fc_layout'  => 'split_section',
+		'layout'         => array(
+			'paddings' => array(
+				'top'    => 64,
+				'bottom' => 76,
+			),
+		),
 		'image_position' => 'right',
-		'accent_color'   => 'sky',
+		'accent_color'   => 'text-sky bg-sky',
 		'show_accent'    => 1,
 		'show_star'      => 1,
 		'star_asset'     => 'star-teal2.png',
-		'media'          => array(
-			'image' => 0,
-			'video' => '',
-		),
+		'media'          => cabane_media(),
 		'content'        => array(
 			'overline' => 'La collective',
 			'title'    => 'Né d\'une rencontre, ancré sur le territoire',
@@ -157,83 +253,77 @@ $blocks = array(
 	),
 	array(
 		'acf_fc_layout' => 'colored_tags',
+		'layout'        => array(
+			'paddings' => array(
+				'top'    => 76,
+				'bottom' => 76,
+			),
+		),
 		'content'       => array(
 			'title' => 'Nos valeurs',
 			'intro' => 'Ce qui guide notre manière de travailler, collective et évolutive.',
 			'items' => array(
 				array(
 					'label' => 'Coopération',
-					'color' => 'teal',
+					'color' => 'bg-teal',
 				),
 				array(
 					'label' => 'Mutualisation',
-					'color' => 'sky',
+					'color' => 'bg-sky',
 				),
 				array(
 					'label' => 'Transmission',
-					'color' => 'gold',
+					'color' => 'bg-gold',
 				),
 				array(
 					'label' => 'Inclusion',
-					'color' => 'sky',
+					'color' => 'bg-sky',
 				),
 				array(
 					'label' => 'Accessibilité',
-					'color' => 'teal',
+					'color' => 'bg-teal',
 				),
 				array(
 					'label' => 'Expérimentation',
-					'color' => 'gold',
+					'color' => 'bg-gold',
 				),
 				array(
 					'label' => 'Accompagnement vers l\'autonomie',
-					'color' => 'sky',
+					'color' => 'bg-sky',
 				),
 			),
 		),
 	),
 	array(
-		'acf_fc_layout' => 'events',
-		'content'       => array(
-			'title'  => 'À venir',
-			'intro'  => 'Rencontres, ateliers et permanences de la collective.',
-			'link'   => cabane_link( 'Tout l\'agenda', 'actualites' ),
-			'events' => array(
-				array(
-					'day'       => '12',
-					'month'     => 'sept.',
-					'day_color' => 'teal',
-					'title'     => 'Atelier — Structurer son association',
-					'text'      => 'Statuts, gouvernance et premières démarches. Marseille · sur inscription.',
-				),
-				array(
-					'day'       => '26',
-					'month'     => 'sept.',
-					'day_color' => 'sky',
-					'title'     => 'Permanence d\'accompagnement',
-					'text'      => 'Un temps d\'écoute pour parler de votre projet. Gratuit · ouvert à tou·tes.',
-				),
-				array(
-					'day'       => '10',
-					'month'     => 'oct.',
-					'day_color' => 'gold',
-					'title'     => 'Rencontre du collectif',
-					'text'      => 'Groupes de travail, ressources partagées et moment convivial.',
-				),
+		'acf_fc_layout' => 'category_posts',
+		'layout'        => array(
+			'paddings' => array(
+				'top'    => 70,
+				'bottom' => 70,
 			),
+		),
+		'content'       => array(
+			'title'    => 'À venir',
+			'intro'    => 'Rencontres, ateliers et permanences de la collective.',
+			'link'     => cabane_link( 'Tout l\'agenda', 'actualites' ),
+			'category' => 0,
+			'posts'    => array(),
 		),
 	),
 	array(
 		'acf_fc_layout'  => 'split_section',
+		'layout'         => array(
+			'paddings' => array(
+				'top'    => 64,
+				'bottom' => 76,
+			),
+		),
 		'image_position' => 'left',
-		'accent_color'   => 'teal',
+		'accent_color'   => 'text-teal bg-teal',
 		'show_accent'    => 1,
 		'show_star'      => 1,
 		'star_asset'     => 'star-yellow.png',
-		'media'          => array(
-			'image' => 0,
-			'video' => '',
-		),
+		'media'          => cabane_media(),
 		'content'        => array(
 			'overline' => 'Ressources & partage',
 			'title'    => 'Un centre de ressources ouvert, construit petit à petit',
@@ -253,6 +343,12 @@ $blocks = array(
 	),
 	array(
 		'acf_fc_layout' => 'cta_banner',
+		'layout'        => array(
+			'paddings' => array(
+				'top'    => 76,
+				'bottom' => 76,
+			),
+		),
 		'show_stars'    => 1,
 		'content'       => array(
 			'title' => 'Rejoindre la collective',
@@ -264,16 +360,31 @@ $blocks = array(
 						'url'    => '#',
 						'target' => '',
 					),
-					'variant' => 'discord',
+					'variant' => 'bg-discord text-white',
 				),
 				array(
 					'link'    => cabane_link( 'Devenir membre', 'participer' ),
-					'variant' => 'gold',
+					'variant' => 'bg-gold text-ink',
 				),
 			),
 		),
 	),
 );
+
+$events_category_id = cabane_events_category_id();
+$post_ids           = cabane_seed_category_posts();
+
+foreach ( $blocks as $index => $block ) {
+	if ( ( $block['acf_fc_layout'] ?? '' ) === 'category_posts' ) {
+		if ( $events_category_id ) {
+			$blocks[ $index ]['content']['category'] = $events_category_id;
+		}
+
+		if ( ! empty( $post_ids ) ) {
+			$blocks[ $index ]['content']['posts'] = $post_ids;
+		}
+	}
+}
 
 update_field( 'blocks', $blocks, $front_page_id );
 

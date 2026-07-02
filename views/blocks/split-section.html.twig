@@ -2,40 +2,48 @@
  # Blocks: Split section
  #}
 
-{%- set accent = block.accent_color | default( 'sky' ) -%}
-{%- set accent_bg = {
-	sky: 'bg-sky',
-	teal: 'bg-teal',
-	gold: 'bg-gold'
-} -%}
-{%- set overline_color = {
-	sky: 'text-sky',
-	teal: 'text-teal'
-} -%}
-{%- set media_on_left = block.image_position | default( 'right' ) == 'left' -%}
+{%- set accent = block.accent_color | default( 'text-sky bg-sky' ) | split( ' ' ) -%}
 
-<section id="{{ block.id }}" class="py-16 lg:py-19">
-	<div class="container grid items-center gap-10 lg:grid-cols-2 lg:gap-13">
-		<div class="{{ media_on_left ? 'lg:order-2' : 'lg:order-1' }}">
+{%- set has_items = block.content.items is defined and block.content.items | length -%}
+{%- set has_media = block.media.video.file
+	or block.media.images[0]
+	or block.media.images[1] -%}
+{%- set has_visual = has_items or has_media or block.show_star -%}
+
+{{-
+	include(
+		'blocks/_layout.html.twig',
+		{
+			paddings: block.layout.paddings | default({ top: 34, bottom: 34 }),
+			id: block.id
+		}
+	)
+-}}
+
+<section class="overflow-hidden" id="{{ block.id }}">
+	<div class="container grid items-center gap-7 {{ has_visual ? 'lg:grid-cols-2 lg:gap-13' : '' }}">
+		<div class="{{ block.image_position == 'left' ? 'lg:order-2' : 'lg:order-1' }}">
 			{%- if block.content.overline -%}
-				<p class="font-heading mb-2.5 text-base font-semibold {{ overline_color[accent] | default( 'text-sky' ) }}">
+				<p class="font-heading h-on-title mb-2 {{ accent[0] }}">
 					{{- block.content.overline -}}
 				</p>
 			{%- endif -%}
 
 			{%- if block.content.title -%}
-				<h2 class="font-heading h2 mb-4.5 leading-[1.1]">{{- block.content.title -}}</h2>
+				<h2 class="font-heading mb-3.5 text-[1.75rem] leading-[1.05] font-bold lg:h2 lg:mb-4.5 lg:leading-[1.1]">
+					{{- block.content.title -}}
+				</h2>
 			{%- endif -%}
 
 			{%- if block.show_accent -%}
 				<div
-					class="rounded-organic mb-5.5 h-1.5 w-32.5 {{ accent_bg[accent] | default( 'bg-sky' ) }}"
+					class="rounded-organic mb-5.5 h-1.5 w-32.5 {{ accent[1] }}"
 					aria-hidden="true"
 				></div>
 			{%- endif -%}
 
 			{%- if block.content.text -%}
-				<div class="text-charcoal text-[1.09375rem] mb-6.5 space-y-4 leading-normal">
+				<div class="text-charcoal text-body-medium-mobile lg:text-[1.09375rem] mb-6.5 space-y-4 leading-normal">
 					{{- block.content.text -}}
 				</div>
 			{%- endif -%}
@@ -57,12 +65,12 @@
 				<div class="mt-6.5">
 					{{-
 						include(
-							'components/cabane-button.html.twig',
+							'components/button.html.twig',
 							{
 								title: block.content.button.title,
 								url: block.content.button.url,
 								target: block.content.button.target,
-								variant: 'teal'
+								variant: 'bg-teal text-cream'
 							}
 						)
 					-}}
@@ -74,51 +82,52 @@
 			{%- endif -%}
 		</div>
 
-		<div class="relative {{ media_on_left ? 'lg:order-1' : 'lg:order-2' }}">
-			{%- if block.content.items is defined and block.content.items | length -%}
-				<div class="border-ink rounded-organic bg-white shadow-brutal-sm border-2 p-8">
-					<div class="grid grid-cols-2 gap-3">
-						{%- for item in block.content.items -%}
-							<span class="border-ink bg-cream-light rounded-xl border-2 px-3.5 py-3 text-[0.9375rem]">
-								{{- item.label -}}
-							</span>
-						{%- endfor -%}
+		{%- if has_visual -%}
+			<div class="relative {{ block.image_position == 'left' ? 'lg:order-1' : 'lg:order-2' }}">
+				{%- if has_items -%}
+					<div class="border-ink rounded-organic bg-white shadow-brutal-sm border-2 p-8">
+						<div class="grid grid-cols-2 gap-3">
+							{%- for item in block.content.items -%}
+								<span class="border-ink bg-cream-light rounded-15 border-2 px-3.5 py-3 text-[0.9375rem]">
+									{{- item.label -}}
+								</span>
+							{%- endfor -%}
+						</div>
 					</div>
-				</div>
-			{%- elseif block.media.image -%}
-				<div class="border-ink rounded-organic-alt shadow-brutal-sm aspect-4/3 overflow-hidden border-2">
-					{{-
-						include(
-							'components/image.html.twig',
-							{
-								image: block.media.image,
-								classes: ['size-full object-cover']
-							}
-						)
-					-}}
-				</div>
-			{%- else -%}
-				<div
-					class="border-ink rounded-organic-alt shadow-brutal-sm flex aspect-4/3 items-center justify-center border-2 bg-[repeating-linear-gradient(45deg,#efece2_0_0.875rem,#f7f4ec_0.875rem_1.75rem)]"
-				>
-					<span class="font-mono text-muted border-muted bg-cream rounded-md border border-dashed px-3 py-1.5 text-[0.8125rem]">
-						{{- __('Photo placeholder', 'collective-la-cabane') -}}
-					</span>
-				</div>
-			{%- endif -%}
+				{%- else -%}
+					<div class="border-ink rounded-organic-alt aspect-4/3 overflow-hidden border-[2.5px] shadow-[6px_8px_0_rgb(27_27_26/0.12)] [&_picture]:block [&_picture]:size-full">
+						{%- if has_media -%}
+							{{-
+								include(
+									'components/media.html.twig',
+									{
+										media: block.media,
+										classes: ['size-full object-cover']
+									}
+								)
+							-}}
+						{%- else -%}
+							<div
+								class="flex size-full items-center justify-center bg-[repeating-linear-gradient(45deg,var(--color-cream-border)_0_0.875rem,var(--color-cream-light)_0.875rem_1.75rem)]"
+								aria-hidden="true"
+							></div>
+						{%- endif -%}
+					</div>
+				{%- endif -%}
 
-			{%- if block.show_star -%}
-				<img
-					src="{{ asset('src/img/png/' ~ (block.star_asset | default('star-teal2.png'))) }}"
-					alt=""
-					width="64"
-					height="64"
-					class="absolute -top-6.5 -right-5.5 w-16 rotate-10"
-					loading="lazy"
-					decoding="async"
-					aria-hidden="true"
-				/>
-			{%- endif -%}
-		</div>
+				{%- if block.show_star -%}
+					<img
+						src="{{ asset('src/img/png/' ~ (block.star_asset | default('star-teal2.png'))) }}"
+						alt=""
+						width="64"
+						height="64"
+						class="absolute -top-6.5 -right-5.5 w-16 rotate-10"
+						loading="lazy"
+						decoding="async"
+						aria-hidden="true"
+					/>
+				{%- endif -%}
+			</div>
+		{%- endif -%}
 	</div>
 </section>

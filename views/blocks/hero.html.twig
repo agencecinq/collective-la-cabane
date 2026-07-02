@@ -2,70 +2,133 @@
  # Blocks: Hero
  #}
 
-{{- include( 'blocks/_layout.html.twig', { paddings: block.layout.paddings, id: block.id } ) -}}
+{{-
+	include(
+		'blocks/_layout.html.twig',
+		{
+			paddings: block.layout.paddings | default({
+				top: 32,
+				bottom: 30
+			}),
+			id: block.id
+		}
+	)
+-}}
 
-<div id="{{ block.id }}" class="text-off-white relative flex items-end after:absolute after:inset-0 after:z-2 after:size-full after:bg-blue/30 lg:min-h-screen">
-	<div class="relative z-3 container grid grid-cols-4 items-end gap-x-2.5 gap-y-10 lg:grid-cols-12 lg:gap-x-5 lg:gap-y-15">
-		<div class="col-span-full md:col-span-3 mb-4 space-y-5 lg:col-span-5 lg:mb-20">
-			{%- if block.content.title -%}
-				<{{block.content.heading|default('h2')}} class="h2">
-					{{- block.content.title -}}
-				</{{block.content.heading|default('h2')}}>
+<section id="{{ block.id }}" class="relative overflow-hidden">
+	{%- if block.show_stars -%}
+		<div class="pointer-events-none absolute inset-0" aria-hidden="true">
+			<img
+				src="{{ asset('src/img/png/star-yellow.png') }}"
+				alt=""
+				width="52"
+				height="52"
+				class="animate-cabane-float absolute top-[5%] right-[5%] w-10 [--cabane-rotate:-8deg] lg:top-[2%] lg:left-[49%] lg:w-13"
+				loading="lazy"
+				decoding="async"
+			/>
+			<img
+				src="{{ asset('src/img/png/star-teal.png') }}"
+				alt=""
+				width="60"
+				height="60"
+				class="animate-cabane-float absolute bottom-[6%] left-[1%] hidden w-15 [--cabane-rotate:6deg] [animation-delay:0.4s] lg:block"
+				loading="lazy"
+				decoding="async"
+			/>
+			<img
+				src="{{ asset('src/img/png/star-blue.png') }}"
+				alt=""
+				width="66"
+				height="66"
+				class="animate-cabane-float absolute right-[-1%] bottom-[2%] hidden w-16.5 [--cabane-rotate:-5deg] [animation-delay:0.8s] lg:block"
+				loading="lazy"
+				decoding="async"
+			/>
+		</div>
+	{%- endif -%}
+
+	<div
+		class="relative z-2 container grid items-center gap-7 {{
+		block.media.video.file or block.media.images[0] or block.media.images[1]
+			? 'lg:grid-cols-[1.05fr_0.95fr] lg:gap-12'
+			: ''
+		}}"
+	>
+		<div class="contents lg:block">
+			<div class="order-1 lg:contents">
+				{%- if block.content.overline -%}
+					<p class="font-heading text-teal h-on-title order-1 mb-3 rotate-[-1.5deg] lg:mb-4.5">
+						{{- block.content.overline -}}
+					</p>
+				{%- endif -%}
+
+				{%- if block.content.title -%}
+					<h1 class="font-heading h0 order-2 mb-4 tracking-[-0.0083em] lg:mb-5.5">
+						{{- block.content.title | raw -}}
+					</h1>
+				{%- endif -%}
+
+				{%- if block.content.intro -%}
+					<p
+						class="text-charcoal text-body-large-mobile lg:text-body-large-desktop order-3 mb-0 max-w-[30em] lg:mb-7.5"
+					>
+						{{- block.content.intro -}}
+					</p>
+				{%- endif -%}
+			</div>
+
+			{%- if block.media.video.file or block.media.images[0] or block.media.images[1] -%}
+				<div class="relative z-1 order-4 flex justify-center lg:hidden">
+					{{-
+						include(
+							'components/media.html.twig',
+							{
+								media: block.media,
+								classes: ['mx-auto h-auto w-[78%] max-w-67.5'],
+								loading: 'eager'
+							}
+						)
+					-}}
+				</div>
 			{%- endif -%}
 
-			{{-
-				include(
-					'components/button.html.twig',
-					block.content.link | default( {} ) | merge( { icon: 'bullet', mode: 'dark' } ),
-					with_context = false
-				)
-			-}}
+			{%- if block.content.links | length -%}
+				<div class="order-5 flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:gap-3.5">
+					{%- for item in block.content.links -%}
+						{%- if item.link.url -%}
+							{{-
+								include(
+									'components/button.html.twig',
+									{
+										title: item.link.title,
+										url: item.link.url,
+										target: item.link.target,
+										variant: item.variant ?: 'bg-teal text-cream',
+										shape: loop.index is odd ? 'a' : 'b',
+										classes: ['w-full', 'lg:w-auto']
+									}
+								)
+							-}}
+						{%- endif -%}
+					{%- endfor -%}
+				</div>
+			{%- endif -%}
 		</div>
 
-		{%- if block.featured_posts.posts | length == 1 -%}
-			<div class="col-span-full ml-7.5 lg:col-span-4 lg:col-start-9 lg:ml-20">
-				{{- include('components/tease-post-mini.html.twig', { post: get_posts( { post_type: 'post', post__in: block.featured_posts.posts } )[0] }) -}}
+		{%- if block.media.video.file or block.media.images[0] or block.media.images[1] -%}
+			<div class="relative z-1 hidden justify-center lg:flex">
+				{{-
+					include(
+						'components/media.html.twig',
+						{
+							media: block.media,
+							classes: ['mx-auto h-auto w-full max-w-110'],
+							loading: 'eager'
+						}
+					)
+				-}}
 			</div>
-		{%- elseif block.featured_posts.posts | length > 1 and block.featured_posts.posts | length != 0 -%}
-			<cinq-slideshow class="block col-span-full ml-7.5 space-y-5 lg:col-span-4 lg:col-start-9 lg:ml-20">
-				<div class="splide overflow-hidden rounded-10" data-dom="slider">
-					<div class="splide__track" data-dom="track">
-						<div class="splide__list" style="height: auto!important;">
-							{%- for post in get_posts( { post_type: 'post', post__in: block.featured_posts.posts, orderby: 'post__in' } ) -%}
-								<div class="splide__slide w-full" data-dom="slide">
-									{{- include('components/tease-post-mini.html.twig', { classes: [ 'h-full lg:h-auto' ], post: post }) -}}
-								</div>
-							{%- endfor -%}
-						</div>
-					</div>
-				</div>
-
-				{%- if block.featured_posts.posts | length > 1 -%}
-					<div class="flex gap-1.5 justify-end" data-dom="controls">
-						{%- for post in block.featured_posts.posts -%}
-							<button type="button" class="size-1.5 bg-off-white/50 rounded-full aria-current:bg-green aria-current:w-4.5 transition-[background-color,width] duration-300 ease-power1-out"></button>
-						{%- endfor -%}
-					</div>
-				{%- endif -%}
-			</cinq-slideshow>
-		{%- endif -%}
-
-
-		{%- if block.footer.items -%}
-			<ul class="bg-off-white/16 border-off-white/16 scrollbar-hidden text-s col-span-full flex items-center-safe justify-center-safe overflow-x-auto rounded-full border p-4 [backdrop-filter:blur(10px)] lg:col-span-8 lg:col-start-3">
-				{%- for item in block.footer.items -%}
-					<li class="flex items-center gap-2 whitespace-nowrap after:ms-7.5 after:me-7.5 after:block after:size-1.5 after:shrink-0 after:rounded-full after:bg-green after:content-[''] last:after:hidden lg:after:ms-10 lg:after:me-10">
-						{%- if item.image -%}
-							<div class="size-5.25 block shrink-0">
-								{{- include( 'components/image.html.twig', { classes: [ 'size-full block object-contain' ], image: item.image, width: 21, height: 21, loading: 'lazy' } ) -}}
-							</div>
-						{%- endif -%}
-						{{- item.title -}}
-					</li>
-				{%- endfor -%}
-			</ul>
 		{%- endif -%}
 	</div>
-
-	{{- include( 'components/media.html.twig', { media: block.media, classes: 'absolute inset-0 z-1 size-full object-cover object-center' } ) -}}
-</div>
+</section>

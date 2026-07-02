@@ -2,6 +2,16 @@
  # Blocks: CTA banner
  #}
 
+{{-
+	include(
+		'blocks/_layout.html.twig',
+		{
+			paddings: block.layout.paddings | default({ top: 40, bottom: 40 }),
+			id: block.id
+		}
+	)
+-}}
+
 <section id="{{ block.id }}" class="border-ink bg-ink text-cream relative border-t-2">
 	{%- if block.show_stars -%}
 		<img
@@ -26,31 +36,34 @@
 		/>
 	{%- endif -%}
 
-	<div class="container relative py-16 text-center lg:max-w-[62.5rem] lg:py-19">
+	<div class="container relative text-center lg:max-w-[62.5rem]">
 		{%- if block.content.title -%}
-			<h2 class="font-heading h0 mb-4.5">{{- block.content.title -}}</h2>
+			<h2 class="font-heading mb-3 text-[1.875rem] leading-[1.05] font-bold lg:h0 lg:mb-4.5">
+				{{- block.content.title -}}
+			</h2>
 		{%- endif -%}
 
 		{%- if block.content.text -%}
-			<p class="mx-auto mb-8 max-w-[34em] text-[1.15625rem] opacity-92">
+			<p class="mx-auto mb-5.5 max-w-[34em] text-base opacity-92 lg:mb-8 lg:text-[1.15625rem]">
 				{{- block.content.text -}}
 			</p>
 		{%- endif -%}
 
 		{%- if block.content.links | length -%}
-			<div class="flex flex-wrap justify-center gap-3.5">
+			<div class="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:justify-center lg:gap-3.5">
 				{%- for item in block.content.links -%}
 					{%- if item.link.url -%}
 						{{-
 							include(
-								'components/cabane-button.html.twig',
+								'components/button.html.twig',
 								{
 									title: item.link.title,
 									url: item.link.url,
 									target: item.link.target,
-									variant: item.variant | default( 'discord' ),
+									variant: item.variant ?: 'bg-discord text-white',
 									border_color: 'cream',
-									shape: loop.index is odd ? 'a' : 'b'
+									shape: loop.index is odd ? 'a' : 'b',
+									classes: ['w-full', 'lg:w-auto']
 								}
 							)
 						-}}

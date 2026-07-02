@@ -8,6 +8,8 @@
 
 namespace CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts;
 
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\AcfFieldHelpers;
+
 /**
  * Quick links (pills) block.
  */
@@ -34,6 +36,7 @@ class QuickLinks {
 					'type'       => 'message',
 					'message'    => __( 'Horizontal row of pill-shaped links for quick in-page or site navigation. Place after a hero or intro section.', 'collective-la-cabane' ),
 				),
+				...AcfFieldHelpers::settings( $key . '_quick_links' ),
 				array(
 					'key'        => 'field_' . $key . '_quick_links_content',
 					'label'      => __( 'Content', 'collective-la-cabane' ),

@@ -2,24 +2,32 @@
  # Blocks: Feature cards
  #}
 
-{%- set card_shapes = ['rounded-organic', 'rounded-organic-alt', 'rounded-organic-alt', 'rounded-organic'] -%}
-{%- set card_rotations = ['-rotate-[0.6deg]', 'rotate-[0.5deg]', 'rotate-[0.6deg]', '-rotate-[0.5deg]'] -%}
+{%- set variants = [
+	{ shape: 'rounded-organic', rotation: '-0.6deg' },
+	{ shape: 'rounded-organic-alt', rotation: '0.5deg' },
+	{ shape: 'rounded-organic-alt', rotation: '0.6deg' },
+	{ shape: 'rounded-organic', rotation: '-0.5deg' },
+] -%}
 
 <section id="{{ block.id }}" class="border-ink bg-cream-light border-y-2">
-	<div class="container py-16 lg:py-19">
-		<div class="mx-auto mb-11 max-w-[40em] text-center">
+	<div class="container py-8.5 lg:py-19">
+		<div class="mx-auto mb-8 max-w-[40em] text-center lg:mb-11">
 			{%- if block.content.title -%}
-				<h2 class="font-heading h2 mb-3.5">{{- block.content.title -}}</h2>
+				<h2 class="font-heading mb-2 text-[1.75rem] leading-[1.05] font-bold lg:h2 lg:mb-3.5">
+					{{- block.content.title -}}
+				</h2>
 			{%- endif -%}
 			{%- if block.content.intro -%}
-				<p class="text-charcoal text-lg">{{- block.content.intro -}}</p>
+				<p class="text-charcoal text-[0.96875rem] lg:text-lg">{{- block.content.intro -}}</p>
 			{%- endif -%}
 		</div>
 
-		<div class="grid gap-7 lg:grid-cols-2">
+		<div class="grid gap-4 lg:grid-cols-2 lg:gap-7">
 			{%- for card in block.content.cards | default( [] ) -%}
+				{%- set variant = cycle( variants, loop.index0 ) -%}
 				<article
-					class="cabane-card p-7.5 {{ card_shapes[loop.index0 % 4] }} {{ card_rotations[loop.index0 % 4] }}"
+					class="cabane-card {{ variant.shape }}"
+					style="transform: rotate({{ variant.rotation }});"
 				>
 					<div class="mb-3 flex items-center gap-3">
 						{%- if card.icon -%}
@@ -34,14 +42,18 @@
 							/>
 						{%- endif -%}
 						{%- if card.title -%}
-							<h3 class="font-heading h5 m-0">{{- card.title -}}</h3>
+							<h3 class="font-heading m-0 text-[1.3125rem] leading-[1.1] font-bold lg:h5">
+								{{- card.title -}}
+							</h3>
 						{%- endif -%}
 					</div>
 					{%- if card.text -%}
-						<p class="text-charcoal mb-3.5 text-[1.03125rem]">{{- card.text -}}</p>
+						<p class="text-charcoal text-[0.9375rem] lg:text-body-large-mobile mb-3.5">
+							{{- card.text -}}
+						</p>
 					{%- endif -%}
 					{%- if card.meta -%}
-						<p class="text-muted m-0 text-[0.90625rem]">{{- card.meta -}}</p>
+						<p class="text-muted text-button-very-small-desktop m-0">{{- card.meta -}}</p>
 					{%- endif -%}
 				</article>
 			{%- endfor -%}

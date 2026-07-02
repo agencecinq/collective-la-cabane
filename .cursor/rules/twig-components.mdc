@@ -30,11 +30,13 @@ Un composant dans `views/components/` encapsule son markup **et** ses précondit
 - **`label`** pour le libellé accessible d'un `<nav>` (`aria-label`), pas `nav_label` ni `aria_label`.
 - Documenter les `@param` en tête de fichier (docblock Twig).
 - Nommer les params de façon courte et générique : `title`, `items`, `label`, `classes`.
+- Côté modèle Timber, exposer au Twig des noms courts et génériques (`color`, `accent_color`, `text`, `day`) ; pas de suffixes `_class`, `_slug` ou de noms calqués sur les champs ACF (`day_color_class`). Le mapping vers les classes Tailwind vit dans le modèle PHP.
 
 ## DONT
 
 - Pas de `{%- if items -%}` autour d'un `{% include %}` quand le composant peut le faire lui-même.
 - Pas de préfixe redondant sur les params (`nav_label`, `button_title`) quand le contexte du composant est déjà explicite.
+- Pas de suffixe `_class` ou `_slug` sur les méthodes Timber exposées au Twig (`color`, pas `day_color_class`).
 - Pas de duplication de la même garde parent + enfant.
 
 ## Références

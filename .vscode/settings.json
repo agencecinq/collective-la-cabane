@@ -1,0 +1,10 @@
+{
+	"phpsab.fixerEnable": true,
+	"phpsab.snifferEnable": true,
+	"phpsab.standard": "${workspaceFolder}/phpcs.xml",
+	"phpsab.executablePathCS": "${workspaceFolder}/vendor/bin/phpcs",
+	"phpsab.executablePathCBF": "${workspaceFolder}/vendor/bin/phpcbf",
+	"phpcbf.executablePath": "${workspaceFolder}/vendor/bin/phpcbf",
+	"phpcs.executablePath": "${workspaceFolder}/vendor/bin/phpcs",
+	"phpcbf.onsave": true
+}

@@ -36,6 +36,7 @@ class SplitSection {
 					'type'       => 'message',
 					'message'    => __( 'Two columns: rich text on one side, image or video on the other. Use a text link or a button (not both required). Optionally add a tag grid or a notice below the text.', 'collective-la-cabane' ),
 				),
+				...AcfFieldHelpers::settings( $key . '_split_section' ),
 				array(
 					'key'           => 'field_' . $key . '_split_section_image_position',
 					'label'         => __( 'Media position', 'collective-la-cabane' ),
@@ -48,6 +49,9 @@ class SplitSection {
 						'left'  => __( 'Left', 'collective-la-cabane' ),
 					),
 					'default_value' => 'right',
+					'wrapper'       => array(
+						'width' => 6 * 100 / 12,
+					),
 				),
 				array(
 					'key'           => 'field_' . $key . '_split_section_accent_color',
@@ -55,13 +59,16 @@ class SplitSection {
 					'name'          => 'accent_color',
 					'aria-label'    => __( 'Accent color', 'collective-la-cabane' ),
 					'type'          => 'select',
-					'instructions'  => __( 'Color of the overline and decorative elements.', 'collective-la-cabane' ),
+					'instructions'  => __( 'Text and underline colors as Tailwind classes (e.g. text-sky bg-sky).', 'collective-la-cabane' ),
 					'choices'       => array(
-						'sky'  => __( 'Sky', 'collective-la-cabane' ),
-						'teal' => __( 'Teal', 'collective-la-cabane' ),
-						'gold' => __( 'Gold', 'collective-la-cabane' ),
+						'text-teal bg-teal' => __( 'Teal', 'collective-la-cabane' ),
+						'text-sky bg-sky'   => __( 'Sky', 'collective-la-cabane' ),
+						'text-gold bg-gold' => __( 'Gold', 'collective-la-cabane' ),
 					),
-					'default_value' => 'sky',
+					'default_value' => 'text-sky bg-sky',
+					'wrapper'       => array(
+						'width' => 6 * 100 / 12,
+					),
 				),
 				array(
 					'key'           => 'field_' . $key . '_split_section_show_accent',

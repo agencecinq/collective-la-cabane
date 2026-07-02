@@ -2,35 +2,45 @@
  # Blocks: Colored tags
  #}
 
-{%- set dot_colors = {
-	teal: 'bg-teal',
-	sky: 'bg-sky',
-	gold: 'bg-gold'
-} -%}
+{{-
+	include(
+		'blocks/_layout.html.twig',
+		{
+			paddings: block.layout.paddings | default({
+				top: 34,
+				bottom: 34
+			}),
+			id: block.id
+		}
+	)
+-}}
 
-<section id="{{ block.id }}" class="py-16 lg:py-19">
+<section id="{{ block.id }}">
 	<div class="container">
 		{%- if block.content.title -%}
-			<h2 class="font-heading h2 mb-2 text-center">{{- block.content.title -}}</h2>
+			<h2 class="h2 mb-4 text-center">{{- block.content.title -}}</h2>
 		{%- endif -%}
 		{%- if block.content.intro -%}
-			<p class="text-muted mx-auto mb-10 max-w-[40em] text-center text-lg">
+			<p class="text-muted text-s lg:text-l mx-auto mb-8 max-w-[40em] text-center lg:mb-10">
 				{{- block.content.intro -}}
 			</p>
 		{%- endif -%}
 
-		<div class="flex flex-wrap justify-center gap-4">
-			{%- for item in block.content.items | default( [] ) -%}
-				<span
-					class="font-heading border-ink inline-flex items-center gap-2.5 rounded-full border-2 bg-white px-5.5 py-3 text-xl font-semibold"
-				>
+		{%- if block.content.items | length -%}
+			<div class="flex flex-wrap justify-center gap-2.5 lg:gap-4">
+				{%- for item in block.content.items -%}
 					<span
-						class="size-3.5 rotate-45 rounded-[0.1875rem] {{ dot_colors[item.color | default('teal')] }}"
-						aria-hidden="true"
-					></span>
-					{{- item.label -}}
-				</span>
-			{%- endfor -%}
-		</div>
+						class="font-heading border-ink inline-flex items-center gap-2 rounded-full border-2 bg-white px-4 py-2.25 text-center text-base font-semibold lg:gap-2.5 lg:px-5.5 lg:py-3 lg:text-xl"
+					>
+						<span
+							class="size-3.5 rotate-45 rounded-[0.1875rem] {{ item.color | default('bg-teal') }}"
+							aria-hidden="true"
+						>
+						</span>
+						{{- item.label -}}
+					</span>
+				{%- endfor -%}
+			</div>
+		{%- endif -%}
 	</div>
 </section>

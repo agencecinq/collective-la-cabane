@@ -114,6 +114,33 @@ fi
 "${WP[@]}" menu location assign footer-documents footer_documents >/dev/null 2>&1
 "${WP[@]}" menu location assign legals-menu legals >/dev/null 2>&1
 
+if command -v wp >/dev/null 2>&1; then
+	"${WP[@]}" eval '
+		if ( ! function_exists( "update_field" ) ) {
+			return;
+		}
+
+		$theme = get_field( "theme", "option" );
+		if ( ! is_array( $theme ) ) {
+			$theme = array();
+		}
+
+		$footer = is_array( $theme["footer"] ?? null ) ? $theme["footer"] : array();
+
+		$theme["footer"] = array_merge(
+			$footer,
+			array(
+				"tagline"                  => "Un lieu ressource culturel, coopératif et expérimental, ancré à Marseille et sur son territoire.",
+				"email"                    => "contact@collectivelacabane.fr",
+				"show_construction_notice" => 1,
+				"construction_notice"      => "Site en construction 🚧",
+			)
+		);
+
+		update_field( "theme", $theme, "option" );
+	' >/dev/null 2>&1 || true
+fi
+
 echo "Main Menu:"
 "${WP[@]}" menu item list main-menu --fields=title,url --format=table 2>/dev/null
 

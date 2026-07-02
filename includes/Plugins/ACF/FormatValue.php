@@ -8,7 +8,10 @@
 
 namespace CollectiveLaCabane\Plugins\ACF;
 
+use CollectiveLaCabane\Models\SinglePost;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\PostFields;
 use CollectiveLaCabane\Service;
+use Timber\PostCollectionInterface;
 use Timber\Timber;
 
 /**
@@ -38,65 +41,89 @@ class FormatValue implements Service {
 			return $value;
 		}
 
-		$is_page = 'page' === get_post_type( $post_id );
-
 		foreach ( $value as &$layout ) {
 			if ( empty( $layout['acf_fc_layout'] ) ) {
 				continue;
 			}
 
-			// Unique id for every layout (all block types).
 			$layout['id'] = 'block-' . str_replace( '_', '-', $layout['acf_fc_layout'] ) . '-' . uniqid();
 
-			// Child pages by parent: enrich with parent, children, active, index (only on page context).
-			if ( ! $is_page || 'child_pages_by_parent' !== $layout['acf_fc_layout'] ) {
-				continue;
+			if ( 'category_posts' === $layout['acf_fc_layout'] ) {
+				$layout['posts'] = $this->get_block_category_posts( $layout['content'] ?? array() );
 			}
-
-			$parent_page_id = isset( $layout['content']['parent_page'] ) ? (int) $layout['content']['parent_page'] : 0;
-
-			if ( ! $parent_page_id ) {
-				continue;
-			}
-
-			$parent = Timber::get_post( $parent_page_id );
-
-			if ( ! $parent ) {
-				continue;
-			}
-
-			$children = Timber::get_posts(
-				array(
-					'post_type'      => 'page',
-					'post_parent'    => $parent->ID,
-					'posts_per_page' => -1,
-					'orderby'        => array(
-						'menu_order' => 'ASC',
-						'title'      => 'ASC',
-					),
-				)
-			);
-
-			// By default the first child is current. If current page is a direct child or a descendant, set current to the direct child that is self or an ancestor.
-			$current = ! empty( $children ) ? $children[0] : null;
-
-			if ( $children ) {
-				if ( in_array( $parent->ID, get_post_ancestors( $post_id ), true ) ) {
-					$post = Timber::get_post( $post_id );
-
-					if ( $post->parent->ID === $parent->ID ) {
-						$current = $post;
-					} else {
-						$current = $post->parent;
-					}
-				}
-			}
-
-			$layout['parent']   = $parent;
-			$layout['children'] = $children;
-			$layout['current']  = $current;
 		}
 
 		return $value;
+	}
+
+	/**
+	 * Resolves posts for the category_posts block layout.
+	 *
+	 * @param array<string, mixed> $content Block content group.
+	 * @return PostCollectionInterface|array<int, SinglePost>
+	 */
+	private function get_block_category_posts( array $content ) {
+		$selected_ids = $content['posts'] ?? array();
+		$category_id  = isset( $content['category'] ) ? (int) $content['category'] : 0;
+
+		if ( is_array( $selected_ids ) && ! empty( $selected_ids ) ) {
+			return Timber::get_posts(
+				self::upcoming_posts_query_args(
+					array(
+						'post_type'      => 'post',
+						'post__in'       => array_map( 'intval', $selected_ids ),
+						'orderby'        => 'post__in',
+						'posts_per_page' => 3,
+					)
+				)
+			);
+		}
+
+		$args = array(
+			'post_type'      => 'post',
+			'posts_per_page' => 3,
+		);
+
+		if ( $category_id > 0 ) {
+			$args['cat'] = $category_id;
+		}
+
+		return Timber::get_posts( self::upcoming_posts_query_args( $args ) );
+	}
+
+	/**
+	 * Returns query args that exclude posts with a past event date.
+	 *
+	 * @param array<string, mixed> $args Optional Timber/WP_Query args.
+	 * @return array<string, mixed>
+	 */
+	public static function upcoming_posts_query_args( array $args = array() ): array {
+		$meta_query   = $args['meta_query'] ?? array();
+		$meta_query   = is_array( $meta_query ) ? $meta_query : array();
+		$meta_query[] = self::upcoming_event_date_clause();
+
+		$args['meta_query'] = $meta_query;
+
+		if ( empty( $args['orderby'] ) ) {
+			$args['meta_key'] = PostFields::EVENT_DATE_META_KEY;
+			$args['orderby']  = 'meta_value';
+			$args['order']    = $args['order'] ?? 'ASC';
+		}
+
+		return $args;
+	}
+
+	/**
+	 * Returns the meta_query clause for upcoming event dates.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function upcoming_event_date_clause(): array {
+		return array(
+			'key'     => PostFields::EVENT_DATE_META_KEY,
+			'value'   => wp_date( 'Ymd' ),
+			'compare' => '>=',
+			'type'    => 'NUMERIC',
+		);
 	}
 }

@@ -8,6 +8,8 @@
 
 namespace CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts;
 
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\AcfFieldHelpers;
+
 /**
  * Colored tags block.
  */
@@ -33,6 +35,13 @@ class ColoredTags {
 					'aria-label' => __( 'About this block', 'collective-la-cabane' ),
 					'type'       => 'message',
 					'message'    => __( 'List of values, principles or keywords, each with a colored dot. Suitable for values, skills, themes or any labeled list.', 'collective-la-cabane' ),
+				),
+				...AcfFieldHelpers::settings( $key . '_colored_tags' ),
+				array(
+					'key'        => 'field_' . $key . '_colored_tags_content_tab',
+					'label'      => __( 'Content', 'collective-la-cabane' ),
+					'aria-label' => __( 'Content', 'collective-la-cabane' ),
+					'type'       => 'tab',
 				),
 				array(
 					'key'        => 'field_' . $key . '_colored_tags_content',
@@ -85,11 +94,11 @@ class ColoredTags {
 									'type'            => 'select',
 									'instructions'    => __( 'Color of the bullet dot before the label.', 'collective-la-cabane' ),
 									'choices'         => array(
-										'teal' => __( 'Teal', 'collective-la-cabane' ),
-										'sky'  => __( 'Sky', 'collective-la-cabane' ),
-										'gold' => __( 'Gold', 'collective-la-cabane' ),
+										'bg-teal' => __( 'Teal', 'collective-la-cabane' ),
+										'bg-sky'  => __( 'Sky', 'collective-la-cabane' ),
+										'bg-gold' => __( 'Gold', 'collective-la-cabane' ),
 									),
-									'default_value'   => 'teal',
+									'default_value'   => 'bg-teal',
 									'parent_repeater' => 'field_' . $key . '_colored_tags_content_items',
 								),
 							),

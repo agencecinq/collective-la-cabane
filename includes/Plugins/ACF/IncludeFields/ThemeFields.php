@@ -111,15 +111,20 @@ class ThemeFields implements Service {
 								'aria-label'   => __( 'Tagline', 'collective-la-cabane' ),
 								'type'         => 'textarea',
 								'rows'         => 3,
+								'default_value' => __(
+									'A cultural, cooperative and experimental resource space, rooted in Marseille and its territory.',
+									'collective-la-cabane'
+								),
 								'instructions' => __( 'Short description displayed in the footer.', 'collective-la-cabane' ),
 							),
 							array(
-								'key'          => 'field_' . $key . '_footer_email',
-								'label'        => __( 'Contact email', 'collective-la-cabane' ),
-								'name'         => 'email',
-								'aria-label'   => __( 'Contact email', 'collective-la-cabane' ),
-								'type'         => 'email',
-								'instructions' => __( 'Email address displayed in the footer.', 'collective-la-cabane' ),
+								'key'           => 'field_' . $key . '_footer_email',
+								'label'         => __( 'Contact email', 'collective-la-cabane' ),
+								'name'          => 'email',
+								'aria-label'    => __( 'Contact email', 'collective-la-cabane' ),
+								'type'          => 'email',
+								'default_value' => 'contact@collectivelacabane.fr',
+								'instructions'  => __( 'Email address displayed in the footer.', 'collective-la-cabane' ),
 							),
 							array(
 								'key'           => 'field_' . $key . '_footer_show_construction_notice',
@@ -136,6 +141,7 @@ class ThemeFields implements Service {
 								'name'              => 'construction_notice',
 								'aria-label'        => __( 'Construction notice', 'collective-la-cabane' ),
 								'type'              => 'text',
+								'default_value'     => __( 'Site under construction', 'collective-la-cabane' ),
 								'conditional_logic' => array(
 									array(
 										array(

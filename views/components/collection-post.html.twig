@@ -1,0 +1,19 @@
+{#
+ # Post grid items (archive + AJAX load more).
+ #
+ # @param array posts  Posts.
+ # @param int   offset Query offset for the current batch.
+ #}
+
+{%- for post in posts -%}
+	<div class="col-span-full lg:col-span-4" data-dom="post">
+		{{-
+			include(
+				'components/tease-post-archive.html.twig',
+				{
+					post: post
+				}
+			)
+		-}}
+	</div>
+{%- endfor -%}

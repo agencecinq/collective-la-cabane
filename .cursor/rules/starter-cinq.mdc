@@ -16,7 +16,7 @@ Quand l'utilisateur démarre un nouveau projet, applique la règle `init-nouveau
 - **CSS** : Tailwind CSS v4, configuré en CSS pur (pas de `tailwind.config.js`). Tous les tokens sont déclarés dans le bloc `@theme` de `src/stylesheets/theme.css`. Le styling des composants se fait dans les `.twig` (classes utilitaires), pas dans des feuilles `components/*.css` (voir `tailwind-twig`).
 - **JS** : TypeScript. Composants dans `src/scripts/components/*.ts`, montés via `piecesjs`. L'objet global `cinq` (données du thème : `text_domain`, `ajax_url`, `nonce`, etc.) est injecté côté PHP dans `includes/Setup/Enqueue.php` et typé dans `src/scripts/.d.ts`. Libs courantes : GSAP, Splide, et les packages internes `@agencecinq/drawer`, `@agencecinq/modal`, `@agencecinq/utils`, `@19h47/accordion`.
 - **PHP** : POO, PSR-4, standards WordPress (phpcs + wpcs, voir `phpcs.xml`). Le namespace racine est mappé sur `includes/`. Les classes sont rangées comme les fichiers du core WordPress (le hook `after_setup_theme` vit dans `includes/Setup/`, etc.).
-- **Champs** : ACF. Les groupes sont définis en PHP dans `includes/Plugins/ACF/IncludeFields/` (et leurs `Layouts/` pour les blocs flexibles), pas seulement en JSON.
+- **Champs** : ACF. Les groupes sont définis en PHP dans `includes/Plugins/ACF/IncludeFields/` (et leurs `Layouts/` pour les blocs flexibles), pas seulement en JSON. Les champs d'un post type passent par un onglet + groupe `general` (voir `acf-cpt-fields`).
 - **CPT / taxonomies** : à créer dans `includes/Post/` et `includes/Taxonomy/` (le starter livre `Post/Page.php` ; les CPT et taxonomies spécifiques sont ajoutés par projet).
 - **i18n** : text domain unique, fichiers dans `languages/` (`.pot` source, `.po`/`.mo` par langue).
 - **Déploiement** : `deploy.sh` (build prod + purge des fichiers de dev), déclenché par le workflow `.github/workflows/release.yml` sur tag `v*`.
@@ -73,9 +73,11 @@ DO :
 - Déclarer les tokens de design dans `@theme` de `theme.css` (noms en anglais, sizes en rem, letter-spacing en em, voir `design-tokens`).
 - Passer les chaînes utilisateur par les fonctions i18n.
 - Nommer les blocs ACF par structure ou fonction, pas par page (voir `acf-blocks-reusability`).
+- Ranger les champs ACF d'un post type dans un onglet + groupe `general` (voir `acf-cpt-fields`).
 - Commits en anglais avec gitmoji (voir la règle `git-commits`).
 - Styler header, footer, blocs et composants avec Tailwind directement dans les `.twig` (voir `tailwind-twig`).
 - Enrichir le markup avec schema.org quand un type correspond (voir `schema-org`).
+- Avant de proposer du code ou une architecture custom (ACF, Timber, Vite, etc.), vérifier d'abord la doc officielle, le code du thème courant et du starter (`wp-cinquante-et-un`) : une option native existe souvent déjà.
 - Encapsuler les gardes d'affichage dans les composants Twig inclus (voir `twig-components`).
 - Espacer les filtres Twig comme en WPCS : `foo | bar( 'x' ) | baz` (voir `twig-wpcs`, option Prettier `twigFollowOfficialCodingStandards: false`).
 
@@ -91,6 +93,7 @@ DONT :
 - Pas de backgrounds décoratifs preset (dégradés, fills de section) dans les templates du starter.
 - Ne pas modifier l'identité agence lors d'un renommage.
 - Pas de préfixe de page dans les slugs de blocs ACF (`home_`, `about_`, etc.) ; voir `acf-blocks-reusability`.
+- Pas de toolbar ACF custom ni de champs structurés de contournement tant qu'une option native ACF/WordPress suffit (ex. `toolbar => 'full'` pour le color picker WYSIWYG) ; voir `acf-blocks-reusability`.
 - Pas d'emoji ni de tiret cadratin dans les contenus rédigés.
 
 ## Faire évoluer ces règles
@@ -112,3 +115,4 @@ Règles dédiées existantes :
 - `twig-components` : gardes et nommage des params dans les composants Twig réutilisables.
 - `twig-wpcs` : espacement des filtres et parenthèses dans les templates Twig.
 - `acf-blocks-reusability` : nommage et conception des blocs ACF flexibles réutilisables sur toutes les pages.
+- `acf-cpt-fields` : onglet General et groupe `general` pour les champs ACF des post types.

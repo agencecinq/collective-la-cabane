@@ -1,0 +1,42 @@
+{#
+ # Archive post card (grid).
+ #
+ # @param SinglePost post
+ #}
+
+<a
+	href="{{ post.link }}"
+	class="border-ink bg-white text-ink shadow-brutal-sm block overflow-hidden rounded-2xl border-2 no-underline transition-transform duration-200 ease-out hover:-translate-y-0.5"
+>
+	<div class="border-ink bg-cream/60 relative aspect-[16/10] overflow-hidden border-b-2">
+		{%- if post.thumbnail -%}
+			{{-
+				include(
+					'components/image.html.twig',
+					{
+						image: post.thumbnail,
+						classes: ['size-full object-cover object-center']
+					}
+				)
+			-}}
+		{%- else -%}
+			<div class="text-muted flex size-full items-center justify-center font-mono text-xs">
+				{{- __('Visual', 'collective-la-cabane') -}}
+			</div>
+		{%- endif -%}
+	</div>
+
+	<div class="p-5">
+		{%- if post.primary_category_name -%}
+			<p class="font-heading {{ post.accent_color }} m-0 text-[0.8125rem] font-semibold">
+				{{- post.primary_category_name -}}
+			</p>
+		{%- endif -%}
+
+		<h3 class="font-heading mt-1 mb-1.5 text-xl font-bold">{{- post.title -}}</h3>
+
+		{%- if post.text -%}
+			<p class="text-muted m-0 text-[0.9375rem]">{{- post.text -}}</p>
+		{%- endif -%}
+	</div>
+</a>

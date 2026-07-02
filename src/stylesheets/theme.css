@@ -183,6 +183,8 @@
 	--radius-6: --spacing(1.5);
 	--radius-10: --spacing(2.5);
 	--radius-15: --spacing(3.75);
+	--radius-16: --spacing(4);
+	--radius-18: --spacing(4.5);
 	--radius-20: --spacing(5);
 	--radius-25: --spacing(6.25);
 	--radius-35: --spacing(8.75);

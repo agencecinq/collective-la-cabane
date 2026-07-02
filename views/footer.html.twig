@@ -30,23 +30,95 @@
 		__('Site under construction', 'collective-la-cabane')
 	)
 -%}
+{%- set mobile_footer_items = footer_items | merge(document_items) -%}
 
 <footer
 	id="contact"
-	class="border-ink border-t-2"
+	class="border-ink bg-cream text-ink border-t-2"
 	role="contentinfo"
 	itemscope
 	itemtype="https://schema.org/WPFooter"
 >
-	<div class="container pt-16 pb-7">
-		<div class="grid grid-cols-1 gap-10 pb-11 lg:grid-cols-[1.4fr_1fr_1fr]">
-			<div itemscope itemtype="https://schema.org/Organization">
-				<a
-					href="{{ site.link }}"
-					class="mb-4 flex items-center gap-3 no-underline"
-					itemprop="url"
-					aria-label="{{ site.name }}"
+	<div class="container py-7.5 pb-6 lg:pt-16 lg:pb-7">
+		<div itemscope itemtype="https://schema.org/Organization" class="lg:hidden">
+			<div class="mb-3.5 flex items-center gap-2.5">
+				<img
+					src="{{ asset('src/img/png/cabane-house.png') }}"
+					alt=""
+					width="42"
+					height="42"
+					class="h-auto w-10.5"
+					itemprop="logo"
+					loading="lazy"
+					decoding="async"
+				/>
+				<span
+					class="font-heading text-[1.1875rem] leading-none font-bold"
+					itemprop="name"
 				>
+					{{- site.name | split(' ', 2) | join('<br>') | raw -}}
+				</span>
+			</div>
+
+			<p
+				class="text-charcoal text-body-small-mobile mb-3.5 max-w-[26em]"
+				itemprop="description"
+			>
+				{{- footer_tagline -}}
+			</p>
+
+			<a
+				href="mailto:{{ footer_email | e('url') }}"
+				class="text-ink hover:text-teal border-gold text-body-small-mobile border-b-2 no-underline transition-colors duration-200 ease-out"
+				itemprop="email"
+			>
+				{{- footer_email -}}
+			</a>
+
+			{%- if mobile_footer_items | length -%}
+				<nav
+					class="mt-5"
+					aria-label="{{ __('Footer navigation', 'collective-la-cabane') }}"
+				>
+					<ul class="m-0 flex list-none flex-wrap gap-x-4 gap-y-2 p-0">
+						{%- for item in mobile_footer_items -%}
+							<li itemscope itemtype="https://schema.org/SiteNavigationElement">
+								<a
+									href="{{ item.url }}"
+									itemprop="url"
+									class="text-charcoal text-body-small-mobile hover:text-teal no-underline transition-colors duration-200 ease-out"
+									{{
+									item.is_target_blank or item.is_external
+										? 'target="' ~ item.target ~ '" rel="noopener noreferrer"'
+									}}
+								>
+									<span itemprop="name">{{- item.title -}}</span>
+								</a>
+							</li>
+						{%- endfor -%}
+					</ul>
+				</nav>
+			{%- endif -%}
+
+			<p class="text-muted text-mention-small mt-5 mb-0">
+				{{-
+					__('© %1$s %2$s · Marseille', 'collective-la-cabane') | format(
+						'now' | date('Y'),
+						site.name
+					)
+				-}}
+				{%- if
+					(footer_settings.show_construction_notice | default(true))
+						and footer_construction_notice -%}
+					<span aria-hidden="true"> · </span>
+					<span class="italic">{{- footer_construction_notice -}}</span>
+				{%- endif -%}
+			</p>
+		</div>
+
+		<div class="hidden lg:grid lg:grid-cols-[1.4fr_1fr_1fr] lg:gap-10 lg:pb-11">
+			<div itemscope itemtype="https://schema.org/Organization">
+				<div class="mb-4 flex items-center gap-3">
 					<img
 						src="{{ asset('src/img/png/cabane-house.png') }}"
 						alt=""
@@ -57,24 +129,37 @@
 						loading="lazy"
 						decoding="async"
 					/>
-					<span class="font-heading text-[1.375rem] leading-[1.05] font-bold" itemprop="name">
+					<span class="text-brand" itemprop="name">
 						{{- site.name | split(' ', 2) | join('<br>') | raw -}}
 					</span>
-				</a>
+				</div>
 
-				<p class="text-charcoal mb-4 max-w-[26em] text-base" itemprop="description">
+				<p class="text-charcoal text-body-medium-desktop mb-4 max-w-[26em]" itemprop="description">
 					{{- footer_tagline -}}
 				</p>
 
-				<p class="m-0 text-base">
+				<p class="text-body-medium-desktop m-0">
 					<a
 						href="mailto:{{ footer_email | e('url') }}"
-						class="hover:text-teal border-gold border-b-2 no-underline transition-colors duration-200 ease-out"
+						class="text-ink hover:text-teal border-gold border-b-2 no-underline transition-colors duration-200 ease-out"
 						itemprop="email"
 					>
 						{{- footer_email -}}
 					</a>
 				</p>
+			</div>
+
+			<div id="documents">
+				{{-
+					include(
+						'components/footer-nav.html.twig',
+						{
+							title: __('Founding documents', 'collective-la-cabane'),
+							items: document_items,
+							label: __('Footer founding documents navigation', 'collective-la-cabane')
+						}
+					)
+				-}}
 			</div>
 
 			{{-
@@ -87,21 +172,10 @@
 					}
 				)
 			-}}
-
-			{{-
-				include(
-					'components/footer-nav.html.twig',
-					{
-						title: __('Founding documents', 'collective-la-cabane'),
-						items: document_items,
-						label: __('Footer founding documents navigation', 'collective-la-cabane')
-					}
-				)
-			-}}
 		</div>
 
 		<div
-			class="border-ink text-muted flex flex-wrap items-center justify-between gap-3 border-t-2 pt-5.5 text-[0.875rem]"
+			class="border-ink text-muted text-mention-large hidden flex-wrap items-center justify-between gap-3 border-t-2 pt-5.5 lg:flex"
 		>
 			<span>
 				{{-
@@ -112,7 +186,7 @@
 				-}}
 			</span>
 
-			<div class="flex flex-wrap items-center gap-4.5">
+			<span class="flex flex-wrap items-center gap-4.5">
 				{%- if legal_items -%}
 					<nav aria-label="{{ __('Legal navigation', 'collective-la-cabane') }}">
 						<ul class="m-0 flex list-none flex-wrap items-center gap-4.5 p-0">
@@ -121,7 +195,7 @@
 									<a
 										href="{{ item.url }}"
 										itemprop="url"
-										class="text-muted hover:text-teal no-underline transition-colors duration-200 ease-out"
+										class="text-muted text-mention-large hover:text-teal no-underline transition-colors duration-200 ease-out"
 										{{
 										item.is_target_blank or item.is_external
 											? 'target="' ~ item.target ~ '" rel="noopener noreferrer"'
@@ -140,7 +214,7 @@
 						and footer_construction_notice -%}
 					<span class="italic">{{- footer_construction_notice -}}</span>
 				{%- endif -%}
-			</div>
+			</span>
 		</div>
 	</div>
 </footer>
