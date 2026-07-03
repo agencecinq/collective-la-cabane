@@ -34,9 +34,25 @@ class CtaBanner {
 					'name'       => 'message',
 					'aria-label' => __( 'About this block', 'collective-la-cabane' ),
 					'type'       => 'message',
-					'message'    => __( 'Full-width dark call-to-action band with centered title, text and up to 2 buttons. Ideal at the bottom of a page to drive membership, contact or external actions.', 'collective-la-cabane' ),
+					'message'    => __( 'Full-width call-to-action band with centered title, text and up to 2 buttons. Use the dark theme for membership actions or the sky theme for contact prompts.', 'collective-la-cabane' ),
 				),
 				...AcfFieldHelpers::settings( $key . '_cta_banner' ),
+				array(
+					'key'           => 'field_' . $key . '_cta_banner_theme',
+					'label'         => __( 'Theme', 'collective-la-cabane' ),
+					'name'          => 'theme',
+					'aria-label'    => __( 'Theme', 'collective-la-cabane' ),
+					'type'          => 'select',
+					'instructions'  => __( 'Background color of the band.', 'collective-la-cabane' ),
+					'choices'       => array(
+						'ink' => __( 'Dark (ink)', 'collective-la-cabane' ),
+						'sky' => __( 'Sky blue', 'collective-la-cabane' ),
+					),
+					'default_value' => 'ink',
+					'wrapper'       => array(
+						'width' => 6 * 100 / 12,
+					),
+				),
 				array(
 					'key'           => 'field_' . $key . '_cta_banner_show_stars',
 					'label'         => __( 'Decorative stars', 'collective-la-cabane' ),
@@ -107,6 +123,7 @@ class CtaBanner {
 									'choices'         => array(
 										'bg-discord text-white' => __( 'Discord', 'collective-la-cabane' ),
 										'bg-gold text-ink' => __( 'Gold', 'collective-la-cabane' ),
+										'bg-cream text-ink' => __( 'Cream', 'collective-la-cabane' ),
 									),
 									'default_value'   => 'bg-discord text-white',
 									'parent_repeater' => 'field_' . $key . '_cta_banner_content_links',

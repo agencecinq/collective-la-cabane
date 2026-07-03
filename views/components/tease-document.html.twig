@@ -1,0 +1,30 @@
+{#
+ # Tease: Document card
+ #}
+
+{%- set file_url = post.file_url() -%}
+{%- set tag = file_url ? 'a' : 'article' -%}
+
+<{{ tag }}
+	class="border-ink bg-white text-ink shadow-card flex items-center gap-5 rounded-16 border-[2.5px] px-6.5 py-5.5 no-underline transition-transform duration-200 ease-out{% if file_url %} hover:translate-x-1.5{% endif %}"
+	{% if file_url %}href="{{ file_url }}" download{% endif %}
+>
+	<span class="text-h5-mobile lg:text-h5-desktop leading-none" aria-hidden="true">{{- post.icon() -}}</span>
+
+	<div class="min-w-0 flex-1">
+		<h3 class="font-heading text-brand-desktop m-0 leading-tight font-bold">
+			{{- post.title -}}
+		</h3>
+		{%- if post.content -%}
+			<div class="text-muted text-button-small-desktop mt-0.5 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+				{{- post.content -}}
+			</div>
+		{%- endif -%}
+	</div>
+
+	{%- if file_url -%}
+		<span class="font-heading text-teal text-button-small-desktop shrink-0 font-bold whitespace-nowrap">
+			{{- __('PDF · Download ↓', 'collective-la-cabane') -}}
+		</span>
+	{%- endif -%}
+</{{ tag }}>

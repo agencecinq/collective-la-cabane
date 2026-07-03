@@ -39,11 +39,13 @@ class Init {
 			WPImageEditor::class,
 			WPSettings::class,
 			Post::class,
+			\CollectiveLaCabane\Post\Project::class,
+			\CollectiveLaCabane\Post\Document::class,
+			\CollectiveLaCabane\Taxonomy\ProjectType::class,
 			GeneralTemplate::class,
 			// Post & template.
 			PostTemplate\BodyClass::class,
 			PostTemplate\PostClass::class,
-			Template\Loader::class,
 			Template\PostStates::class,
 			// Build & assets.
 			Vite::class,
@@ -52,13 +54,15 @@ class Init {
 			Plugins\ACF\SavePost::class,
 			Plugins\ACF\FormatValue::class,
 			Plugins\ACF\Wysiwyg\TinyMce::class,
-			Plugins\ACF\Wysiwyg\InlineColorFormatter::class,
 			Plugins\ACF\IncludeFields\ArchivePostsFields::class,
+			Plugins\ACF\IncludeFields\PageFields::class,
 			Plugins\ACF\IncludeFields\BlocksFields::class,
 			Plugins\ACF\IncludeFields\ClonesFields::class,
 			Plugins\ACF\IncludeFields\PageParentOrChildFields::class,
 			Plugins\ACF\IncludeFields\ThemeFields::class,
 			Plugins\ACF\IncludeFields\PostFields::class,
+			Plugins\ACF\IncludeFields\DocumentFields::class,
+			Plugins\ACF\IncludeFields\DocumentsPageFields::class,
 			// Yoast.
 			Plugins\WordpressSeo\AdminInit::class,
 		);

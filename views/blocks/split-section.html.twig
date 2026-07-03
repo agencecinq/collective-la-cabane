@@ -23,23 +23,37 @@
 <section class="overflow-hidden" id="{{ block.id }}">
 	<div class="container grid items-center gap-7 {{ has_visual ? 'lg:grid-cols-2 lg:gap-13' : '' }}">
 		<div class="{{ block.image_position == 'left' ? 'lg:order-2' : 'lg:order-1' }}">
-			{%- if block.content.overline -%}
-				<p class="font-heading h-on-title mb-2 {{ accent[0] }}">
-					{{- block.content.overline -}}
-				</p>
-			{%- endif -%}
+			{%- if block.index_number -%}
+				{{-
+					include(
+						'components/numbered-heading.html.twig',
+						{
+							index_number: block.index_number,
+							title: block.content.title,
+							show_accent: block.show_accent,
+							accent_bg: accent[1]
+						}
+					)
+				-}}
+			{%- else -%}
+				{%- if block.content.overline -%}
+					<p class="font-heading h-on-title mb-2 {{ accent[0] }}">
+						{{- block.content.overline -}}
+					</p>
+				{%- endif -%}
 
-			{%- if block.content.title -%}
-				<h2 class="font-heading mb-3.5 text-[1.75rem] leading-[1.05] font-bold lg:h2 lg:mb-4.5 lg:leading-[1.1]">
-					{{- block.content.title -}}
-				</h2>
-			{%- endif -%}
+				{%- if block.content.title -%}
+					<h2 class="font-heading mb-3.5 text-[1.75rem] leading-[1.05] font-bold lg:h2 lg:mb-4.5 lg:leading-[1.1]">
+						{{- block.content.title -}}
+					</h2>
+				{%- endif -%}
 
-			{%- if block.show_accent -%}
-				<div
-					class="rounded-organic mb-5.5 h-1.5 w-32.5 {{ accent[1] }}"
-					aria-hidden="true"
-				></div>
+				{%- if block.show_accent -%}
+					<div
+						class="rounded-organic mb-5.5 h-1.5 w-32.5 {{ accent[1] }}"
+						aria-hidden="true"
+					></div>
+				{%- endif -%}
 			{%- endif -%}
 
 			{%- if block.content.text -%}

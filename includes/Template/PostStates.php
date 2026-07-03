@@ -46,6 +46,10 @@ class PostStates implements Service {
 			$post_states[] = __( 'Blocks Page', 'collective-la-cabane' );
 		}
 
+		if ( 'page-templates/documents-page.php' === get_post_meta( $post->ID, '_wp_page_template', true ) ) {
+			$post_states[] = __( 'Documents Page', 'collective-la-cabane' );
+		}
+
 		return $post_states;
 	}
 }

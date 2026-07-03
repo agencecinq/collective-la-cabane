@@ -1,0 +1,40 @@
+{#
+ # Tease: Project card
+ #}
+
+<a
+	href="{{ post.link }}"
+	class="border-ink bg-white text-ink shadow-brutal-sm block overflow-hidden rounded-2xl border-[2.5px] no-underline transition-transform duration-200 ease-out hover:-translate-y-0.5"
+>
+	<div class="border-ink aspect-16/10 overflow-hidden border-b-[2.5px]">
+		{%- if post.thumbnail -%}
+			{{-
+				include(
+					'components/image.html.twig',
+					{
+						image: post.thumbnail,
+						classes: ['size-full', 'object-cover']
+					}
+				)
+			-}}
+		{%- else -%}
+			<div
+				class="flex size-full items-center justify-center bg-[repeating-linear-gradient(45deg,var(--color-cream-border)_0_0.875rem,var(--color-cream-light)_0_1.75rem)]"
+				aria-hidden="true"
+			>
+				<span class="font-mono text-xs text-muted">{{- __('Project visual', 'collective-la-cabane') -}}</span>
+			</div>
+		{%- endif -%}
+	</div>
+
+	<div class="px-5 py-4.5">
+		{%- if post.badge_label() -%}
+			<p class="font-heading {{ post.badge_color_class() }} m-0 text-sm">
+				{{- post.badge_label() -}}
+			</p>
+		{%- endif -%}
+		<h3 class="font-heading m-0 mt-1 text-xl leading-tight font-bold">
+			{{- post.title -}}
+		</h3>
+	</div>
+</a>

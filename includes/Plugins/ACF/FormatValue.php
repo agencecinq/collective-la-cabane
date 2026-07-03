@@ -8,7 +8,9 @@
 
 namespace CollectiveLaCabane\Plugins\ACF;
 
-use CollectiveLaCabane\Models\SinglePost;
+use CollectiveLaCabane\Models\{ SinglePost, SingleProject };
+use CollectiveLaCabane\Post\Project;
+use CollectiveLaCabane\Taxonomy\ProjectType;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\PostFields;
 use CollectiveLaCabane\Service;
 use Timber\PostCollectionInterface;
@@ -51,6 +53,10 @@ class FormatValue implements Service {
 			if ( 'category_posts' === $layout['acf_fc_layout'] ) {
 				$layout['posts'] = $this->get_block_category_posts( $layout['content'] ?? array() );
 			}
+
+			if ( 'project_cards' === $layout['acf_fc_layout'] ) {
+				$layout['projects'] = $this->get_block_projects( $layout['content'] ?? array() );
+			}
 		}
 
 		return $value;
@@ -89,6 +95,52 @@ class FormatValue implements Service {
 		}
 
 		return Timber::get_posts( self::upcoming_posts_query_args( $args ) );
+	}
+
+	/**
+	 * Resolves projects for the project_cards block layout.
+	 *
+	 * @param array<string, mixed> $content Block content group.
+	 * @return PostCollectionInterface|array<int, SingleProject>
+	 */
+	private function get_block_projects( array $content ) {
+		$selected_ids = $content['projects'] ?? array();
+		$type_id      = isset( $content['project_type'] ) ? (int) $content['project_type'] : 0;
+		$limit        = isset( $content['limit'] ) ? (int) $content['limit'] : 3;
+
+		$limit = max( 1, min( 12, $limit ) );
+
+		if ( is_array( $selected_ids ) && ! empty( $selected_ids ) ) {
+			$selected_ids = array_map( 'intval', $selected_ids );
+
+			return Timber::get_posts(
+				array(
+					'post_type'      => Project::POST_TYPE,
+					'post__in'       => $selected_ids,
+					'orderby'        => 'post__in',
+					'posts_per_page' => count( $selected_ids ),
+				)
+			);
+		}
+
+		$args = array(
+			'post_type'      => Project::POST_TYPE,
+			'posts_per_page' => $limit,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+		);
+
+		if ( $type_id > 0 ) {
+			$args['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+				array(
+					'taxonomy' => ProjectType::TAXONOMY,
+					'field'    => 'term_id',
+					'terms'    => $type_id,
+				),
+			);
+		}
+
+		return Timber::get_posts( $args );
 	}
 
 	/**

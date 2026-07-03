@@ -8,6 +8,7 @@
 
 namespace CollectiveLaCabane;
 
+use CollectiveLaCabane\Post\Document;
 use CollectiveLaCabane\Service;
 use CollectiveLaCabane\Template\ArchivePostsQuery;
 use Timber\Timber;
@@ -77,8 +78,39 @@ class Post implements Service {
 		$post_type      = isset( $_GET['postType'] ) ? sanitize_key( wp_unslash( $_GET['postType'] ) ) : 'post';
 		$offset         = isset( $_GET['offset'] ) ? absint( wp_unslash( $_GET['offset'] ) ) : 0;
 		$posts_per_page = isset( $_GET['postsPerPage'] ) ? absint( wp_unslash( $_GET['postsPerPage'] ) ) : (int) get_option( 'posts_per_page' );
-		$filters        = isset( $_GET['filters'] ) ? json_decode( wp_unslash( $_GET['filters'] ), true ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		$category_id    = null;
+
+		if ( Document::POST_TYPE === $post_type ) {
+			$documents = Timber::get_posts(
+				array(
+					'post_type'      => Document::POST_TYPE,
+					'posts_per_page' => $posts_per_page,
+					'offset'         => $offset,
+					'post_status'    => 'publish',
+					'orderby'        => array(
+						'menu_order' => 'ASC',
+						'title'      => 'ASC',
+					),
+				)
+			);
+			$html      = Timber::compile(
+				'components/collection-document.html.twig',
+				array(
+					'documents' => $documents,
+				)
+			);
+
+			wp_send_json(
+				array(
+					'html'       => wp_json_encode( $html ),
+					'foundPosts' => (int) $documents->found_posts,
+				)
+			);
+
+			wp_die();
+		}
+
+		$filters     = isset( $_GET['filters'] ) ? json_decode( wp_unslash( $_GET['filters'] ), true ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$category_id = null;
 
 		if ( ! empty( $filters ) && is_array( $filters ) ) {
 			foreach ( $filters as $filter ) {

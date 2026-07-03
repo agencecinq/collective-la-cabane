@@ -11,7 +11,8 @@ namespace CollectiveLaCabane\Setup;
 
 use CollectiveLaCabane\Service;
 use Timber\{Timber, Site };
-use CollectiveLaCabane\Models\{ CategoryArchive, Home, Page, SinglePost };
+use CollectiveLaCabane\Models\{ CategoryArchive, Home, Page, SingleDocument, SinglePost, SingleProject };
+use CollectiveLaCabane\Post\{ Document, Project };
 use WP_Post;
 
 /**
@@ -104,14 +105,16 @@ class Context extends Site implements Service {
 	 */
 	public function add_post_classmap( array $classmap ): array {
 		$custom_classmap = array(
-			'page'                   => function ( WP_Post $post ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- Reserved for future use.
+			'page'             => function ( WP_Post $post ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- Reserved for future use.
 				if ( is_home() ) {
 					return Home::class;
 				}
 
 				return Page::class;
 			},
-			'post'                   => SinglePost::class,
+			'post'                => SinglePost::class,
+			Project::POST_TYPE    => SingleProject::class,
+			Document::POST_TYPE   => SingleDocument::class,
 		);
 
 		return array_merge( $classmap, $custom_classmap );

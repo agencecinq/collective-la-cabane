@@ -1,0 +1,36 @@
+{#
+ # Project archive
+ #
+ # @package CollectiveLaCabane
+ #}
+
+{% extends 'index.html.twig' %}
+
+{%- block content -%}
+	<main id="content" role="main">
+		{%- block header -%}
+			{{- include('header.html.twig', { classes: [ 'relative z-10' ] } ) -}}
+		{%- endblock -%}
+
+		<section class="container px-7 pt-17.5 pb-20">
+			<h1 class="h1 mb-5">{{- function('post_type_archive_title') -}}</h1>
+
+			{%- if posts -%}
+				<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+					{%- for project in posts -%}
+						{{-
+							include(
+								'components/tease-project.html.twig',
+								{
+									post: project
+								}
+							)
+						-}}
+					{%- endfor -%}
+				</div>
+			{%- else -%}
+				<p class="text-charcoal text-l">{{- __('No projects found.', 'collective-la-cabane') -}}</p>
+			{%- endif -%}
+		</section>
+	</main>
+{%- endblock -%}

@@ -29,9 +29,11 @@ use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\LatestPosts;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Marquee;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\MediaText;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\MultiColumn;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\NumberedSection;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\PageIntroduction;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Presentation;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Process;
+use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\ProjectCards;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Push;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Styleguide;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Support;
@@ -55,6 +57,8 @@ class BlocksFields implements Service {
 		QuickLinks::class,
 		TagGrid::class,
 		SplitSection::class,
+		NumberedSection::class,
+		ProjectCards::class,
 		FeatureCards::class,
 		ColoredTags::class,
 		CategoryPosts::class,

@@ -12,7 +12,15 @@
 	)
 -}}
 
-<section id="{{ block.id }}" class="border-ink bg-ink text-cream relative border-t-2">
+<section
+	id="{{ block.id }}"
+	class="{{
+	html_classes(
+		'border-ink relative border-t-2',
+		block.theme | default('ink') == 'sky' ? 'bg-sky text-cream' : 'bg-ink text-cream'
+	)
+	}}"
+>
 	{%- if block.show_stars -%}
 		<img
 			src="{{ asset('src/img/png/star-blue2.png') }}"

@@ -1,0 +1,18 @@
+{#
+ # Document list items (page listing + AJAX load more).
+ #
+ # @param array documents Document posts.
+ #}
+
+{%- for document in documents -%}
+	<div data-dom="post">
+		{{-
+			include(
+				'components/tease-document.html.twig',
+				{
+					post: document
+				}
+			)
+		-}}
+	</div>
+{%- endfor -%}

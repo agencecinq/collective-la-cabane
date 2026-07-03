@@ -38,6 +38,15 @@ class SplitSection {
 				),
 				...AcfFieldHelpers::settings( $key . '_split_section' ),
 				array(
+					'key'          => 'field_' . $key . '_split_section_index',
+					'label'        => __( 'Index number', 'collective-la-cabane' ),
+					'name'         => 'index_number',
+					'aria-label'   => __( 'Index number', 'collective-la-cabane' ),
+					'type'         => 'text',
+					'instructions' => __( 'Displayed before the title (e.g. 01). Replaces the overline when set.', 'collective-la-cabane' ) . ' <em>(' . __( 'Optional', 'collective-la-cabane' ) . ')</em>.',
+					'placeholder'  => '01',
+				),
+				array(
 					'key'           => 'field_' . $key . '_split_section_image_position',
 					'label'         => __( 'Media position', 'collective-la-cabane' ),
 					'name'          => 'image_position',

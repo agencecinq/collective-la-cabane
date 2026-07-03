@@ -1,0 +1,17 @@
+<?php
+/**
+ * Single project template file
+ *
+ * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
+ *
+ * @package WordPress
+ * @subpackage CollectiveLaCabane
+ * @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
+ */
+
+use Timber\Timber;
+
+$templates = array( 'pages/single-project.html.twig' );
+$data      = Timber::context();
+
+Timber::render( $templates, $data );

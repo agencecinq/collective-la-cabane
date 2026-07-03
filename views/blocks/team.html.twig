@@ -6,47 +6,69 @@
 	include(
 		'blocks/_layout.html.twig',
 		{
-			paddings: block.layout.paddings,
+			paddings: block.layout.paddings | default({ top: 70, bottom: 70 }),
 			id: block.id
 		}
 	)
 -}}
 
-<div id="{{ block.id }}">
-	<div class="container grid grid-cols-2 gap-x-2.5 gap-y-10 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-15">
-		{% for member in block.content.members %}
-			<div class="col-span-1 space-y-7.5 text-center">
-				<div class="bg-green mx-auto aspect-square w-25 lg:w-50 max-w-full h-auto overflow-hidden rounded-full object-cover object-center">
-					{{-
-						include(
-							'components/image.html.twig',
-							{
-								image: member.image,
-								classes: 'size-full object-cover object-center'
-							}
-						)
-					-}}
-				</div>
-				{%- if member.name or member.position or member.linkedin -%}
-					<div class="space-y-5">
-						{%- if member.name or member.position -%}
-							<div class="space-y-2.5">
-                                {%- if member.name -%}
-                                    <h3 class="text-l">
-                                        {{- member.name -}}
-                                    </h3>
-                                {%- endif -%}
+<section id="{{ block.id }}">
+	<div class="container">
+		{{-
+			include(
+				'components/numbered-heading.html.twig',
+				{
+					index_number: block.index_number,
+					title: block.content.title,
+					show_accent: false
+				}
+			)
+		-}}
 
-                                {%- if member.position -%}
-								<p class="h-on-title">
-									{{- member.position -}}
-								</p>
-                                {%- endif -%}
-							</div>
+		{%- if block.content.intro -%}
+			<p class="text-charcoal text-l mb-7.5 max-w-[38em]">{{- block.content.intro -}}</p>
+		{%- endif -%}
+
+		{%- if block.content.members | length -%}
+			<div class="mb-11 grid grid-cols-2 gap-4.5 lg:grid-cols-4 lg:gap-4.5">
+				{%- for member in block.content.members -%}
+					<div class="text-center">
+						<div class="border-ink mx-auto mb-3 aspect-square overflow-hidden rounded-full border-[2.5px]">
+							{%- if member.image -%}
+								{{-
+									include(
+										'components/image.html.twig',
+										{
+											image: member.image,
+											classes: ['size-full', 'object-cover', 'object-center']
+										}
+									)
+								-}}
+							{%- else -%}
+								<div
+									class="size-full bg-[repeating-linear-gradient(45deg,var(--color-cream-border)_0_0.75rem,var(--color-cream-light)_0_0.75rem_1.5rem)]"
+									aria-hidden="true"
+								></div>
+							{%- endif -%}
+						</div>
+
+						{%- if member.name -%}
+							<h3 class="font-heading text-brand-desktop m-0 font-bold">
+								{{- member.name -}}
+							</h3>
+						{%- endif -%}
+
+						{%- if member.position -%}
+							<p class="text-muted m-0 mt-0.5 text-sm">{{- member.position -}}</p>
 						{%- endif -%}
 
 						{%- if member.linkedin -%}
-							<a href="{{ member.linkedin }}" target="_blank" rel="noopener noreferrer" class="text-off-white max-auto bg-blue mx-auto flex size-7.5 items-center justify-center rounded-full">
+							<a
+								href="{{ member.linkedin }}"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="text-off-white bg-blue mx-auto mt-5 flex size-7.5 items-center justify-center rounded-full"
+							>
 								{{-
 									include(
 										'svg/use.html.twig',
@@ -54,14 +76,46 @@
 											icon: 'linkedin',
 											classes: ['size-4']
 										},
-										with_context: false
+										with_context = false
 									)
 								-}}
 							</a>
 						{%- endif -%}
 					</div>
-				{%- endif -%}
+				{%- endfor -%}
 			</div>
-		{% endfor %}
+		{%- endif -%}
+
+		{%- if block.content.partners_heading -%}
+			<h3 class="font-heading text-brand-desktop m-0 mb-4.5 font-bold">
+				{{- block.content.partners_heading -}}
+			</h3>
+		{%- endif -%}
+
+		{%- if block.content.partners | length -%}
+			<div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+				{%- for partner in block.content.partners -%}
+					{%- set tag = partner.link ? 'a' : 'div' -%}
+					<{{ tag }}
+						class="border-muted/60 flex aspect-16/10 items-center justify-center rounded-15 border-2 border-dashed p-4 no-underline"
+						{% if partner.link %}href="{{ partner.link }}" target="_blank" rel="noopener noreferrer"{% endif %}
+					>
+						{%- if partner.logo -%}
+							{{-
+								include(
+									'components/image.html.twig',
+									{
+										image: partner.logo,
+										classes: ['max-h-full', 'max-w-full', 'object-contain']
+									}
+								)
+							-}}
+						{%- else -%}
+							<span class="font-mono text-muted text-xs">{{- __('Partner logo', 'collective-la-cabane') -}}</span>
+						{%- endif -%}
+					</{{ tag }}>
+				{%- endfor -%}
+			</div>
+		{%- endif -%}
 	</div>
-</div>
+</section>
