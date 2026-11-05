@@ -1,7 +1,8 @@
 ---
-description: Conventions ACF pour des blocs flexibles réutilisables sur toutes les pages (nommage, champs, templates).
-globs: includes/Plugins/ACF/**/*.php,views/blocks/**/*.twig,scripts/seed-*.php
-alwaysApply: false
+paths:
+  - "includes/Plugins/ACF/**/*.php"
+  - "views/blocks/**/*.twig"
+  - "scripts/seed-*.php"
 ---
 
 # Blocs ACF réutilisables

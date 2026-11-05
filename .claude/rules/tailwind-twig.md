@@ -1,9 +1,7 @@
 ---
-description: Style les composants et layouts avec Tailwind dans les templates Twig, pas via des feuilles CSS dédiées (@apply / BEM).
-globs:
-  - views/**/*.twig
-  - src/stylesheets/components/**/*.css
-alwaysApply: false
+paths:
+  - "views/**/*.twig"
+  - "src/stylesheets/**/*.css"
 ---
 
 # Tailwind dans Twig

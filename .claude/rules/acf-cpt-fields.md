@@ -1,7 +1,9 @@
 ---
-description: Conventions ACF pour les champs des CPT et post types natifs (onglet General, groupe general, lecture PHP, meta keys).
-globs: includes/Plugins/ACF/IncludeFields/*Fields.php,includes/Models/*.php,scripts/seed-*.php,scripts/migrate-*.php
-alwaysApply: false
+paths:
+  - "includes/Plugins/ACF/IncludeFields/*Fields.php"
+  - "includes/Models/*.php"
+  - "scripts/seed-*.php"
+  - "scripts/migrate-*.php"
 ---
 
 # Champs ACF des post types

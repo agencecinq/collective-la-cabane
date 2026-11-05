@@ -1,13 +1,8 @@
----
-description: Contexte et conventions du thème WordPress CINQ (Timber/Twig + Vite + Tailwind v4 + TypeScript). À garder en tête sur tout projet basé sur ce thème.
-alwaysApply: true
----
-
 # Thème WordPress CINQ
 
 Ce dépôt est un thème WordPress de l'agence CINQ, basé sur le starter maison. Tout nouveau projet doit partir du starter de référence, jamais d'une simple copie du projet client précédent. Copier l'ancien projet traîne des identifiants, des tokens de design, des SVG, des polices et du PHP qui n'ont rien à voir avec le nouveau client, et oblige à un nettoyage manuel toujours incomplet (composer name jamais renommé, logos d'un autre client laissés dans `public/`, police déclarée qui ne correspond plus, etc.).
 
-Quand l'utilisateur démarre un nouveau projet, applique la règle `init-nouveau-projet` : elle détecte les identifiants du projet courant et liste exactement quoi remplacer et nettoyer.
+Quand l'utilisateur démarre un nouveau projet, applique la skill `init-nouveau-projet` : elle détecte les identifiants du projet courant et liste exactement quoi remplacer et nettoyer.
 
 ## Stack
 
@@ -74,7 +69,7 @@ DO :
 - Passer les chaînes utilisateur par les fonctions i18n.
 - Nommer les blocs ACF par structure ou fonction, pas par page (voir `acf-blocks-reusability`).
 - Ranger les champs ACF d'un post type dans un onglet + groupe `general` (voir `acf-cpt-fields`).
-- Commits en anglais avec gitmoji (voir la règle `git-commits`).
+- Commits en anglais avec gitmoji (voir la skill `git-commits`).
 - Styler header, footer, blocs et composants avec Tailwind directement dans les `.twig` (voir `tailwind-twig`).
 - Enrichir le markup avec schema.org quand un type correspond (voir `schema-org`).
 - Avant de proposer du code ou une architecture custom (ACF, Timber, Vite, etc.), vérifier d'abord la doc officielle, le code du thème courant et du starter (`wp-cinquante-et-un`) : une option native existe souvent déjà.
@@ -101,10 +96,11 @@ DONT :
 Ce fichier est la base de vérité du thème et doit évoluer au fil des projets.
 
 - Quand Jérémy (ou un autre membre de l'équipe) demande d'ajouter un DO ou un DONT, mets ce fichier à jour : ajoute la règle dans la section DO / DONT si elle est générale et transverse, ou complète la section pertinente.
-- Si le DO ou le DONT concerne une tâche ou un workflow spécifique (ex : un type de bloc, une intégration, une procédure), ne surcharge pas ce fichier : crée un fichier de règle dédié dans `.cursor/rules/` (avec une `description` claire, et `globs` ou `alwaysApply` adaptés à la portée), puis ajoute ici un pointeur d'une ligne vers cette règle.
+- Si le DO ou le DONT concerne des fichiers précis (Twig, CSS, champs ACF, …), ne surcharge pas ce fichier : crée une règle dédiée dans `.claude/rules/<nom>.md`, avec en frontmatter `paths:` les globs des fichiers concernés (elle se charge quand on travaille sur ces fichiers), puis ajoute ici un pointeur d'une ligne vers cette règle.
+- Si c'est une procédure à déclencher à la demande (init, remontée, commit, …), crée une skill dans `.claude/skills/<nom>/SKILL.md`, avec une `description` qui dit quand l'appliquer.
 - Garde ce fichier concis : les détails longs vivent dans des règles dédiées, ce fichier reste la vue d'ensemble.
 
-Règles dédiées existantes :
+Règles (`.claude/rules/`) et skills (`.claude/skills/`) dédiées :
 
 - `init-nouveau-projet` : procédure d'initialisation d'un nouveau projet à partir du thème.
 - `remontee-vers-starter` : procédure pour faire remonter une brique d'un projet vers le starter (flux inverse de l'init).

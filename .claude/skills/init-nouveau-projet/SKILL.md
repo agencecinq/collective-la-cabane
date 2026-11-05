@@ -1,6 +1,6 @@
 ---
-description: Procédure d'initialisation d'un nouveau projet WordPress à partir du thème CINQ. À déclencher quand on démarre un nouveau site, qu'on renomme le thème, ou qu'on repart d'une copie d'un projet précédent à nettoyer.
-alwaysApply: false
+name: init-nouveau-projet
+description: "Procédure d'initialisation d'un nouveau projet WordPress à partir du thème CINQ. À déclencher quand on démarre un nouveau site, qu'on renomme le thème, ou qu'on repart d'une copie d'un projet précédent à nettoyer."
 ---
 
 # Initialiser un nouveau projet à partir du thème CINQ
