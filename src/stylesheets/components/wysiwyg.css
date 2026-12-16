@@ -1,5 +1,6 @@
 @layer components {
-	.wysiwyg {}
+	.wysiwyg {
+	}
 
 	.wysiwyg > *:first-child {
 		@apply mt-0;
@@ -49,7 +50,7 @@
 
 	.wysiwyg h5,
 	.wysiwyg h6 {
-		@apply text-body-small-mobile lg:text-body-small-desktop font-semibold;
+		@apply text-body-small-mobile font-semibold lg:text-body-small-desktop;
 
 		margin-top: 1rem;
 		margin-bottom: 0.5rem;
@@ -71,11 +72,11 @@
 	}
 
 	.wysiwyg mark {
-		@apply bg-green/20 px-0.5;
+		@apply bg-highlight/20 px-0.5;
 	}
 
 	.wysiwyg code {
-		@apply rounded-5 bg-blue/10 px-1.5 py-0.5 font-mono text-body-small-mobile lg:text-body-small-desktop;
+		@apply rounded-5 border border-subtle bg-white px-1.5 py-0.5 font-mono text-body-small-mobile lg:text-body-small-desktop;
 	}
 
 	.wysiwyg sub,
@@ -98,7 +99,7 @@
 
 	/* Blockquote */
 	.wysiwyg blockquote {
-		@apply border-l-4 border-green pl-5 text-body-small-mobile lg:text-body-small-desktop italic text-blue/90;
+		@apply border-l-4 border-highlight pl-5 text-body-small-mobile text-secondary italic lg:text-body-small-desktop;
 
 		margin-top: 1.5rem;
 		margin-bottom: 1.5rem;
@@ -109,7 +110,7 @@
 	}
 
 	.wysiwyg blockquote cite {
-		@apply mt-2 block not-italic text-mention-large text-blue/70;
+		@apply mt-2 block text-mention-large text-muted not-italic;
 	}
 
 	/* Lists */
@@ -148,12 +149,12 @@
 
 	/* Horizontal rule */
 	.wysiwyg hr {
-		@apply my-6 border-0 border-t border-blue/25;
+		@apply my-6 border-0 border-t border-subtle;
 	}
 
 	/* Pre / code block */
 	.wysiwyg pre {
-		@apply overflow-x-auto rounded-10 border border-blue/25 bg-blue/5 p-5 text-body-small-mobile lg:text-body-small-desktop;
+		@apply overflow-x-auto rounded-10 border border-subtle bg-white p-5 text-body-small-mobile lg:text-body-small-desktop;
 
 		margin-top: 1.5rem;
 		margin-bottom: 1.5rem;
@@ -173,15 +174,15 @@
 
 	.wysiwyg th,
 	.wysiwyg td {
-		@apply border border-blue/25 px-4 py-3 text-left;
+		@apply border border-subtle px-4 py-3 text-left;
 	}
 
 	.wysiwyg th {
-		@apply bg-blue/10 font-semibold;
+		@apply bg-surface font-semibold;
 	}
 
 	.wysiwyg tr:hover td {
-		@apply bg-blue/5;
+		@apply bg-white;
 	}
 
 	/* Figure */
@@ -189,20 +190,39 @@
 		@apply my-6;
 	}
 
-	.wysiwyg figure img, .wysiwyg p img {
+	.wysiwyg figure img,
+	.wysiwyg p img {
 		@apply max-w-full rounded-10 align-middle;
 
-		margin-top: 0!important;
-		margin-left: auto!important;
-		margin-right: auto!important;
-		margin-bottom: 0!important;
+		margin-top: 0 !important;
+		margin-left: auto !important;
+		margin-right: auto !important;
+		margin-bottom: 0 !important;
 	}
 
 	.wysiwyg p:has(> img) {
 		@apply my-25;
 	}
 
-	.wysiwyg figcaption {
-		@apply mt-2 text-mention-large text-blue/70;
+	.wysiwyg figcaption,
+	.wysiwyg .wp-caption-text {
+		@apply mt-2 text-mention-large text-muted;
+	}
+
+	/* Classic Editor alignments and captions (WordPress core classes). */
+	.wysiwyg .alignleft {
+		@apply float-left mr-5 mb-5;
+	}
+
+	.wysiwyg .alignright {
+		@apply float-right mb-5 ml-5;
+	}
+
+	.wysiwyg .aligncenter {
+		@apply mx-auto block;
+	}
+
+	.wysiwyg .wp-caption {
+		@apply max-w-full;
 	}
 }

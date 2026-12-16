@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @source "../../includes/**/*.php";
 @source "../../views/**/*.twig";
-@import "@splidejs/splide/dist/css/splide-core.min.css";
+/* Blossom carousel defaults, in the base layer so the Tailwind utilities on its markup win. */
+@import "@blossom-carousel/web/style.css" layer(base);
 
 @import "./theme.css";
 
@@ -13,10 +14,9 @@
 @import "./utilities/container.css";
 @import "./utilities/scrollbar-hidden.css";
 @import "./utilities/cabane.css";
+@import "./utilities/view-transition.css";
 
 /* Components */
-@import "./components/button.css";
 @import "./components/typographies.css";
 @import "./components/wpcf7.css";
 @import "./components/wysiwyg.css";
-

@@ -4,4 +4,9 @@
 	[role="button"]:not(:disabled) {
 		cursor: pointer;
 	}
+
+	/* WordPress core class, in core markup (search form, plugins…). */
+	.screen-reader-text {
+		@apply sr-only;
+	}
 }

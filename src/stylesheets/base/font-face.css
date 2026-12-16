@@ -1,3 +1,46 @@
 @layer base {
-	/* Project fonts are loaded via Google Fonts in includes/Setup/Enqueue.php. */
+	/*
+	 * Self-hosted Google Fonts (latin woff2, which covers French).
+	 * Above-the-fold files are listed in Enqueue::PRELOAD_FONTS.
+	 */
+	@font-face {
+		font-family: "Atkinson Hyperlegible";
+		src: url("../../fonts/atkinson-hyperlegible-400.woff2") format("woff2");
+		font-weight: 400;
+		font-style: normal;
+		font-display: swap;
+	}
+
+	@font-face {
+		font-family: "Atkinson Hyperlegible";
+		src: url("../../fonts/atkinson-hyperlegible-400-italic.woff2") format("woff2");
+		font-weight: 400;
+		font-style: italic;
+		font-display: swap;
+	}
+
+	@font-face {
+		font-family: "Atkinson Hyperlegible";
+		src: url("../../fonts/atkinson-hyperlegible-700.woff2") format("woff2");
+		font-weight: 700;
+		font-style: normal;
+		font-display: swap;
+	}
+
+	@font-face {
+		font-family: "Atkinson Hyperlegible";
+		src: url("../../fonts/atkinson-hyperlegible-700-italic.woff2") format("woff2");
+		font-weight: 700;
+		font-style: italic;
+		font-display: swap;
+	}
+
+	/* Variable font: weights 400 to 700, used by the headings. */
+	@font-face {
+		font-family: "Shantell Sans";
+		src: url("../../fonts/shantell-sans-variable.woff2") format("woff2");
+		font-weight: 400 700;
+		font-style: normal;
+		font-display: swap;
+	}
 }
