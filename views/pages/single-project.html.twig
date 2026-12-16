@@ -8,7 +8,11 @@
 
 {%- block content -%}
 	<main id="content" role="main">
-		<article class="container px-7 pt-17.5 pb-20">
+		<article
+			class="container px-7 pt-17.5 pb-20"
+			itemscope
+			itemtype="https://schema.org/CreativeWork"
+		>
 			{%- if post.badge_label() -%}
 				<p class="font-heading {{ post.badge_color() }} h-on-title mb-3.5">
 					{{- post.badge_label() -}}
@@ -25,6 +29,11 @@
 							{
 								image: post.thumbnail,
 								classes: [ 'w-full', 'object-cover' ],
+								loading: 'eager',
+								attributes: {
+									fetchpriority: 'high',
+									itemprop: 'image',
+								},
 							}
 						)
 					-}}
@@ -34,6 +43,7 @@
 			{%- if post.content -%}
 				<div
 					class="text-l max-w-[40em] text-secondary [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"
+					itemprop="text"
 				>
 					{{- post.content -}}
 				</div>
