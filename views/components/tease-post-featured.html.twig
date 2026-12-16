@@ -2,13 +2,14 @@
  # Featured archive post card.
  #
  # @param SinglePost post
+ # @param array      placeholder_classes
  #}
 
 <a
 	href="{{ post.link }}"
-	class="border-ink bg-white text-ink shadow-brutal-md grid overflow-hidden rounded-[1.25rem] border-2 no-underline transition-transform duration-200 ease-out hover:-translate-y-0.5 lg:grid-cols-[1.1fr_0.9fr]"
+	class="border-ink bg-white text-ink shadow-card grid overflow-hidden rounded-[1.25rem] border-[2.5px] no-underline transition-transform duration-200 ease-out hover:-translate-y-0.75 lg:grid-cols-[1.1fr_0.9fr]"
 >
-	<div class="border-ink bg-cream/60 relative min-h-70 overflow-hidden border-b-2 lg:min-h-0 lg:border-r-2 lg:border-b-0">
+	<div class="border-ink relative min-h-70 overflow-hidden border-b-[2.5px] lg:min-h-0 lg:border-r-[2.5px] lg:border-b-0">
 		{%- if post.thumbnail -%}
 			{{-
 				include(
@@ -20,16 +21,19 @@
 				)
 			-}}
 		{%- else -%}
-			<div class="text-muted flex size-full min-h-70 items-center justify-center font-mono text-xs">
+			<div
+				class="text-muted flex size-full min-h-70 items-center justify-center font-mono text-[0.8125rem] {{ placeholder_classes | default([]) | join(' ') }}"
+			>
 				{{- __('Featured visual', 'collective-la-cabane') -}}
 			</div>
 		{%- endif -%}
 	</div>
 
-	<div class="p-8 lg:p-8.5">
-		{%- if post.primary_category_name -%}
+	<div class="p-8.5">
+		{%- set primary_category = post.categories|first -%}
+		{%- if primary_category -%}
 			<span class="border-ink bg-gold font-heading text-ink mb-3.5 inline-block rounded-full border-2 px-3 py-1 text-[0.8125rem] font-semibold">
-				{{- __('Featured', 'collective-la-cabane') ~ ' · ' ~ post.primary_category_name -}}
+				{{- __('Featured', 'collective-la-cabane') ~ ' · ' ~ primary_category.name -}}
 			</span>
 		{%- endif -%}
 
@@ -38,7 +42,11 @@
 		</h2>
 
 		{%- if post.text -%}
-			<p class="text-muted m-0 text-[1.03125rem]">{{- post.text -}}</p>
+			<p class="text-muted m-0 mb-4 text-[1.03125rem]">{{- post.text -}}</p>
+		{%- endif -%}
+
+		{%- if post.featured_meta() -%}
+			<p class="text-muted m-0 font-mono text-[0.8125rem]">{{- post.featured_meta() -}}</p>
 		{%- endif -%}
 	</div>
 </a>

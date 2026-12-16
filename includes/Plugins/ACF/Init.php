@@ -39,6 +39,16 @@ class Init implements Service {
 		acf_add_options_page(
 			array(
 				'page_title'  => __( 'Archive', 'collective-la-cabane' ),
+				'menu_slug'   => 'archive-resource',
+				'parent_slug' => 'edit.php?post_type=resource',
+				'position'    => '',
+				'redirect'    => false,
+			)
+		);
+
+		acf_add_options_page(
+			array(
+				'page_title'  => __( 'Archive', 'collective-la-cabane' ),
 				'menu_slug'   => 'archive-post',
 				'parent_slug' => 'edit.php',
 				'position'    => '',

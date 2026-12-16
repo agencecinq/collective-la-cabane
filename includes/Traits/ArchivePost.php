@@ -27,7 +27,7 @@ trait ArchivePost {
 	 * @return array<int, object>
 	 */
 	public function categories() {
-		return Timber::get_terms(
+		$terms = Timber::get_terms(
 			array(
 				'taxonomy'   => 'category',
 				'hide_empty' => true,
@@ -35,6 +35,39 @@ trait ArchivePost {
 				'order'      => 'ASC',
 			)
 		);
+
+		$order = array(
+			'evenements',
+			'appels',
+			'projets',
+			'reflexions',
+		);
+
+		usort(
+			$terms,
+			static function ( $left, $right ) use ( $order ): int {
+				$left_slug  = $left->slug ?? '';
+				$right_slug = $right->slug ?? '';
+				$left_pos   = array_search( $left_slug, $order, true );
+				$right_pos  = array_search( $right_slug, $order, true );
+
+				if ( false === $left_pos && false === $right_pos ) {
+					return strcmp( (string) ( $left->name ?? '' ), (string) ( $right->name ?? '' ) );
+				}
+
+				if ( false === $left_pos ) {
+					return 1;
+				}
+
+				if ( false === $right_pos ) {
+					return -1;
+				}
+
+				return $left_pos <=> $right_pos;
+			}
+		);
+
+		return $terms;
 	}
 
 	/**
@@ -74,7 +107,27 @@ trait ArchivePost {
 	 * @return array Hero.
 	 */
 	public function hero() {
-		return get_field( 'archive_posts', 'option' )['hero'] ?? null;
+		return $this->archive()['hero'] ?? array();
+	}
+
+	/**
+	 * Returns archive options for the posts hub.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function archive(): array {
+		$archive = get_field( 'archive_posts', 'option' );
+
+		return is_array( $archive ) ? $archive : array();
+	}
+
+	/**
+	 * Returns newsletter band settings for the posts archive.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function newsletter(): array {
+		return $this->archive()['newsletter'] ?? array();
 	}
 
 	/**

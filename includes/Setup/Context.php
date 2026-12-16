@@ -11,8 +11,8 @@ namespace CollectiveLaCabane\Setup;
 
 use CollectiveLaCabane\Service;
 use Timber\{Timber, Site };
-use CollectiveLaCabane\Models\{ CategoryArchive, Home, Page, SingleDocument, SinglePost, SingleProject };
-use CollectiveLaCabane\Post\{ Document, Project };
+use CollectiveLaCabane\Models\{ CategoryArchive, Home, Page, ResourceCategoryArchive, SingleDocument, SinglePost, SingleProject, SingleResource };
+use CollectiveLaCabane\Post\{ Document, Project, Resource };
 use WP_Post;
 
 /**
@@ -105,16 +105,17 @@ class Context extends Site implements Service {
 	 */
 	public function add_post_classmap( array $classmap ): array {
 		$custom_classmap = array(
-			'page'             => function ( WP_Post $post ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- Reserved for future use.
+			'page'              => function ( WP_Post $post ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- Reserved for future use.
 				if ( is_home() ) {
 					return Home::class;
 				}
 
 				return Page::class;
 			},
-			'post'                => SinglePost::class,
-			Project::POST_TYPE    => SingleProject::class,
-			Document::POST_TYPE   => SingleDocument::class,
+			'post'              => SinglePost::class,
+			Project::POST_TYPE  => SingleProject::class,
+			Document::POST_TYPE => SingleDocument::class,
+			Resource::POST_TYPE => SingleResource::class,
 		);
 
 		return array_merge( $classmap, $custom_classmap );
@@ -135,6 +136,7 @@ class Context extends Site implements Service {
 	public function add_term_classmap( array $classmap ): array {
 		$custom_classmap = array(
 			'category' => CategoryArchive::class,
+			'resource-category' => ResourceCategoryArchive::class,
 		);
 
 		return array_merge( $classmap, $custom_classmap );

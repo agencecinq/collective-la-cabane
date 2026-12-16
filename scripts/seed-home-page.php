@@ -50,6 +50,22 @@ function cabane_link( string $title, string $slug ): array {
 }
 
 /**
+ * Builds an ACF link array for the resources archive.
+ *
+ * @param string $title Link title.
+ * @return array<string, string>
+ */
+function cabane_resource_archive_link( string $title ): array {
+	$url = get_post_type_archive_link( 'resource' );
+
+	return array(
+		'title'  => $title,
+		'url'    => is_string( $url ) && '' !== $url ? $url : home_url( '/ressources/' ),
+		'target' => '',
+	);
+}
+
+/**
  * Returns the attachment ID for a theme asset, importing it if needed.
  *
  * @param string $filename Asset filename in src/img/png/.
@@ -170,7 +186,7 @@ $blocks = array(
 			'links' => array(
 				array( 'link' => cabane_link( 'La collective', 'la-collective' ) ),
 				array( 'link' => cabane_link( 'Accompagnement & prestations', 'accompagnement' ) ),
-				array( 'link' => cabane_link( 'Ressources', 'ressources' ) ),
+				array( 'link' => cabane_resource_archive_link( 'Ressources' ) ),
 				array( 'link' => cabane_link( 'Documents fondateurs', 'documents-fondateurs' ) ),
 				array( 'link' => cabane_link( 'Actualités', 'actualites' ) ),
 				array( 'link' => cabane_link( 'Participer', 'participer' ) ),
@@ -329,7 +345,7 @@ $blocks = array(
 			'title'    => 'Un centre de ressources ouvert, construit petit à petit',
 			'text'     => '<p>Outils, guides, modèles et ressources méthodologiques à disposition des artistes, collectifs et acteur·rices culturels. Une démarche de transmission et de mutualisation des savoirs, en accès libre autant que possible.</p>',
 			'link'     => array(),
-			'button'   => cabane_link( 'Explorer les ressources', 'ressources' ),
+			'button'   => cabane_resource_archive_link( 'Explorer les ressources' ),
 			'notice'   => 'Rubrique en construction — enrichie au fil des projets.',
 			'items'    => array(
 				array( 'label' => 'Guides & fiches pratiques' ),

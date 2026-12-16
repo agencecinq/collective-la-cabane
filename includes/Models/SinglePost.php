@@ -22,26 +22,6 @@ use Timber\{ Timber, Post, PostCollectionInterface };
 class SinglePost extends Post {
 
 	/**
-	 * French abbreviated month labels.
-	 *
-	 * @var array<int, string>
-	 */
-	private const FRENCH_MONTHS = array(
-		1  => 'janv.',
-		2  => 'févr.',
-		3  => 'mars',
-		4  => 'avr.',
-		5  => 'mai',
-		6  => 'juin',
-		7  => 'juil.',
-		8  => 'août',
-		9  => 'sept.',
-		10 => 'oct.',
-		11 => 'nov.',
-		12 => 'déc.',
-	);
-
-	/**
 	 * Returns the general ACF group values.
 	 *
 	 * @return array<string, mixed>
@@ -91,9 +71,7 @@ class SinglePost extends Post {
 			return '';
 		}
 
-		$month = (int) wp_date( 'n', strtotime( $date ) );
-
-		return self::FRENCH_MONTHS[ $month ] ?? '';
+		return (string) wp_date( 'M', strtotime( $date ) );
 	}
 
 	/**
@@ -115,12 +93,13 @@ class SinglePost extends Post {
 	public function text(): string {
 		$general  = $this->general();
 		$subtitle = $general['subtitle'] ?? '';
+		$options = array('read_more' => '');
 
 		if ( is_string( $subtitle ) && '' !== $subtitle ) {
 			return $subtitle;
 		}
 
-		return $this->excerpt() ? (string) $this->excerpt() : '';
+		return $this->excerpt( $options ) ? (string) $this->excerpt( $options ) : '';
 	}
 
 	/**
@@ -140,21 +119,64 @@ class SinglePost extends Post {
 		return match ( $slug ) {
 			'evenements' => 'text-teal',
 			'appels'     => 'text-sky',
-			'projets'    => 'text-gold',
+			'projets'    => 'text-amber',
 			'reflexions' => 'text-teal',
 			default      => 'text-teal',
 		};
 	}
 
 	/**
-	 * Returns the primary category name for cards.
+	 * Returns a localized month and year label for archive cards.
 	 *
 	 * @return string
 	 */
-	public function primary_category_name(): string {
-		$categories = $this->categories();
+	public function archive_date_label(): string {
+		$event_date = $this->event_date();
 
-		return ! empty( $categories[0]->name ) ? (string) $categories[0]->name : '';
+		if ( $event_date ) {
+			return ucfirst( (string) wp_date( 'F Y', strtotime( $event_date ) ) );
+		}
+
+		$timestamp = get_post_time( 'U', true, $this->ID );
+
+		if ( ! $timestamp ) {
+			return '';
+		}
+
+		return ucfirst( (string) wp_date( 'F Y', $timestamp ) );
+	}
+
+	/**
+	 * Returns an estimated reading time label.
+	 *
+	 * @return string
+	 */
+	public function reading_time_label(): string {
+		$content = wp_strip_all_tags( (string) ( $this->content ?? '' ) );
+		$words   = str_word_count( $content );
+		$minutes = max( 1, (int) ceil( $words / 200 ) );
+
+		return sprintf(
+			/* translators: %d: reading time in minutes */
+			_n( '%d min read', '%d min read', $minutes, 'collective-la-cabane' ),
+			$minutes
+		);
+	}
+
+	/**
+	 * Returns featured card meta (date and reading time).
+	 *
+	 * @return string
+	 */
+	public function featured_meta(): string {
+		$parts = array_filter(
+			array(
+				$this->archive_date_label(),
+				$this->reading_time_label(),
+			)
+		);
+
+		return implode( ' · ', $parts );
 	}
 
 	/**
@@ -241,7 +263,7 @@ class SinglePost extends Post {
 	 * @return string The URL that can be used to share the post.
 	 */
 	public function share_url(): string {
-		return 'mailto:?subject=' . pll__( 'I wanted you to see this post' ) . '&amp;body=' . pll__( 'Check out this post' ) . ' ' . $this->link . '.'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		return 'mailto:?subject=' . rawurlencode( __( 'I wanted you to see this post', 'collective-la-cabane' ) ) . '&body=' . rawurlencode( __( 'Check out this post', 'collective-la-cabane' ) . ' ' . $this->link . '.' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 
 

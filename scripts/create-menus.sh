@@ -20,6 +20,25 @@ wp_url() {
 	wp_out post url "$@" | grep -E '^https?://' | tail -1
 }
 
+wp_archive_url() {
+	local post_type="$1"
+	local url
+
+	url="$(
+		wp_out eval "echo get_post_type_archive_link('${post_type}') ?: home_url('/ressources/');" \
+			| tr -d '\n' \
+			| sed 's/.*script>//' \
+			| grep -oE 'https?://[^[:space:]<"]+' \
+			| tail -1
+	)"
+
+	if [ -z "${url}" ]; then
+		url="https://${WP_URL}/ressources/"
+	fi
+
+	echo "${url}"
+}
+
 create_page() {
 	local title="$1"
 	local slug="$2"
@@ -61,7 +80,7 @@ clear_menu() {
 
 PAGE_COLLECTIVE="$(create_page "La collective" "la-collective")"
 PAGE_ACCOMP="$(create_page "Accompagnement" "accompagnement")"
-PAGE_RESS="$(create_page "Ressources" "ressources")"
+RESSOURCES_URL="$(wp_archive_url resource)"
 PAGE_ACTU="$(create_page "Actualités" "actualites")"
 PAGE_CONTACT="$(create_page "Contact" "contact")"
 PAGE_PARTICIPER="$(create_page "Nous rejoindre" "participer")"
@@ -84,14 +103,14 @@ clear_menu legals-menu
 
 "${WP[@]}" menu item add-post main-menu "${PAGE_COLLECTIVE}" --position=1 >/dev/null 2>&1
 "${WP[@]}" menu item add-post main-menu "${PAGE_ACCOMP}" --position=2 >/dev/null 2>&1
-"${WP[@]}" menu item add-post main-menu "${PAGE_RESS}" --position=3 >/dev/null 2>&1
+"${WP[@]}" menu item add-custom main-menu "Ressources" "${RESSOURCES_URL}" --position=3 >/dev/null 2>&1
 "${WP[@]}" menu item add-post main-menu "${PAGE_ACTU}" --position=4 >/dev/null 2>&1
 "${WP[@]}" menu item add-post main-menu "${PAGE_CONTACT}" --position=5 >/dev/null 2>&1
 "${WP[@]}" menu item add-post header-cta "${PAGE_PARTICIPER}" --position=1 >/dev/null 2>&1
 
 "${WP[@]}" menu item add-post footer-menu "${PAGE_COLLECTIVE}" --position=1 >/dev/null 2>&1
 "${WP[@]}" menu item add-post footer-menu "${PAGE_ACCOMP}" --title="Accompagnement & prestations" --position=2 >/dev/null 2>&1
-"${WP[@]}" menu item add-post footer-menu "${PAGE_RESS}" --position=3 >/dev/null 2>&1
+"${WP[@]}" menu item add-custom footer-menu "Ressources" "${RESSOURCES_URL}" --position=3 >/dev/null 2>&1
 "${WP[@]}" menu item add-post footer-menu "${PAGE_ACTU}" --position=4 >/dev/null 2>&1
 "${WP[@]}" menu item add-post footer-menu "${PAGE_PARTICIPER}" --title="Participer" --position=5 >/dev/null 2>&1
 

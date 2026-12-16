@@ -41,7 +41,9 @@ class Init {
 			Post::class,
 			\CollectiveLaCabane\Post\Project::class,
 			\CollectiveLaCabane\Post\Document::class,
+			\CollectiveLaCabane\Post\Resource::class,
 			\CollectiveLaCabane\Taxonomy\ProjectType::class,
+			\CollectiveLaCabane\Taxonomy\ResourceCategory::class,
 			GeneralTemplate::class,
 			// Post & template.
 			PostTemplate\BodyClass::class,
@@ -63,6 +65,8 @@ class Init {
 			Plugins\ACF\IncludeFields\PostFields::class,
 			Plugins\ACF\IncludeFields\DocumentFields::class,
 			Plugins\ACF\IncludeFields\DocumentsPageFields::class,
+			Plugins\ACF\IncludeFields\ResourceFields::class,
+			Plugins\ACF\IncludeFields\ResourceArchiveFields::class,
 			// Yoast.
 			Plugins\WordpressSeo\AdminInit::class,
 		);

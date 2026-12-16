@@ -1,80 +1,95 @@
+{#
+ # Blocks: Contact (form + sidebar)
+ #}
+
+{%- set content = block.content | default({}) -%}
+{%- set info = content.info | default({}) -%}
+{%- set discord = content.discord | default({}) -%}
+{%- set footer_settings = theme.footer | default({}) -%}
+{%- set contact_email = info.email | default(footer_settings.email | default('contact@collectivelacabane.fr')) -%}
+{%- set discord_link = discord.link | default({}) -%}
+
 {{-
 	include(
 		'blocks/_layout.html.twig',
 		{
-			paddings: block.layout.paddings,
+			paddings: block.layout.paddings | default({ top: 30, bottom: 80 }),
 			id: block.id
 		}
 	)
 -}}
 
-<div id="{{ block.id }}">
-	<div class="relative w-full overflow-hidden">
-		<div
-			class="text-off-white after:bg-blue/60 relative aspect-402/635 w-full text-center after:absolute after:inset-0 after:z-2 after:size-full lg:aspect-1440/800"
-		>
-			{%- if block.content.title or block.content.text or block.content.link.url -%}
-				<div
-					class="absolute inset-0 z-3 container flex flex-col items-center justify-center gap-20"
-				>
-					{%- if block.content.title or block.content.text -%}
-						<div class="grid grid-cols-12 gap-x-5 gap-y-15 lg:gap-y-20">
-							{%- if block.content.image or block.content.title -%}
-								<div class="col-span-full space-y-7.5 lg:col-span-10 lg:col-start-2 lg:space-y-2.5">
-									{%- if block.content.image -%}
-										<div class="h-12.75 w-full lg:h-17.75">
-											{{-
-												include(
-													'components/image.html.twig',
-													{
-														image: block.content.image,
-														classes: [
-															'block mx-auto max-w-full size-full object-contain object-center'
-														]
-													}
-												)
-											-}}
-										</div>
-									{%- endif -%}
+<section id="{{ block.id }}" class="container px-7">
+	<div class="grid items-start gap-10 lg:grid-cols-[1.4fr_0.8fr] lg:gap-10">
+		{%- if content.form -%}
+			<div
+				class="border-ink shadow-card block-contact rounded-[1.5rem] border-[2.5px] bg-white p-8.5 lg:p-8.5"
+			>
+				{{-
+					('[contact-form-7 id="' ~ content.form ~ '"]')|shortcodes
+				-}}
+			</div>
+		{%- endif -%}
 
-									{%- if block.content.title -%}
-										<p class="h1 text-green">
-											{{- block.content.title -}}
-										</p>
-									{%- endif -%}
-								</div>
-							{%- endif -%}
-							{%- if block.content.text -%}
-								<p class="h5 col-span-full lg:col-span-8 lg:col-start-3">
-									{{- block.content.text -}}
-								</p>
-							{%- endif -%}
-						</div>
+		<aside class="flex flex-col gap-4.5">
+			<div
+				class="border-ink bg-gold text-ink shadow-card rounded-[1.25rem] border-[2.5px] p-6.5"
+			>
+				{%- if info.title -%}
+					<h2 class="font-heading m-0 mb-3 text-[1.375rem] leading-tight font-bold">
+						{{- info.title -}}
+					</h2>
+				{%- endif -%}
+
+				{%- if contact_email -%}
+					<p class="m-0 mb-2.5 text-[0.96875rem]">
+						<strong>{{- __('Email', 'collective-la-cabane') -}}</strong><br />
+						<a href="mailto:{{ contact_email }}" class="text-ink underline">
+							{{- contact_email -}}
+						</a>
+					</p>
+				{%- endif -%}
+
+				{%- if info.location -%}
+					<p class="m-0 text-[0.96875rem]">
+						<strong>{{- __('Where', 'collective-la-cabane') -}}</strong><br />
+						{{- info.location -}}
+					</p>
+				{%- endif -%}
+			</div>
+
+			{%- if discord.title or discord.text or discord_link.url -%}
+				<div
+					class="border-ink shadow-card rounded-[1.25rem] border-[2.5px] bg-white p-6.5"
+				>
+					{%- if discord.title -%}
+						<h2 class="font-heading m-0 mb-2 text-[1.375rem] leading-tight font-bold">
+							{{- discord.title -}}
+						</h2>
 					{%- endif -%}
-					{{-
-						include(
-							'components/button.html.twig',
-							block.content.link
-								|default({})
-								|merge({
-									mode: 'dark',
-									icon: 'bullet'
-								}),
-							with_context: false
-						)
-					-}}
+
+					{%- if discord.text -%}
+						<p class="text-muted m-0 mb-4 text-[0.96875rem]">{{- discord.text -}}</p>
+					{%- endif -%}
+
+					{%- if discord_link.url -%}
+						{{-
+							include(
+								'components/button.html.twig',
+								{
+									title: discord_link.title | default(__('Join Discord', 'collective-la-cabane')),
+									url: discord_link.url,
+									target: discord_link.target | default('_blank'),
+									variant: 'bg-discord text-white',
+									border_color: 'ink',
+									shape: 'a',
+									classes: ['text-[0.9375rem]', 'px-5', 'py-3']
+								}
+							)
+						-}}
+					{%- endif -%}
 				</div>
 			{%- endif -%}
-
-			{{-
-				include(
-					'components/media.html.twig',
-					{
-						media: block.media,
-						classes: ['block relative z-1 size-full object-cover object-center']
-					}
-				)
-			-}}
-		</div>
+		</aside>
 	</div>
-</div>
+</section>

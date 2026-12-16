@@ -8,9 +8,9 @@
 
 namespace CollectiveLaCabane;
 
-use CollectiveLaCabane\Post\Document;
+use CollectiveLaCabane\Post\{ Document, Resource };
 use CollectiveLaCabane\Service;
-use CollectiveLaCabane\Template\ArchivePostsQuery;
+use CollectiveLaCabane\Template\{ ArchivePostsQuery, ResourcesQuery };
 use Timber\Timber;
 
 /**
@@ -51,7 +51,7 @@ class Post implements Service {
 		}
 
 		if ( $query->is_home() || $query->is_category() ) {
-			$query->set( 'posts_per_page', 10 );
+			$query->set( 'posts_per_page', (int) get_option( 'posts_per_page', 9 ) );
 		}
 
 		if ( $query->is_home() ) {
@@ -109,7 +109,50 @@ class Post implements Service {
 			wp_die();
 		}
 
-		$filters     = isset( $_GET['filters'] ) ? json_decode( wp_unslash( $_GET['filters'] ), true ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$filters = isset( $_GET['filters'] ) ? json_decode( wp_unslash( $_GET['filters'] ), true ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+
+		if ( Resource::POST_TYPE === $post_type ) {
+			$search               = '';
+			$resource_category_id = 0;
+
+			if ( ! empty( $filters ) && is_array( $filters ) ) {
+				foreach ( $filters as $filter ) {
+					if ( empty( $filter['key'] ) || ! isset( $filter['value'] ) || '' === (string) $filter['value'] ) {
+						continue;
+					}
+
+					$key = sanitize_key( $filter['key'] );
+
+					if ( 'search' === $key ) {
+						$search = sanitize_text_field( (string) $filter['value'] );
+					}
+
+					if ( 'resource_category' === $key ) {
+						$resource_category_id = absint( $filter['value'] );
+					}
+				}
+			}
+
+			$resources = Timber::get_posts(
+				ResourcesQuery::query_args( $offset, $posts_per_page, $search, $resource_category_id )
+			);
+			$html      = Timber::compile(
+				'components/collection-resource.html.twig',
+				array(
+					'resources' => $resources,
+				)
+			);
+
+			wp_send_json(
+				array(
+					'html'       => wp_json_encode( $html ),
+					'foundPosts' => (int) $resources->found_posts,
+				)
+			);
+
+			wp_die();
+		}
+
 		$category_id = null;
 
 		if ( ! empty( $filters ) && is_array( $filters ) ) {

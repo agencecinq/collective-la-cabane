@@ -6,12 +6,13 @@
  #}
 
 {%- for post in posts -%}
-	<div class="col-span-full lg:col-span-4" data-dom="post">
+	<div data-dom="post">
 		{{-
 			include(
 				'components/tease-post-archive.html.twig',
 				{
-					post: post
+					post: post,
+					placeholder_classes: placeholder_classes | default([])
 				}
 			)
 		-}}

@@ -12,6 +12,8 @@ if ( ! function_exists( 'update_field' ) ) {
 	return;
 }
 
+require_once __DIR__ . '/seed-helpers.php';
+
 /**
  * Returns or creates the Events category term ID.
  *
@@ -67,6 +69,90 @@ function cabane_category_post_fixtures(): array {
 			'event_date' => '20261010',
 			'color'      => 'text-gold',
 			'subtitle'   => 'Groupes de travail, ressources partagées et moment convivial.',
+		),
+		array(
+			'slug'       => 'atelier-budget-association',
+			'title'      => 'Atelier — Monter un budget d\'association',
+			'event_date' => '20261024',
+			'color'      => 'text-teal',
+			'subtitle'   => 'Lire un budget, anticiper les charges et préparer un prévisionnel simple.',
+		),
+		array(
+			'slug'       => 'permanence-questions-juridiques',
+			'title'      => 'Permanence questions juridiques',
+			'event_date' => '20261107',
+			'color'      => 'text-sky',
+			'subtitle'   => 'Un temps d\'échange sur les statuts, contrats et responsabilités.',
+		),
+		array(
+			'slug'       => 'apero-decouverte-la-cabane',
+			'title'      => 'Apéro découverte de La Cabane',
+			'event_date' => '20261114',
+			'color'      => 'text-gold',
+			'subtitle'   => 'Venez découvrir le collectif, ses ressources et ses façons de travailler.',
+		),
+		array(
+			'slug'       => 'formation-communication-association',
+			'title'      => 'Formation — Communiquer pour son association',
+			'event_date' => '20261121',
+			'color'      => 'text-teal',
+			'subtitle'   => 'Affiche, newsletter, réseaux : les bases pour faire connaître son projet.',
+		),
+		array(
+			'slug'       => 'matinee-ressources-numeriques',
+			'title'      => 'Matinée ressources numériques',
+			'event_date' => '20261128',
+			'color'      => 'text-sky',
+			'subtitle'   => 'Outils libres, documentation et bonnes pratiques pour les petites structures.',
+		),
+		array(
+			'slug'       => 'rencontre-groupes-de-travail',
+			'title'      => 'Rencontre des groupes de travail',
+			'event_date' => '20261205',
+			'color'      => 'text-gold',
+			'subtitle'   => 'Point d\'étape collectif sur les chantiers en cours au sein du collectif.',
+		),
+		array(
+			'slug'       => 'atelier-financement-projet-culturel',
+			'title'      => 'Atelier — Financer un projet culturel',
+			'event_date' => '20261212',
+			'color'      => 'text-teal',
+			'subtitle'   => 'Panorama des dispositifs et méthode pour cadrer un dossier de demande.',
+		),
+		array(
+			'slug'       => 'permanence-accompagnement-fin-d-annee',
+			'title'      => 'Permanence d\'accompagnement de fin d\'année',
+			'event_date' => '20261219',
+			'color'      => 'text-sky',
+			'subtitle'   => 'Un créneau pour faire le point sur votre projet avant la trêve.',
+		),
+		array(
+			'slug'       => 'balade-rencontre-territoire',
+			'title'      => 'Balade-rencontre sur le territoire',
+			'event_date' => '20270109',
+			'color'      => 'text-gold',
+			'subtitle'   => 'Sortie conviviale pour rencontrer des structures et des habitant·es.',
+		),
+		array(
+			'slug'       => 'atelier-gouvernance-collective',
+			'title'      => 'Atelier — Gouvernance collective',
+			'event_date' => '20270116',
+			'color'      => 'text-teal',
+			'subtitle'   => 'Décider ensemble, répartir les rôles et tenir dans la durée.',
+		),
+		array(
+			'slug'       => 'soiree-retours-d-experience',
+			'title'      => 'Soirée retours d\'expérience',
+			'event_date' => '20270123',
+			'color'      => 'text-sky',
+			'subtitle'   => 'Des structures locales partagent ce qui a marché, et ce qui a bloqué.',
+		),
+		array(
+			'slug'       => 'rencontre-ouverte-nouveaux-arrivants',
+			'title'      => 'Rencontre ouverte aux nouveaux arrivants',
+			'event_date' => '20270130',
+			'color'      => 'text-gold',
+			'subtitle'   => 'Découvrir La Cabane, poser ses questions et trouver comment contribuer.',
 		),
 	);
 }
@@ -128,6 +214,8 @@ function cabane_seed_category_posts(): array {
 			),
 			$post_id
 		);
+
+		cabane_seed_post_picsum_thumbnail( (int) $post_id, 'cabane-' . $fixture['slug'], 1200, 750 );
 
 		$ids[] = (int) $post_id;
 		echo esc_html( sprintf( 'Post seeded: #%d — %s', $post_id, $fixture['title'] ) ) . "\n";

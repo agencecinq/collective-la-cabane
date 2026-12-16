@@ -2085,6 +2085,13 @@ msgstr ""
 msgid "Featured"
 msgstr ""
 
+#: includes/Models/SinglePost.php:160
+#, php-format
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] "%d min de lecture"
+msgstr[1] "%d min de lecture"
+
 #: views/components/tease-post-mini.html.twig:37
 #: views/components/tease-post.html.twig:16
 #: views/components/tease-post.html.twig:73
