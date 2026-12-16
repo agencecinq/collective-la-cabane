@@ -170,53 +170,6 @@ class ClonesFields implements Service {
 					),
 				),
 			),
-			array(
-				'key'           => 'field_' . $key . '_heading',
-				'label'         => __( 'Heading', 'collective-la-cabane' ),
-				'name'          => 'heading',
-				'aria-label'    => __( 'Heading', 'collective-la-cabane' ),
-				'type'          => 'select',
-				'instructions'  => __( 'Choose the heading level for the title of the block. It is important to use heading levels in a hierarchical way for accessibility and SEO reasons.', 'collective-la-cabane' ),
-				'choices'       => array(
-					'h1' => __( 'H1', 'collective-la-cabane' ),
-					'h2' => __( 'H2', 'collective-la-cabane' ),
-					'h3' => __( 'H3', 'collective-la-cabane' ),
-				),
-				'default_value' => 'h2',
-				'return_format' => 'value',
-			),
-			array(
-				'key'           => 'field_' . $key . '_style',
-				'label'         => __( 'Title Style', 'collective-la-cabane' ),
-				'name'          => 'title_style',
-				'aria-label'    => __( 'Title Style', 'collective-la-cabane' ),
-				'instructions'  => __( 'Visual style only; does not change the heading level.', 'collective-la-cabane' ),
-				'type'          => 'select',
-				'choices'       => array(
-					'h1' => __( 'H1', 'collective-la-cabane' ),
-					'h2' => __( 'H2', 'collective-la-cabane' ),
-					'h3' => __( 'H3', 'collective-la-cabane' ),
-					'h4' => __( 'H4', 'collective-la-cabane' ),
-					'h5' => __( 'H5', 'collective-la-cabane' ),
-				),
-				'default_value' => 'h2',
-				'return_format' => 'value',
-			),
-			array(
-				'key'           => 'field_' . $key . '_text_alignment',
-				'label'         => __( 'Text Alignment', 'collective-la-cabane' ),
-				'name'          => 'text_alignment',
-				'aria-label'    => __( 'Text Alignment', 'collective-la-cabane' ),
-				'type'          => 'select',
-				'instructions'  => __( 'Choose the text alignment for the block.', 'collective-la-cabane' ),
-				'choices'       => array(
-					'text-left'   => __( 'Left', 'collective-la-cabane' ),
-					'text-center' => __( 'Center', 'collective-la-cabane' ),
-					'text-right'  => __( 'Right', 'collective-la-cabane' ),
-				),
-				'default_value' => 'text-left',
-				'return_format' => 'value',
-			),
 		);
 
 		if ( function_exists( 'acf_add_local_field_group' ) ) {

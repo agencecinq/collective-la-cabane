@@ -10,12 +10,7 @@
 
 namespace CollectiveLaCabane\Plugins\ACF\IncludeFields;
 
-use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\AccordionGroup;
-use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Columns;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Contact;
-use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Form;
-use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Gallery;
-use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Grid;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Hero;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\ColoredTags;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\CtaBanner;
@@ -24,19 +19,8 @@ use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\FeatureCards;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\QuickLinks;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\SplitSection;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\TagGrid;
-use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\KeyFigures;
-use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\LatestPosts;
-use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Marquee;
-use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\MediaText;
-use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\MultiColumn;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\NumberedSection;
-use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\PageIntroduction;
-use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Presentation;
-use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Process;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\ProjectCards;
-use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Push;
-use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Styleguide;
-use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Support;
 use CollectiveLaCabane\Plugins\ACF\IncludeFields\Layouts\Team;
 use CollectiveLaCabane\Service;
 
@@ -63,23 +47,7 @@ class BlocksFields implements Service {
 		ColoredTags::class,
 		CategoryPosts::class,
 		CtaBanner::class,
-		AccordionGroup::class,
-		Columns::class,
 		Contact::class,
-		Form::class,
-		Gallery::class,
-		Grid::class,
-		KeyFigures::class,
-		LatestPosts::class,
-		Marquee::class,
-		MediaText::class,
-		MultiColumn::class,
-		PageIntroduction::class,
-		Presentation::class,
-		Process::class,
-		Push::class,
-		Styleguide::class,
-		Support::class,
 		Team::class,
 	);
 

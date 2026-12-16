@@ -2,7 +2,7 @@
 /**
  * ACF Field Helpers
  *
- * Static helpers that return reusable ACF field arrays (media, settings, radius)
+ * Static helpers that return reusable ACF field arrays (media, settings)
  * and build layouts for flexible content. Use these inside field groups, not as field groups.
  *
  * @package CollectiveLaCabane
@@ -89,33 +89,6 @@ class AcfFieldHelpers {
 		);
 
 		return array( $tab, $field );
-	}
-
-	/**
-	 * Returns the radius (border radius) field for a block.
-	 *
-	 * @param string $key The full field key prefix (e.g. 'blocks_presentation' or 'archive_posts_grid').
-	 * @return array<string, mixed>
-	 */
-	public static function radius( string $key = '' ): array {
-		return array(
-			'key'           => 'field_' . $key . '_radius',
-			'label'         => __( 'Border Radius', 'collective-la-cabane' ),
-			'name'          => 'radius',
-			'aria-label'    => __( 'Border Radius', 'collective-la-cabane' ),
-			'type'          => 'select',
-			'choices'       => array(
-				'top'    => __( 'Top', 'collective-la-cabane' ),
-				'bottom' => __( 'Bottom', 'collective-la-cabane' ),
-				'y'      => __( 'Top and Bottom', 'collective-la-cabane' ),
-				'none'   => __( 'None', 'collective-la-cabane' ),
-			),
-			'default_value' => 'none',
-			'return_format' => 'value',
-			'wrapper'       => array(
-				'width' => 6 * 100 / 12,
-			),
-		);
 	}
 
 	/**
