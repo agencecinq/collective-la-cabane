@@ -2192,3 +2192,7 @@ msgstr ""
 #: includes/Admin/Init.php:198
 msgid "Social network profile URLs of the collective."
 msgstr ""
+
+#. Template Name of the theme
+msgid "Simple"
+msgstr ""

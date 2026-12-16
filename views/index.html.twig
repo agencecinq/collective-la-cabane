@@ -55,13 +55,15 @@
 						{{- post.meta( 'page_header' ).title | default( post.title ) | raw -}}
 					</h1>
 
-					{%- if post.content -%}
-						<div
-							class="text-l max-w-[40em] text-secondary [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"
-						>
-							{{- post.content -}}
-						</div>
-					{%- endif -%}
+					{%- block page_content -%}
+						{%- if post.content -%}
+							<div
+								class="text-l max-w-[40em] text-secondary [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"
+							>
+								{{- post.content -}}
+							</div>
+						{%- endif -%}
+					{%- endblock -%}
 				</section>
 
 				{{- include( 'blocks/blocks.html.twig', { blocks: post.meta( 'blocks' ) } ) -}}

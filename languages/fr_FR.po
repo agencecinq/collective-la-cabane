@@ -1796,3 +1796,7 @@ msgstr "© %1$s %2$s · Marseille"
 #: includes/Admin/Init.php:198
 msgid "Social network profile URLs of the collective."
 msgstr "URL des profils du collectif sur les réseaux sociaux."
+
+#. Template Name of the theme
+msgid "Simple"
+msgstr "Simple"

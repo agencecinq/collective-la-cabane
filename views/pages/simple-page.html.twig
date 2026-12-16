@@ -1,0 +1,17 @@
+{#
+ # Simple page
+ #
+ # Page header, then the page content as rich text instead of an introduction.
+ #
+ # @package CollectiveLaCabane
+ #}
+
+{% extends 'index.html.twig' %}
+
+{%- block page_content -%}
+	{%- if post.content -%}
+		<div class="wysiwyg mt-10 max-w-prose pb-10 text-secondary">
+			{{- post.content -}}
+		</div>
+	{%- endif -%}
+{%- endblock -%}
