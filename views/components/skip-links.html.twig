@@ -3,4 +3,9 @@
  #
  # Provides skip links for improved accessibility.
  #}
-<a class="screen-reader-shortcut" href="#content">{{- __( 'Skip to content', 'collective-la-cabane' ) -}}</a>
+<a
+	class="text-sm sr-only bg-button-primary px-5 py-3 font-bold text-button-primary focus:not-sr-only focus:fixed focus:top-2.5 focus:left-2.5 focus:z-70"
+	href="#content"
+>
+	{{- __( 'Skip to content', 'collective-la-cabane' ) -}}
+</a>

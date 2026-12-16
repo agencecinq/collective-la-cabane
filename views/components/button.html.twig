@@ -4,36 +4,30 @@
  # @param string title
  # @param string url
  # @param string target
- # @param string variant Tailwind surface classes (e.g. bg-teal text-cream).
+ # @param string variant Fill and label classes: roles (bg-accent text-inverse) or the button styles editors pick in ACF (bg-teal text-cream).
  # @param string shape a|b Organic border-radius variant.
- # @param string border_color ink|cream Border color token suffix.
+ # @param bool inverse On a dark or accent fill: inverse border and shadow.
  # @param array classes
  #}
 
-{%- set variant = variant | default( 'bg-teal text-cream' ) -%}
+{%- set variant = variant | default( 'bg-accent text-inverse' ) -%}
 {%- set shape = shape | default( 'a' ) -%}
-{%- set border_color = border_color | default( 'ink' ) -%}
-{%- set border_class = border_color == 'cream' ? 'border-cream' : 'border-ink' -%}
-{%- set shadow_class = border_color == 'cream' ? 'shadow-[0.25rem_0.3125rem_0_rgb(251_249_243_/_50%)]' : 'shadow-brutal-sm' -%}
 
 {%- if title and url -%}
 	<a
 		href="{{ url }}"
 		class="{{
-		html_classes(
-			'border-ink inline-flex items-center justify-center border-2 px-6.5 py-3.25 text-button-medium-mobile lg:text-button-medium-desktop font-bold no-underline transition-transform duration-200 ease-out hover:-translate-y-0.5',
-			shape == 'b' ? 'rounded-organic-alt' : 'rounded-organic',
-			variant,
-			border_class,
-			shadow_class,
-			classes | default( [] ) | join( ' ' )
-		)
+			html_classes(
+				'inline-flex items-center justify-center border-2 px-6.5 py-3.25 text-button-medium-mobile font-bold no-underline transition-transform duration-200 ease-out hover:-translate-y-0.5 lg:text-button-medium-desktop',
+				shape == 'b' ? 'rounded-organic-alt' : 'rounded-organic',
+				variant,
+				inverse | default( false )
+					? 'border-inverse shadow-brutal-inverse'
+					: 'border-default shadow-brutal-sm',
+				classes | default( [] ) | join( ' ' )
+			)
 		}}"
-		{{
-		target == '_blank'
-			? 'target="_blank" rel="noopener noreferrer"'
-			: ''
-		}}
+		{{ target == '_blank' ? 'target="_blank" rel="noopener noreferrer"' : '' }}
 	>
 		{{- title -}}
 	</a>

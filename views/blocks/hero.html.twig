@@ -6,11 +6,11 @@
 	include(
 		'blocks/_layout.html.twig',
 		{
-			paddings: block.layout.paddings | default({
+			paddings: block.layout.paddings | default( {
 				top: 32,
-				bottom: 30
-			}),
-			id: block.id
+				bottom: 30,
+			} ),
+			id: block.id,
 		}
 	)
 -}}
@@ -19,29 +19,29 @@
 	{%- if block.show_stars -%}
 		<div class="pointer-events-none absolute inset-0" aria-hidden="true">
 			<img
-				src="{{ asset('src/img/png/star-yellow.png') }}"
+				src="{{ asset( 'src/img/png/star-yellow.png' ) }}"
 				alt=""
 				width="52"
 				height="52"
-				class="animate-cabane-float absolute top-[5%] right-[5%] w-10 [--cabane-rotate:-8deg] lg:top-[2%] lg:left-[49%] lg:w-13"
+				class="absolute top-[5%] right-[5%] w-10 animate-cabane-float [--cabane-rotate:-8deg] lg:top-[2%] lg:left-[49%] lg:w-13"
 				loading="lazy"
 				decoding="async"
 			/>
 			<img
-				src="{{ asset('src/img/png/star-teal.png') }}"
+				src="{{ asset( 'src/img/png/star-teal.png' ) }}"
 				alt=""
 				width="60"
 				height="60"
-				class="animate-cabane-float absolute bottom-[6%] left-[1%] hidden w-15 [--cabane-rotate:6deg] [animation-delay:0.4s] lg:block"
+				class="absolute bottom-[6%] left-[1%] hidden w-15 animate-cabane-float [--cabane-rotate:6deg] [animation-delay:0.4s] lg:block"
 				loading="lazy"
 				decoding="async"
 			/>
 			<img
-				src="{{ asset('src/img/png/star-blue.png') }}"
+				src="{{ asset( 'src/img/png/star-blue.png' ) }}"
 				alt=""
 				width="66"
 				height="66"
-				class="animate-cabane-float absolute right-[-1%] bottom-[2%] hidden w-16.5 [--cabane-rotate:-5deg] [animation-delay:0.8s] lg:block"
+				class="absolute right-[-1%] bottom-[2%] hidden w-16.5 animate-cabane-float [--cabane-rotate:-5deg] [animation-delay:0.8s] lg:block"
 				loading="lazy"
 				decoding="async"
 			/>
@@ -49,29 +49,29 @@
 	{%- endif -%}
 
 	<div
-		class="relative z-2 container grid items-center gap-7 {{
-		block.media.video.file or block.media.images[0] or block.media.images[1]
+		class="relative z-2 container grid items-center gap-7 {{ block.media.video.file
+			or block.media.images[0]
+			or block.media.images[1]
 			? 'lg:grid-cols-[1.05fr_0.95fr] lg:gap-12'
-			: ''
-		}}"
+			: '' }}"
 	>
 		<div class="contents lg:block">
 			<div class="order-1 lg:contents">
 				{%- if block.content.overline -%}
-					<p class="font-heading text-teal h-on-title order-1 mb-3 rotate-[-1.5deg] lg:mb-4.5">
+					<p class="h-on-title order-1 mb-3 rotate-[-1.5deg] font-heading text-accent lg:mb-4.5">
 						{{- block.content.overline -}}
 					</p>
 				{%- endif -%}
 
 				{%- if block.content.title -%}
-					<h1 class="font-heading h0 order-2 mb-4 tracking-[-0.0083em] lg:mb-5.5">
+					<h1 class="h0 order-2 mb-4 font-heading tracking-[-0.0083em] lg:mb-5.5">
 						{{- block.content.title | raw -}}
 					</h1>
 				{%- endif -%}
 
 				{%- if block.content.intro -%}
 					<p
-						class="text-charcoal text-body-large-mobile lg:text-body-large-desktop order-3 mb-0 max-w-[30em] lg:mb-7.5"
+						class="order-3 mb-0 max-w-[30em] text-body-large-mobile text-secondary lg:mb-7.5 lg:text-body-large-desktop"
 					>
 						{{- block.content.intro -}}
 					</p>
@@ -85,8 +85,9 @@
 							'components/media.html.twig',
 							{
 								media: block.media,
-								classes: ['mx-auto h-auto w-[78%] max-w-67.5'],
-								loading: 'eager'
+								classes: [ 'mx-auto h-auto w-[78%] max-w-67.5' ],
+								loading: 'eager',
+								attributes: { fetchpriority: 'high' },
 							}
 						)
 					-}}
@@ -106,7 +107,7 @@
 										target: item.link.target,
 										variant: item.variant ?: 'bg-teal text-cream',
 										shape: loop.index is odd ? 'a' : 'b',
-										classes: ['w-full', 'lg:w-auto']
+										classes: [ 'w-full', 'lg:w-auto' ],
 									}
 								)
 							-}}
@@ -123,8 +124,9 @@
 						'components/media.html.twig',
 						{
 							media: block.media,
-							classes: ['mx-auto h-auto w-full max-w-110'],
-							loading: 'eager'
+							classes: [ 'mx-auto h-auto w-full max-w-110' ],
+							loading: 'eager',
+							attributes: { fetchpriority: 'high' },
 						}
 					)
 				-}}

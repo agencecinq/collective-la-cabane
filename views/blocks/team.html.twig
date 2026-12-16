@@ -6,8 +6,11 @@
 	include(
 		'blocks/_layout.html.twig',
 		{
-			paddings: block.layout.paddings | default({ top: 70, bottom: 70 }),
-			id: block.id
+			paddings: block.layout.paddings | default( {
+				top: 70,
+				bottom: 70,
+			} ),
+			id: block.id,
 		}
 	)
 -}}
@@ -20,46 +23,46 @@
 				{
 					index_number: block.index_number,
 					title: block.content.title,
-					show_accent: false
+					show_accent: false,
 				}
 			)
 		-}}
 
 		{%- if block.content.intro -%}
-			<p class="text-charcoal text-l mb-7.5 max-w-[38em]">{{- block.content.intro -}}</p>
+			<p class="text-l mb-7.5 max-w-[38em] text-secondary">{{- block.content.intro -}}</p>
 		{%- endif -%}
 
 		{%- if block.content.members | length -%}
 			<div class="mb-11 grid grid-cols-2 gap-4.5 lg:grid-cols-4 lg:gap-4.5">
 				{%- for member in block.content.members -%}
 					<div class="text-center">
-						<div class="border-ink mx-auto mb-3 aspect-square overflow-hidden rounded-full border-[2.5px]">
+						<div
+							class="mx-auto mb-3 aspect-square overflow-hidden rounded-full border-[2.5px] border-default"
+						>
 							{%- if member.image -%}
 								{{-
 									include(
 										'components/image.html.twig',
 										{
 											image: member.image,
-											classes: ['size-full', 'object-cover', 'object-center']
+											classes: [ 'size-full', 'object-cover', 'object-center' ],
 										}
 									)
 								-}}
 							{%- else -%}
 								<div
-									class="size-full bg-[repeating-linear-gradient(45deg,var(--color-cream-border)_0_0.75rem,var(--color-cream-light)_0_0.75rem_1.5rem)]"
+									class="size-full bg-[repeating-linear-gradient(45deg,var(--border-color-subtle)_0_0.75rem,var(--background-color-surface)_0_0.75rem_1.5rem)]"
 									aria-hidden="true"
 								></div>
 							{%- endif -%}
 						</div>
 
 						{%- if member.name -%}
-							<h3 class="font-heading text-brand-desktop m-0 font-bold">
-								{{- member.name -}}
-							</h3>
+							<h3 class="m-0 font-heading text-brand-desktop font-bold">{{- member.name -}}</h3>
 						{%- endif -%}
 
 						{%- if member.position -%}
-							<p class="text-muted m-0 mt-0.5 text-sm">{{- member.position -}}</p>
+							<p class="text-sm m-0 mt-0.5 text-muted">{{- member.position -}}</p>
 						{%- endif -%}
 
 						{%- if member.linkedin -%}
@@ -67,16 +70,16 @@
 								href="{{ member.linkedin }}"
 								target="_blank"
 								rel="noopener noreferrer"
-								class="text-off-white bg-blue mx-auto mt-5 flex size-7.5 items-center justify-center rounded-full"
+								class="mx-auto mt-5 flex size-7.5 items-center justify-center rounded-full bg-inverse text-inverse"
 							>
 								{{-
 									include(
 										'svg/use.html.twig',
 										{
 											icon: 'linkedin',
-											classes: ['size-4']
+											classes: [ 'size-4' ],
 										},
-										with_context = false
+										with_context: false
 									)
 								-}}
 							</a>
@@ -87,7 +90,7 @@
 		{%- endif -%}
 
 		{%- if block.content.partners_heading -%}
-			<h3 class="font-heading text-brand-desktop m-0 mb-4.5 font-bold">
+			<h3 class="m-0 mb-4.5 font-heading text-brand-desktop font-bold">
 				{{- block.content.partners_heading -}}
 			</h3>
 		{%- endif -%}
@@ -97,8 +100,18 @@
 				{%- for partner in block.content.partners -%}
 					{%- set tag = partner.link ? 'a' : 'div' -%}
 					<{{ tag }}
-						class="border-muted/60 flex aspect-16/10 items-center justify-center rounded-15 border-2 border-dashed p-4 no-underline"
-						{% if partner.link %}href="{{ partner.link }}" target="_blank" rel="noopener noreferrer"{% endif %}
+						class="flex aspect-16/10 items-center justify-center rounded-15 border-2 border-dashed border-(--text-color-muted)/60 p-4 no-underline"
+						{{
+							html_attr(
+								partner.link
+									? {
+										href: partner.link,
+										target: '_blank',
+										rel: 'noopener noreferrer',
+									}
+									: {}
+							)
+						}}
 					>
 						{%- if partner.logo -%}
 							{{-
@@ -106,12 +119,14 @@
 									'components/image.html.twig',
 									{
 										image: partner.logo,
-										classes: ['max-h-full', 'max-w-full', 'object-contain']
+										classes: [ 'max-h-full', 'max-w-full', 'object-contain' ],
 									}
 								)
 							-}}
 						{%- else -%}
-							<span class="font-mono text-muted text-xs">{{- __('Partner logo', 'collective-la-cabane') -}}</span>
+							<span class="text-xs font-mono text-muted">
+								{{- __( 'Partner logo', 'collective-la-cabane' ) -}}
+							</span>
 						{%- endif -%}
 					</{{ tag }}>
 				{%- endfor -%}

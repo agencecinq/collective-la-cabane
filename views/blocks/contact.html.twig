@@ -2,19 +2,24 @@
  # Blocks: Contact (form + sidebar)
  #}
 
-{%- set content = block.content | default({}) -%}
-{%- set info = content.info | default({}) -%}
-{%- set discord = content.discord | default({}) -%}
-{%- set footer_settings = theme.footer | default({}) -%}
-{%- set contact_email = info.email | default(footer_settings.email | default('contact@collectivelacabane.fr')) -%}
-{%- set discord_link = discord.link | default({}) -%}
+{%- set content = block.content | default( {} ) -%}
+{%- set info = content.info | default( {} ) -%}
+{%- set discord = content.discord | default( {} ) -%}
+{%- set footer_settings = theme.footer | default( {} ) -%}
+{%- set contact_email =
+	info.email | default( footer_settings.email | default( 'contact@collectivelacabane.fr' ) )
+-%}
+{%- set discord_link = discord.link | default( {} ) -%}
 
 {{-
 	include(
 		'blocks/_layout.html.twig',
 		{
-			paddings: block.layout.paddings | default({ top: 30, bottom: 80 }),
-			id: block.id
+			paddings: block.layout.paddings | default( {
+				top: 30,
+				bottom: 80,
+			} ),
+			id: block.id,
 		}
 	)
 -}}
@@ -23,28 +28,26 @@
 	<div class="grid items-start gap-10 lg:grid-cols-[1.4fr_0.8fr] lg:gap-10">
 		{%- if content.form -%}
 			<div
-				class="border-ink shadow-card block-contact rounded-[1.5rem] border-[2.5px] bg-white p-8.5 lg:p-8.5"
+				class="block-contact rounded-[1.5rem] border-[2.5px] border-default bg-white p-8.5 shadow-card lg:p-8.5"
 			>
-				{{-
-					('[contact-form-7 id="' ~ content.form ~ '"]')|shortcodes
-				-}}
+				{{- ( '[contact-form-7 id="' ~ content.form ~ '"]' ) | shortcodes -}}
 			</div>
 		{%- endif -%}
 
 		<aside class="flex flex-col gap-4.5">
 			<div
-				class="border-ink bg-gold text-ink shadow-card rounded-[1.25rem] border-[2.5px] p-6.5"
+				class="rounded-[1.25rem] border-[2.5px] border-default bg-highlight p-6.5 text-primary shadow-card"
 			>
 				{%- if info.title -%}
-					<h2 class="font-heading m-0 mb-3 text-[1.375rem] leading-tight font-bold">
+					<h2 class="m-0 mb-3 font-heading text-[1.375rem] leading-tight font-bold">
 						{{- info.title -}}
 					</h2>
 				{%- endif -%}
 
 				{%- if contact_email -%}
 					<p class="m-0 mb-2.5 text-[0.96875rem]">
-						<strong>{{- __('Email', 'collective-la-cabane') -}}</strong><br />
-						<a href="mailto:{{ contact_email }}" class="text-ink underline">
+						<strong>{{- __( 'Email', 'collective-la-cabane' ) -}}</strong><br />
+						<a href="mailto:{{ contact_email }}" class="text-primary underline">
 							{{- contact_email -}}
 						</a>
 					</p>
@@ -52,24 +55,22 @@
 
 				{%- if info.location -%}
 					<p class="m-0 text-[0.96875rem]">
-						<strong>{{- __('Where', 'collective-la-cabane') -}}</strong><br />
+						<strong>{{- __( 'Where', 'collective-la-cabane' ) -}}</strong><br />
 						{{- info.location -}}
 					</p>
 				{%- endif -%}
 			</div>
 
 			{%- if discord.title or discord.text or discord_link.url -%}
-				<div
-					class="border-ink shadow-card rounded-[1.25rem] border-[2.5px] bg-white p-6.5"
-				>
+				<div class="rounded-[1.25rem] border-[2.5px] border-default bg-white p-6.5 shadow-card">
 					{%- if discord.title -%}
-						<h2 class="font-heading m-0 mb-2 text-[1.375rem] leading-tight font-bold">
+						<h2 class="m-0 mb-2 font-heading text-[1.375rem] leading-tight font-bold">
 							{{- discord.title -}}
 						</h2>
 					{%- endif -%}
 
 					{%- if discord.text -%}
-						<p class="text-muted m-0 mb-4 text-[0.96875rem]">{{- discord.text -}}</p>
+						<p class="m-0 mb-4 text-[0.96875rem] text-muted">{{- discord.text -}}</p>
 					{%- endif -%}
 
 					{%- if discord_link.url -%}
@@ -77,13 +78,14 @@
 							include(
 								'components/button.html.twig',
 								{
-									title: discord_link.title | default(__('Join Discord', 'collective-la-cabane')),
+									title: discord_link.title | default(
+										__( 'Join Discord', 'collective-la-cabane' )
+									),
 									url: discord_link.url,
-									target: discord_link.target | default('_blank'),
-									variant: 'bg-discord text-white',
-									border_color: 'ink',
+									target: discord_link.target | default( '_blank' ),
+									variant: 'bg-button-discord text-button-discord',
 									shape: 'a',
-									classes: ['text-[0.9375rem]', 'px-5', 'py-3']
+									classes: [ 'text-[0.9375rem]', 'px-5', 'py-3' ],
 								}
 							)
 						-}}

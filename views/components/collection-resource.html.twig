@@ -6,13 +6,6 @@
 
 {%- for resource in resources -%}
 	<div data-dom="post">
-		{{-
-			include(
-				'components/tease-resource.html.twig',
-				{
-					post: resource
-				}
-			)
-		-}}
+		{{- include( 'components/tease-resource.html.twig', { post: resource } ) -}}
 	</div>
 {%- endfor -%}

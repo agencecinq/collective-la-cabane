@@ -2,16 +2,34 @@
  # Blocks: Numbered section
  #}
 
-{%- set theme = block.theme | default('default') -%}
-{%- set card_style = block.card_style | default('tags') -%}
+{%- set theme = block.theme | default( 'default' ) -%}
+{%- set card_style = block.card_style | default( 'tags' ) -%}
 {%- set is_on_dark = theme == 'teal' -%}
 {%- set card_variants = [
-	{ shape: 'rounded-organic', rotation: '-0.4deg' },
-	{ shape: 'rounded-organic-alt', rotation: '0.45deg' },
-	{ shape: 'rounded-organic-alt', rotation: '0.5deg' },
-	{ shape: 'rounded-organic', rotation: '-0.35deg' },
-	{ shape: 'rounded-organic-alt', rotation: '0.4deg' },
-	{ shape: 'rounded-organic', rotation: '-0.5deg' },
+	{
+		shape: 'rounded-organic',
+		rotation: '-0.4deg',
+	},
+	{
+		shape: 'rounded-organic-alt',
+		rotation: '0.45deg',
+	},
+	{
+		shape: 'rounded-organic-alt',
+		rotation: '0.5deg',
+	},
+	{
+		shape: 'rounded-organic',
+		rotation: '-0.35deg',
+	},
+	{
+		shape: 'rounded-organic-alt',
+		rotation: '0.4deg',
+	},
+	{
+		shape: 'rounded-organic',
+		rotation: '-0.5deg',
+	},
 ] -%}
 {%- set value_shapes = [
 	'rounded-organic',
@@ -27,11 +45,11 @@
 	include(
 		'blocks/_layout.html.twig',
 		{
-			paddings: block.layout.paddings | default({
+			paddings: block.layout.paddings | default( {
 				top: theme == 'teal' ? 64 : 50,
-				bottom: theme == 'teal' ? 64 : 50
-			}),
-			id: block.id
+				bottom: theme == 'teal' ? 64 : 50,
+			} ),
+			id: block.id,
 		}
 	)
 -}}
@@ -39,11 +57,11 @@
 <section
 	id="{{ block.id }}"
 	class="{{
-	html_classes(
-		'overflow-hidden',
-		theme == 'teal' ? 'border-ink bg-teal text-cream border-y-2' : '',
-		theme == 'cream_light' ? 'border-ink bg-cream-light border-y-2' : ''
-	)
+		html_classes(
+			'overflow-hidden',
+			theme == 'teal' ? 'border-y-2 border-default bg-accent text-inverse' : '',
+			theme == 'cream_light' ? 'border-y-2 border-default bg-surface' : ''
+		)
 	}}"
 >
 	<div class="container">
@@ -54,7 +72,7 @@
 					index_number: block.index_number,
 					title: block.content.title,
 					show_accent: block.show_accent,
-					accent_bg: block.accent_color | default('bg-teal')
+					accent_bg: block.accent_color | default( 'bg-teal' ),
 				}
 			)
 		-}}
@@ -62,11 +80,11 @@
 		{%- if block.content.intro -%}
 			<p
 				class="{{
-				html_classes(
-					'text-l mb-0 max-w-[40em]',
-					is_on_dark ? 'opacity-92' : 'text-charcoal',
-					block.content.items | length ? 'mb-7.5' : 'mb-0'
-				)
+					html_classes(
+						'text-l mb-0 max-w-[40em]',
+						is_on_dark ? 'opacity-92' : 'text-secondary',
+						block.content.items | length ? 'mb-7.5' : 'mb-0'
+					)
 				}}"
 			>
 				{{- block.content.intro -}}
@@ -74,9 +92,7 @@
 		{%- endif -%}
 
 		{%- if card_style == 'tags' and block.content.list_heading -%}
-			<p class="font-heading mb-4 text-lg font-semibold">
-				{{- block.content.list_heading -}}
-			</p>
+			<p class="text-lg mb-4 font-heading font-semibold">{{- block.content.list_heading -}}</p>
 		{%- endif -%}
 
 		{%- if block.content.items | length -%}
@@ -88,7 +104,7 @@
 								'components/pill.html.twig',
 								{
 									title: item.label,
-									variant: is_on_dark ? 'on-dark' : 'light'
+									variant: is_on_dark ? 'on-dark' : 'light',
 								}
 							)
 						-}}
@@ -97,11 +113,9 @@
 			{%- elseif card_style == 'title_only' -%}
 				<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 					{%- for item in block.content.items -%}
-						<div class="border-cream rounded-2xl border-2 p-5">
+						<div class="rounded-2xl border-2 border-inverse p-5">
 							{%- if item.label -%}
-								<h3 class="font-heading m-0 text-xl leading-tight font-bold">
-									{{- item.label -}}
-								</h3>
+								<h3 class="text-xl m-0 font-heading leading-tight font-bold">{{- item.label -}}</h3>
 							{%- endif -%}
 						</div>
 					{%- endfor -%}
@@ -109,14 +123,14 @@
 			{%- elseif card_style == 'plain' -%}
 				<div class="grid gap-5 sm:grid-cols-2">
 					{%- for item in block.content.items -%}
-						<article class="border-ink bg-white rounded-16 border-[2.5px] p-6">
+						<article class="rounded-16 border-[2.5px] border-default bg-white p-6">
 							{%- if item.label -%}
-								<h3 class="font-heading text-brand-desktop m-0 mb-2 font-bold">
+								<h3 class="m-0 mb-2 font-heading text-brand-desktop font-bold">
 									{{- item.label -}}
 								</h3>
 							{%- endif -%}
 							{%- if item.text -%}
-								<p class="text-muted text-body-medium-desktop m-0">{{- item.text -}}</p>
+								<p class="m-0 text-body-medium-desktop text-muted">{{- item.text -}}</p>
 							{%- endif -%}
 						</article>
 					{%- endfor -%}
@@ -125,15 +139,17 @@
 				<div class="grid gap-4.5 sm:grid-cols-2 lg:grid-cols-3">
 					{%- for item in block.content.items -%}
 						{%- if item.is_quote -%}
-							<article class="border-cream/60 flex items-center rounded-16 border-2 border-dashed p-5.5">
+							<article
+								class="flex items-center rounded-16 border-2 border-dashed border-inverse/60 p-5.5"
+							>
 								{%- if item.text -%}
-									<p class="font-heading m-0 text-lg leading-snug">{{- item.text -}}</p>
+									<p class="text-lg m-0 font-heading leading-snug">{{- item.text -}}</p>
 								{%- endif -%}
 							</article>
 						{%- else -%}
-							<article class="border-cream rounded-16 border-2 p-5.5">
+							<article class="rounded-16 border-2 border-inverse p-5.5">
 								{%- if item.label -%}
-									<h3 class="font-heading m-0 mb-2 text-xl leading-tight font-bold">
+									<h3 class="text-xl m-0 mb-2 font-heading leading-tight font-bold">
 										{{- item.label -}}
 									</h3>
 								{%- endif -%}
@@ -147,22 +163,26 @@
 			{%- elseif card_style == 'values' -%}
 				<div class="grid gap-4 sm:grid-cols-2">
 					{%- for item in block.content.items -%}
-						{%- set shape = value_shapes[loop.index0 % value_shapes | length] -%}
+						{%- set shape = value_shapes[ loop.index0 % ( value_shapes | length ) ] -%}
 						<article
-							class="cabane-card flex items-start gap-3.5 {{ shape }}{{ item.full_width ? ' sm:col-span-2' : '' }}"
+							class="cabane-card flex items-start gap-3.5 {{ shape }}{{ item.full_width
+								? ' sm:col-span-2'
+								: '' }}"
 						>
 							<span
-								class="{{ item.accent_color | default('bg-teal') }} mt-1.5 size-3.25 shrink-0 rotate-45 rounded-[0.1875rem]"
+								class="{{
+									item.accent_color | default( 'bg-teal' )
+								}} mt-1.5 size-3.25 shrink-0 rotate-45 rounded-[0.1875rem]"
 								aria-hidden="true"
 							></span>
 							<div>
 								{%- if item.label -%}
-									<h3 class="font-heading m-0 mb-0.5 text-xl leading-tight font-bold">
+									<h3 class="text-xl m-0 mb-0.5 font-heading leading-tight font-bold">
 										{{- item.label -}}
 									</h3>
 								{%- endif -%}
 								{%- if item.text -%}
-									<p class="text-muted m-0 text-[0.9375rem]">{{- item.text -}}</p>
+									<p class="m-0 text-[0.9375rem] text-muted">{{- item.text -}}</p>
 								{%- endif -%}
 							</div>
 						</article>
@@ -171,18 +191,18 @@
 			{%- else -%}
 				<div class="grid gap-4.5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4.5">
 					{%- for item in block.content.items -%}
-						{%- set variant = cycle(card_variants, loop.index0) -%}
+						{%- set variant = cycle( card_variants, loop.index0 ) -%}
 						<article
 							class="cabane-card {{ variant.shape }}"
 							style="transform: rotate({{ variant.rotation }});"
 						>
 							{%- if item.label -%}
-								<h3 class="font-heading m-0 mb-1.5 text-[1.3125rem] leading-tight font-bold">
+								<h3 class="m-0 mb-1.5 font-heading text-[1.3125rem] leading-tight font-bold">
 									{{- item.label -}}
 								</h3>
 							{%- endif -%}
 							{%- if item.text -%}
-								<p class="text-muted m-0 text-[0.9375rem]">{{- item.text -}}</p>
+								<p class="m-0 text-[0.9375rem] text-muted">{{- item.text -}}</p>
 							{%- endif -%}
 						</article>
 					{%- endfor -%}

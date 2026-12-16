@@ -3,22 +3,34 @@
  #}
 
 {%- set variants = [
-	{ shape: 'rounded-organic', rotation: '-0.6deg' },
-	{ shape: 'rounded-organic-alt', rotation: '0.5deg' },
-	{ shape: 'rounded-organic-alt', rotation: '0.6deg' },
-	{ shape: 'rounded-organic', rotation: '-0.5deg' },
+	{
+		shape: 'rounded-organic',
+		rotation: '-0.6deg',
+	},
+	{
+		shape: 'rounded-organic-alt',
+		rotation: '0.5deg',
+	},
+	{
+		shape: 'rounded-organic-alt',
+		rotation: '0.6deg',
+	},
+	{
+		shape: 'rounded-organic',
+		rotation: '-0.5deg',
+	},
 ] -%}
 
-<section id="{{ block.id }}" class="border-ink bg-cream-light border-y-2">
+<section id="{{ block.id }}" class="border-y-2 border-default bg-surface">
 	<div class="container py-8.5 lg:py-19">
 		<div class="mx-auto mb-8 max-w-[40em] text-center lg:mb-11">
 			{%- if block.content.title -%}
-				<h2 class="font-heading mb-2 text-[1.75rem] leading-[1.05] font-bold lg:h2 lg:mb-3.5">
+				<h2 class="lg:h2 mb-2 font-heading text-[1.75rem] leading-[1.05] font-bold lg:mb-3.5">
 					{{- block.content.title -}}
 				</h2>
 			{%- endif -%}
 			{%- if block.content.intro -%}
-				<p class="text-charcoal text-[0.96875rem] lg:text-lg">{{- block.content.intro -}}</p>
+				<p class="lg:text-lg text-[0.96875rem] text-secondary">{{- block.content.intro -}}</p>
 			{%- endif -%}
 		</div>
 
@@ -32,7 +44,7 @@
 					<div class="mb-3 flex items-center gap-3">
 						{%- if card.icon -%}
 							<img
-								src="{{ asset('src/img/png/' ~ card.icon) }}"
+								src="{{ asset( 'src/img/png/' ~ card.icon ) }}"
 								alt=""
 								width="44"
 								height="44"
@@ -42,18 +54,18 @@
 							/>
 						{%- endif -%}
 						{%- if card.title -%}
-							<h3 class="font-heading m-0 text-[1.3125rem] leading-[1.1] font-bold lg:h5">
+							<h3 class="lg:h5 m-0 font-heading text-[1.3125rem] leading-[1.1] font-bold">
 								{{- card.title -}}
 							</h3>
 						{%- endif -%}
 					</div>
 					{%- if card.text -%}
-						<p class="text-charcoal text-[0.9375rem] lg:text-body-large-mobile mb-3.5">
+						<p class="mb-3.5 text-[0.9375rem] text-secondary lg:text-body-large-mobile">
 							{{- card.text -}}
 						</p>
 					{%- endif -%}
 					{%- if card.meta -%}
-						<p class="text-muted text-button-very-small-desktop m-0">{{- card.meta -}}</p>
+						<p class="m-0 text-button-very-small-desktop text-muted">{{- card.meta -}}</p>
 					{%- endif -%}
 				</article>
 			{%- endfor -%}

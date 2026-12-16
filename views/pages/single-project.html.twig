@@ -8,13 +8,9 @@
 
 {%- block content -%}
 	<main id="content" role="main">
-		{%- block header -%}
-			{{- include('header.html.twig', { classes: [ 'relative z-10' ] } ) -}}
-		{%- endblock -%}
-
 		<article class="container px-7 pt-17.5 pb-20">
 			{%- if post.badge_label() -%}
-				<p class="font-heading {{ post.badge_color_class() }} h-on-title mb-3.5">
+				<p class="font-heading {{ post.badge_color() }} h-on-title mb-3.5">
 					{{- post.badge_label() -}}
 				</p>
 			{%- endif -%}
@@ -22,13 +18,13 @@
 			<h1 class="h1 mb-7 max-w-[20ch]" itemprop="headline">{{- post.title -}}</h1>
 
 			{%- if post.thumbnail -%}
-				<div class="border-ink mb-10 overflow-hidden rounded-2xl border-[2.5px]">
+				<div class="rounded-2xl mb-10 overflow-hidden border-[2.5px] border-default">
 					{{-
 						include(
 							'components/image.html.twig',
 							{
 								image: post.thumbnail,
-								classes: ['w-full', 'object-cover']
+								classes: [ 'w-full', 'object-cover' ],
 							}
 						)
 					-}}
@@ -37,7 +33,7 @@
 
 			{%- if post.content -%}
 				<div
-					class="text-charcoal text-l max-w-[40em] [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"
+					class="text-l max-w-[40em] text-secondary [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"
 				>
 					{{- post.content -}}
 				</div>

@@ -1,61 +1,59 @@
-{#  
+{#
  # Components: Collection Posts
  #
- # A collection of posts in a slideshow.
+ # Posts as a carousel below md and a grid from md. Renders nothing when the posts list is empty.
  #
- # @params {array} content Content array.
- # @params {array} posts Posts array.
+ # @param array content Overline and title.
+ # @param array posts Posts to display.
+ # @param array classes Extra CSS classes on the section.
  #}
-<section {{ attributes ? attributes | map( ( value, key ) => value == '' ? key : "#{key}=\"#{value}\"" ) | join( ' ' ) | raw }} class="{{ html_classes( classes | default([]) | join( ' ' ) ) }}">
-	{%- if content.overline or content.title -%}
-		<div class="container mb-10 grid grid-cols-12 gap-2.5 lg:mb-15 lg:gap-5">
-			<div class="col-span-12">
-				<div class="space-y-5 text-center">
+
+{%- if posts | length -%}
+	<section
+		class="{{
+			html_classes( 'border-y-2 border-default bg-surface', classes | default( [] ) | join( ' ' ) )
+		}}"
+	>
+		<div class="container space-y-8 py-8.5 lg:space-y-11 lg:py-19">
+			{%- if content.overline or content.title -%}
+				<div class="mx-auto max-w-[40em] text-center">
 					{%- if content.overline -%}
-						<p class="h-on-title uppercase">
+						<p class="h-on-title mb-3.5 rotate-[-1.5deg] font-heading text-accent">
 							{{- content.overline -}}
 						</p>
 					{%- endif -%}
 
 					{%- if content.title -%}
-						<h2 class="h3">{{- content.title -}}</h2>
+						<h2 class="lg:h2 m-0 font-heading text-[1.75rem] leading-[1.05] font-bold">
+							{{- content.title -}}
+						</h2>
 					{%- endif -%}
 				</div>
-			</div>
-		</div>
-	{%- endif -%}
+			{%- endif -%}
 
-	<div class="lg:container lg:grid lg:grid-cols-12 lg:gap-5">
-		<cinq-slideshow class="block slideshow lg:col-span-10 lg:col-start-2 lg:mx-9.75">
-			<div class="splide" data-dom="slider" data-focus="center">
-				<div class="splide__track" data-dom="track">
-					<div class="splide__list">
-						{%- for post in posts -%}
-							<div class="splide__slide w-[calc(260*100%/402)] lg:w-[calc(calc(100%/3)-(--spacing(3.5)))]" data-dom="slide">
-								{{- include('components/tease-post.html.twig', { post: post }, with_context = false ) -}}
-							</div>
-						{%- endfor -%}
+			{#- Below md: a scroll-snap carousel peeking past the container (Blossom adds the drag). From md: a grid. -#}
+			<blossom-carousel
+				class="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 px-5 md:mx-0 md:grid md:grid-cols-2 md:gap-7 md:px-0 lg:grid-cols-3"
+				role="region"
+				aria-label="{{ content.title | default( __( 'Posts', 'collective-la-cabane' ) ) }}"
+			>
+				{%- for post in posts -%}
+					<div data-blossom-slide class="w-70 flex-none snap-start md:w-auto">
+						{{-
+							include(
+								'components/tease-post-archive.html.twig',
+								{
+									post: post,
+									placeholder_classes: [
+										'bg-[repeating-linear-gradient(45deg,var(--border-color-subtle)_0_0.875rem,var(--background-color-surface)_0_1.75rem)]',
+									],
+								},
+								with_context: false
+							)
+						-}}
 					</div>
-				</div>
-			</div>
-		</cinq-slideshow>
-	</div>
-
-    {%- if link.url -%}
-        <div class="container mt-15 grid grid-cols-12 gap-2.5 text-center lg:mt-20 lg:gap-5">
-            <div class="col-span-12">
-                {{-
-                    include(
-                        'components/button.html.twig',
-                        {
-                            title: __('View all posts', 'collective-la-cabane'),
-                            icon: 'bullet',
-                            url: link.url
-                        },
-                        with_context: false
-                    )
-                -}}
-            </div>
-        </div>
-    {%- endif -%}
-</section>
+				{%- endfor -%}
+			</blossom-carousel>
+		</div>
+	</section>
+{%- endif -%}

@@ -6,39 +6,55 @@
 {%- set tag = resource_url ? 'a' : 'article' -%}
 
 <{{ tag }}
-	class="border-ink bg-white text-ink shadow-card flex items-center gap-5 rounded-16 border-[2.5px] px-6.5 py-5.5 no-underline transition-transform duration-200 ease-out{% if resource_url %} hover:translate-x-1.5{% endif %}"
-	{% if resource_url %}
-		href="{{ resource_url }}"
-		{% if post.is_external() %}target="_blank" rel="noopener noreferrer"{% else %}download{% endif %}
-	{% endif %}
+	class="ease-out{% if resource_url %} hover:translate-x-1.5{% endif %} flex items-center gap-5 rounded-16 border-[2.5px] border-default bg-white px-6.5 py-5.5 text-primary no-underline shadow-card transition-transform duration-200"
+	{{
+		html_attr(
+			resource_url
+				? post.is_external()
+					? {
+						href: resource_url,
+						target: '_blank',
+						rel: 'noopener noreferrer',
+					}
+					: {
+						href: resource_url,
+						download: true,
+					}
+				: {}
+		)
+	}}
 >
-	<span class="text-h5-mobile lg:text-h5-desktop leading-none" aria-hidden="true">{{- post.icon() -}}</span>
+	<span class="text-h5-mobile leading-none lg:text-h5-desktop" aria-hidden="true">
+		{{- post.icon() -}}
+	</span>
 
 	<div class="min-w-0 flex-1">
 		{%- if post.category_name() -%}
-			<p class="text-muted text-button-very-small-desktop m-0 mb-1">{{- post.category_name() -}}</p>
+			<p class="m-0 mb-1 text-button-very-small-desktop text-muted">{{- post.category_name() -}}</p>
 		{%- endif -%}
 
-		<h3 class="font-heading text-brand-desktop m-0 leading-tight font-bold">
-			{{- post.title -}}
-		</h3>
+		<h3 class="m-0 font-heading text-brand-desktop leading-tight font-bold">{{- post.title -}}</h3>
 
 		{%- set excerpt = post.post_excerpt | trim -%}
 		{%- if excerpt -%}
-			<p class="text-muted text-button-small-desktop m-0 mt-0.5">{{- excerpt -}}</p>
+			<p class="m-0 mt-0.5 text-button-small-desktop text-muted">{{- excerpt -}}</p>
 		{%- elseif post.content -%}
-			<div class="text-muted text-button-small-desktop mt-0.5 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
+			<div
+				class="mt-0.5 text-button-small-desktop text-muted [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"
+			>
 				{{- post.content -}}
 			</div>
 		{%- endif -%}
 	</div>
 
 	{%- if resource_url -%}
-		<span class="font-heading text-teal text-button-small-desktop shrink-0 font-bold whitespace-nowrap">
+		<span
+			class="shrink-0 font-heading text-button-small-desktop font-bold whitespace-nowrap text-accent"
+		>
 			{%- if post.is_external() -%}
-				{{- __('Open link ↗', 'collective-la-cabane') -}}
+				{{- __( 'Open link ↗', 'collective-la-cabane' ) -}}
 			{%- else -%}
-				{{- __('Download ↓', 'collective-la-cabane') -}}
+				{{- __( 'Download ↓', 'collective-la-cabane' ) -}}
 			{%- endif -%}
 		</span>
 	{%- endif -%}

@@ -7,27 +7,25 @@
  # @param {string} accent_bg Tailwind background class for the squiggle (e.g. bg-teal).
  #}
 
-{%- set index_number = index_number | default('') -%}
-{%- set title = title | default('') -%}
-{%- set show_accent = show_accent | default(false) -%}
-{%- set accent_bg = accent_bg | default('bg-teal') -%}
+{%- set index_number = index_number | default( '' ) -%}
+{%- set title = title | default( '' ) -%}
+{%- set show_accent = show_accent | default( false ) -%}
+{%- set accent_bg = accent_bg | default( 'bg-teal' ) -%}
 
 {%- if index_number or title -%}
 	<div class="mb-2 flex items-baseline gap-3">
 		{%- if index_number -%}
-			<span class="font-heading text-gold text-lg leading-none font-bold">
+			<span class="text-lg font-heading leading-none font-bold text-highlight">
 				{{- index_number -}}
 			</span>
 		{%- endif -%}
 
 		{%- if title -%}
-			<h2 class="font-heading h2 m-0">
-				{{- title -}}
-			</h2>
+			<h2 class="h2 m-0 font-heading">{{- title -}}</h2>
 		{%- endif -%}
 	</div>
 {%- endif -%}
 
 {%- if show_accent -%}
-	<div class="rounded-organic mb-5.5 h-1.5 w-27.5 {{ accent_bg }}" aria-hidden="true"></div>
+	<div class="mb-5.5 h-1.5 w-27.5 rounded-organic {{ accent_bg }}" aria-hidden="true"></div>
 {%- endif -%}

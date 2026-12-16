@@ -1,4 +1,4 @@
-{%- if paddings.top != 0 or paddings.bottom != 0 and id -%}
+{%- if paddings.top != 0 or ( paddings.bottom != 0 and id ) -%}
 	<style>
 		#{{ id }} {
 			{%- if paddings.top != 0 -%}

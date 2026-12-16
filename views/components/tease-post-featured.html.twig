@@ -7,46 +7,52 @@
 
 <a
 	href="{{ post.link }}"
-	class="border-ink bg-white text-ink shadow-card grid overflow-hidden rounded-[1.25rem] border-[2.5px] no-underline transition-transform duration-200 ease-out hover:-translate-y-0.75 lg:grid-cols-[1.1fr_0.9fr]"
+	class="grid overflow-hidden rounded-[1.25rem] border-[2.5px] border-default bg-white text-primary no-underline shadow-card transition-transform duration-200 ease-out hover:-translate-y-0.75 lg:grid-cols-[1.1fr_0.9fr]"
 >
-	<div class="border-ink relative min-h-70 overflow-hidden border-b-[2.5px] lg:min-h-0 lg:border-r-[2.5px] lg:border-b-0">
+	<div
+		class="relative min-h-70 overflow-hidden border-b-[2.5px] border-default lg:min-h-0 lg:border-r-[2.5px] lg:border-b-0"
+	>
 		{%- if post.thumbnail -%}
 			{{-
 				include(
 					'components/image.html.twig',
 					{
 						image: post.thumbnail,
-						classes: ['size-full object-cover object-center']
+						classes: [ 'size-full object-cover object-center' ],
 					}
 				)
 			-}}
 		{%- else -%}
 			<div
-				class="text-muted flex size-full min-h-70 items-center justify-center font-mono text-[0.8125rem] {{ placeholder_classes | default([]) | join(' ') }}"
+				class="flex size-full min-h-70 items-center justify-center font-mono text-[0.8125rem] text-muted {{
+					placeholder_classes | default( [] ) | join( ' ' )
+				}}"
 			>
-				{{- __('Featured visual', 'collective-la-cabane') -}}
+				{{- __( 'Featured visual', 'collective-la-cabane' ) -}}
 			</div>
 		{%- endif -%}
 	</div>
 
 	<div class="p-8.5">
-		{%- set primary_category = post.categories|first -%}
+		{%- set primary_category = post.categories | first -%}
 		{%- if primary_category -%}
-			<span class="border-ink bg-gold font-heading text-ink mb-3.5 inline-block rounded-full border-2 px-3 py-1 text-[0.8125rem] font-semibold">
-				{{- __('Featured', 'collective-la-cabane') ~ ' · ' ~ primary_category.name -}}
+			<span
+				class="mb-3.5 inline-block rounded-full border-2 border-default bg-highlight px-3 py-1 font-heading text-[0.8125rem] font-semibold text-primary"
+			>
+				{{- __( 'Featured', 'collective-la-cabane' ) ~ ' · ' ~ primary_category.name -}}
 			</span>
 		{%- endif -%}
 
-		<h2 class="font-heading mb-3 text-[clamp(1.5rem,3vw,2.125rem)] leading-tight font-bold">
+		<h2 class="mb-3 font-heading text-[clamp(1.5rem,3vw,2.125rem)] leading-tight font-bold">
 			{{- post.title -}}
 		</h2>
 
 		{%- if post.text -%}
-			<p class="text-muted m-0 mb-4 text-[1.03125rem]">{{- post.text -}}</p>
+			<p class="m-0 mb-4 text-[1.03125rem] text-muted">{{- post.text -}}</p>
 		{%- endif -%}
 
 		{%- if post.featured_meta() -%}
-			<p class="text-muted m-0 font-mono text-[0.8125rem]">{{- post.featured_meta() -}}</p>
+			<p class="m-0 font-mono text-[0.8125rem] text-muted">{{- post.featured_meta() -}}</p>
 		{%- endif -%}
 	</div>
 </a>

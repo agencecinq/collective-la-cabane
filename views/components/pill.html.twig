@@ -10,25 +10,21 @@
 
 {%- set variant = variant | default( 'light' ) -%}
 {%- set variant_classes = {
-	light: 'border-ink bg-white text-ink px-3.75 py-2 text-body-small-mobile no-underline transition-[background-color,color] duration-150 ease-out hover:bg-ink hover:text-cream lg:px-4 lg:py-1.75 lg:text-[0.9375rem]',
-	'on-dark': 'border-cream px-3.5 py-1.75 text-body-small-mobile lg:px-4.5 lg:py-2.25 lg:text-base'
+	light: 'border-default bg-white text-primary px-3.75 py-2 text-body-small-mobile no-underline transition-[background-color,color] duration-150 ease-out hover:bg-inverse hover:text-inverse lg:px-4 lg:py-1.75 lg:text-[0.9375rem]',
+	'on-dark': 'border-inverse px-3.5 py-1.75 text-body-small-mobile lg:px-4.5 lg:py-2.25 lg:text-base',
 } -%}
 
-{%- if title and (url is not defined or url) -%}
+{%- if title and ( url is not defined or url ) -%}
 	<{{ url ? 'a' : 'span' }}
-		{% if url %}href="{{ url }}"{% endif %}
+		{{ html_attr( { href: url ?: null } ) }}
 		class="{{
-		html_classes(
-			'inline-block rounded-full border-2',
-			variant_classes[variant] | default( variant_classes.light ),
-			classes | default( [] ) | join( ' ' )
-		)
+			html_classes(
+				'inline-block rounded-full border-2',
+				variant_classes[ variant ] | default( variant_classes.light ),
+				classes | default( [] ) | join( ' ' )
+			)
 		}}"
-		{{
-		url and target == '_blank'
-			? 'target="_blank" rel="noopener noreferrer"'
-			: ''
-		}}
+		{{ url and target == '_blank' ? 'target="_blank" rel="noopener noreferrer"' : '' }}
 	>
 		{{- title -}}
 	</{{ url ? 'a' : 'span' }}>

@@ -6,13 +6,16 @@
 	include(
 		'blocks/_layout.html.twig',
 		{
-			paddings: block.layout.paddings | default({ top: 70, bottom: 70 }),
-			id: block.id
+			paddings: block.layout.paddings | default( {
+				top: 70,
+				bottom: 70,
+			} ),
+			id: block.id,
 		}
 	)
 -}}
 
-<section id="{{ block.id }}" class="border-ink bg-cream-light border-y-2">
+<section id="{{ block.id }}" class="border-y-2 border-default bg-surface">
 	<div class="container">
 		<div class="mb-7 flex flex-wrap items-end justify-between gap-4">
 			<div>
@@ -22,13 +25,13 @@
 						{
 							index_number: block.index_number,
 							title: block.content.title,
-							show_accent: false
+							show_accent: false,
 						}
 					)
 				-}}
 
 				{%- if block.content.intro -%}
-					<p class="text-charcoal text-l mt-3 max-w-[38em]">{{- block.content.intro -}}</p>
+					<p class="text-l mt-3 max-w-[38em] text-secondary">{{- block.content.intro -}}</p>
 				{%- endif -%}
 			</div>
 
@@ -40,8 +43,8 @@
 							title: block.content.link.title,
 							url: block.content.link.url,
 							target: block.content.link.target,
-							variant: 'bg-ink text-cream',
-							classes: ['hidden', 'lg:inline-flex']
+							variant: 'bg-inverse text-inverse',
+							classes: [ 'hidden', 'lg:inline-flex' ],
 						}
 					)
 				-}}
@@ -51,14 +54,7 @@
 		{%- if block.projects | length -%}
 			<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 				{%- for project in block.projects -%}
-					{{-
-						include(
-							'components/tease-project.html.twig',
-							{
-								post: project
-							}
-						)
-					-}}
+					{{- include( 'components/tease-project.html.twig', { post: project } ) -}}
 				{%- endfor -%}
 			</div>
 		{%- endif -%}

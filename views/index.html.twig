@@ -10,79 +10,72 @@
 
 <html
 	itemscope
-	itemtype="http://schema.org/WebPage"
-	{{ html_class('no-js no-touch antialiased') }}
+	itemtype="https://schema.org/WebPage"
+	{{ html_class( 'antialiased' ) }}
 	{{ site.language_attributes }}
 >
 	<head>
 		<meta charset="{{ site.charset }}" />
-		<link rel="profile" href="http://gmpg.org/xfn/11" />
-		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		{{ function('wp_head') }}
+		{{ function( 'wp_head' ) }}
 	</head>
 
-	<body {{ body_class('bg-cream text-ink antialiased') }}>
-		{{- function('wp_body_open') -}}
+	<body {{ body_class( 'bg-page text-primary antialiased' ) }}>
+		{{- function( 'wp_body_open' ) -}}
+
+		{{- include( 'components/skip-links.html.twig', with_context: false ) -}}
 
 		{%- block header -%}
-			{{- include('header.html.twig') -}}
+			{{- include( 'header.html.twig' ) -}}
 		{%- endblock -%}
 
 		{%- block content -%}
 			<main id="content" role="main">
 				<section class="relative container overflow-hidden px-7 pt-17.5 pb-10">
-					{%- if post.meta('page_header').show_star -%}
+					{%- if post.meta( 'page_header' ).show_star -%}
 						<img
-							src="{{ asset('src/img/png/star-blue.png') }}"
+							src="{{ asset( 'src/img/png/star-blue.png' ) }}"
 							alt=""
 							width="66"
 							height="66"
-							class="animate-cabane-float pointer-events-none absolute top-[24%] right-[5%] w-16.5 [--cabane-rotate:-6deg] [animation-duration:8s]"
+							class="pointer-events-none absolute top-[24%] right-[5%] w-16.5 animate-cabane-float [--cabane-rotate:-6deg] [animation-duration:8s]"
 							loading="lazy"
 							decoding="async"
 							aria-hidden="true"
 						/>
 					{%- endif -%}
 
-					{%- if post.meta('page_header').overline -%}
-						<p class="font-heading text-teal h-on-title mb-3.5 rotate-[-1.5deg]">
-							{{- post.meta('page_header').overline -}}
+					{%- if post.meta( 'page_header' ).overline -%}
+						<p class="h-on-title mb-3.5 rotate-[-1.5deg] font-heading text-accent">
+							{{- post.meta( 'page_header' ).overline -}}
 						</p>
 					{%- endif -%}
 
 					<h1 class="h1 mb-5 max-w-[16ch]">
-						{{- post.meta('page_header').title | default(post.title) | raw -}}
+						{{- post.meta( 'page_header' ).title | default( post.title ) | raw -}}
 					</h1>
 
 					{%- if post.content -%}
 						<div
-							class="text-charcoal text-l max-w-[40em] [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"
+							class="text-l max-w-[40em] text-secondary [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"
 						>
 							{{- post.content -}}
 						</div>
 					{%- endif -%}
 				</section>
 
-				{{-
-					include(
-						'blocks/blocks.html.twig',
-						{
-							blocks: post.meta('blocks')
-						}
-					)
-				-}}
+				{{- include( 'blocks/blocks.html.twig', { blocks: post.meta( 'blocks' ) } ) -}}
 			</main>
 		{%- endblock -%}
 
 		{%- block footer -%}
-			{{- include('footer.html.twig') -}}
+			{{- include( 'footer.html.twig' ) -}}
 		{%- endblock -%}
 
-		{{- function('wp_footer') -}}
+		{{- function( 'wp_footer' ) -}}
 
 		<div id="svg-sprite" style="display: none;">
-			{{- include('public/sprite.svg', ignore_missing = true) -}}
+			{{- include( 'public/sprite.svg', ignore_missing: true ) -}}
 		</div>
 	</body>
 </html>

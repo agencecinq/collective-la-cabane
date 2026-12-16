@@ -9,32 +9,32 @@
 {%- block content -%}
 	<main id="content" role="main">
 		<section class="relative container overflow-hidden px-7 pt-17.5 pb-7.5">
-			{%- if post.meta('page_header').show_star -%}
+			{%- if post.meta( 'page_header' ).show_star -%}
 				<img
-					src="{{ asset('src/img/png/star-blue.png') }}"
+					src="{{ asset( 'src/img/png/star-blue.png' ) }}"
 					alt=""
 					width="66"
 					height="66"
-					class="animate-cabane-float pointer-events-none absolute top-[24%] right-[5%] w-16.5 [--cabane-rotate:-6deg] [animation-duration:8s]"
+					class="pointer-events-none absolute top-[24%] right-[5%] w-16.5 animate-cabane-float [--cabane-rotate:-6deg] [animation-duration:8s]"
 					loading="lazy"
 					decoding="async"
 					aria-hidden="true"
 				/>
 			{%- endif -%}
 
-			{%- if post.meta('page_header').overline -%}
-				<p class="font-heading text-teal h-on-title mb-3.5 rotate-[-1.5deg]">
-					{{- post.meta('page_header').overline -}}
+			{%- if post.meta( 'page_header' ).overline -%}
+				<p class="h-on-title mb-3.5 rotate-[-1.5deg] font-heading text-accent">
+					{{- post.meta( 'page_header' ).overline -}}
 				</p>
 			{%- endif -%}
 
 			<h1 class="h1 mb-5 max-w-[18ch]">
-				{{- post.meta('page_header').title | default(post.title) | raw -}}
+				{{- post.meta( 'page_header' ).title | default( post.title ) | raw -}}
 			</h1>
 
 			{%- if post.content -%}
 				<div
-					class="text-charcoal text-l max-w-[40em] [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"
+					class="text-l max-w-[40em] text-secondary [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"
 				>
 					{{- post.content -}}
 				</div>
@@ -42,7 +42,7 @@
 		</section>
 
 		<section class="container px-7 pt-10 pb-20">
-			{%- if documents|length -%}
+			{%- if documents | length -%}
 				<cinq-load-more-posts
 					class="block space-y-3.5 [&[loading]_[data-dom=button]]:pointer-events-none [&[loading]_[data-dom=button]]:opacity-60 [&[loading]_[data-dom=container]]:opacity-50 [&[loading]_[data-dom=container]]:transition-opacity"
 					data-post-type="document"
@@ -51,36 +51,29 @@
 					data-initial-offset="0"
 				>
 					<div class="flex flex-col gap-3.5" data-dom="container">
-						{{-
-							include(
-								'components/collection-document.html.twig',
-								{
-									documents: documents
-								}
-							)
-						-}}
+						{{- include( 'components/collection-document.html.twig', { documents: documents } ) -}}
 					</div>
 
 					<button
 						type="button"
 						data-dom="button"
 						aria-busy="false"
-						class="border-ink bg-gold text-ink shadow-brutal-sm font-heading mx-auto mt-7 block rounded-organic border-2 px-6.5 py-3.25 text-base font-bold"
-						style="{{ documents|length < documents.found_posts ? 'display: block' : 'display: none' }}"
+						class="text-base mx-auto mt-7 block rounded-organic border-2 border-default bg-button-secondary px-6.5 py-3.25 font-heading font-bold text-button-secondary shadow-brutal-sm"
+						style="{{ ( documents | length ) < documents.found_posts
+							? 'display: block'
+							: 'display: none' }}"
 					>
-						{{- __('See more', 'collective-la-cabane') -}}
+						{{- __( 'See more', 'collective-la-cabane' ) -}}
 					</button>
 				</cinq-load-more-posts>
 			{%- else -%}
-				<p class="font-heading text-muted text-lg">
-					{{- __('No documents found.', 'collective-la-cabane') -}}
+				<p class="text-lg font-heading text-muted">
+					{{- __( 'No documents found.', 'collective-la-cabane' ) -}}
 				</p>
 			{%- endif -%}
 
-			{%- if post.meta('documents_footnote') -%}
-				<p class="text-muted mt-6.5 text-sm italic">
-					{{- post.meta('documents_footnote') -}}
-				</p>
+			{%- if post.meta( 'documents_footnote' ) -%}
+				<p class="text-sm mt-6.5 text-muted italic">{{- post.meta( 'documents_footnote' ) -}}</p>
 			{%- endif -%}
 		</section>
 	</main>

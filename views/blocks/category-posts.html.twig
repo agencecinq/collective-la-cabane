@@ -6,18 +6,21 @@
 	include(
 		'blocks/_layout.html.twig',
 		{
-			paddings: block.layout.paddings | default({ top: 32, bottom: 32 }),
-			id: block.id
+			paddings: block.layout.paddings | default( {
+				top: 32,
+				bottom: 32,
+			} ),
+			id: block.id,
 		}
 	)
 -}}
 
-<section id="{{ block.id }}" class="border-ink bg-sky text-cream border-y-2">
+<section id="{{ block.id }}" class="border-y-2 border-default bg-accent-secondary text-inverse">
 	<div class="container">
 		<div class="mb-5 flex flex-wrap items-end justify-between gap-4 lg:mb-9">
 			<div>
 				{%- if block.content.title -%}
-					<h2 class="font-heading m-0 text-[1.75rem] leading-[1.05] font-bold lg:h2">
+					<h2 class="lg:h2 m-0 font-heading text-[1.75rem] leading-[1.05] font-bold">
 						{{- block.content.title -}}
 					</h2>
 				{%- endif -%}
@@ -36,8 +39,8 @@
 							title: block.content.link.title,
 							url: block.content.link.url,
 							target: block.content.link.target,
-							variant: 'bg-cream text-ink',
-							classes: ['hidden', 'lg:inline-flex']
+							variant: 'bg-page text-primary',
+							classes: [ 'hidden', 'lg:inline-flex' ],
 						}
 					)
 				-}}
@@ -47,14 +50,7 @@
 		{%- if block.posts | length -%}
 			<div class="grid gap-3.5 lg:grid-cols-3 lg:gap-6">
 				{%- for post in block.posts -%}
-					{{-
-						include(
-							'components/tease-post-date.html.twig',
-							{
-								post: post
-							}
-						)
-					-}}
+					{{- include( 'components/tease-post-date.html.twig', { post: post } ) -}}
 				{%- endfor -%}
 			</div>
 		{%- endif -%}

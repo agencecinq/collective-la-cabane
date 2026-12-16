@@ -4,18 +4,19 @@
 
 {%- set accent = block.accent_color | default( 'text-sky bg-sky' ) | split( ' ' ) -%}
 
-{%- set has_items = block.content.items is defined and block.content.items | length -%}
-{%- set has_media = block.media.video.file
-	or block.media.images[0]
-	or block.media.images[1] -%}
+{%- set has_items = block.content.items is defined and ( block.content.items | length ) -%}
+{%- set has_media = block.media.video.file or block.media.images[0] or block.media.images[1] -%}
 {%- set has_visual = has_items or has_media or block.show_star -%}
 
 {{-
 	include(
 		'blocks/_layout.html.twig',
 		{
-			paddings: block.layout.paddings | default({ top: 34, bottom: 34 }),
-			id: block.id
+			paddings: block.layout.paddings | default( {
+				top: 34,
+				bottom: 34,
+			} ),
+			id: block.id,
 		}
 	)
 -}}
@@ -31,33 +32,32 @@
 							index_number: block.index_number,
 							title: block.content.title,
 							show_accent: block.show_accent,
-							accent_bg: accent[1]
+							accent_bg: accent[1],
 						}
 					)
 				-}}
 			{%- else -%}
 				{%- if block.content.overline -%}
-					<p class="font-heading h-on-title mb-2 {{ accent[0] }}">
-						{{- block.content.overline -}}
-					</p>
+					<p class="h-on-title mb-2 font-heading {{ accent[0] }}">{{- block.content.overline -}}</p>
 				{%- endif -%}
 
 				{%- if block.content.title -%}
-					<h2 class="font-heading mb-3.5 text-[1.75rem] leading-[1.05] font-bold lg:h2 lg:mb-4.5 lg:leading-[1.1]">
+					<h2
+						class="lg:h2 mb-3.5 font-heading text-[1.75rem] leading-[1.05] font-bold lg:mb-4.5 lg:leading-[1.1]"
+					>
 						{{- block.content.title -}}
 					</h2>
 				{%- endif -%}
 
 				{%- if block.show_accent -%}
-					<div
-						class="rounded-organic mb-5.5 h-1.5 w-32.5 {{ accent[1] }}"
-						aria-hidden="true"
-					></div>
+					<div class="mb-5.5 h-1.5 w-32.5 rounded-organic {{ accent[1] }}" aria-hidden="true"></div>
 				{%- endif -%}
 			{%- endif -%}
 
 			{%- if block.content.text -%}
-				<div class="text-charcoal text-body-medium-mobile lg:text-[1.09375rem] mb-6.5 space-y-4 leading-normal">
+				<div
+					class="mb-6.5 space-y-4 text-body-medium-mobile leading-normal text-secondary lg:text-[1.09375rem]"
+				>
 					{{- block.content.text -}}
 				</div>
 			{%- endif -%}
@@ -65,11 +65,8 @@
 			{%- if block.content.link.url -%}
 				<a
 					href="{{ block.content.link.url }}"
-					class="font-heading border-gold inline-block border-b-[0.1875rem] pb-0.5 text-[1.0625rem] font-bold no-underline"
-					{{
-					block.content.link.target == '_blank'
-						? 'target="_blank" rel="noopener noreferrer"'
-					}}
+					class="inline-block border-b-[0.1875rem] border-highlight pb-0.5 font-heading text-[1.0625rem] font-bold no-underline"
+					{{ block.content.link.target == '_blank' ? 'target="_blank" rel="noopener noreferrer"' }}
 				>
 					{{- block.content.link.title -}} →
 				</a>
@@ -84,7 +81,7 @@
 								title: block.content.button.title,
 								url: block.content.button.url,
 								target: block.content.button.target,
-								variant: 'bg-teal text-cream'
+								variant: 'bg-accent text-inverse',
 							}
 						)
 					-}}
@@ -92,37 +89,41 @@
 			{%- endif -%}
 
 			{%- if block.content.notice -%}
-				<p class="text-muted mt-3.5 text-sm italic">{{- block.content.notice -}}</p>
+				<p class="text-sm mt-3.5 text-muted italic">{{- block.content.notice -}}</p>
 			{%- endif -%}
 		</div>
 
 		{%- if has_visual -%}
 			<div class="relative {{ block.image_position == 'left' ? 'lg:order-1' : 'lg:order-2' }}">
 				{%- if has_items -%}
-					<div class="border-ink rounded-organic bg-white shadow-brutal-sm border-2 p-8">
+					<div class="rounded-organic border-2 border-default bg-white p-8 shadow-brutal-sm">
 						<div class="grid grid-cols-2 gap-3">
 							{%- for item in block.content.items -%}
-								<span class="border-ink bg-cream-light rounded-15 border-2 px-3.5 py-3 text-[0.9375rem]">
+								<span
+									class="rounded-15 border-2 border-default bg-surface px-3.5 py-3 text-[0.9375rem]"
+								>
 									{{- item.label -}}
 								</span>
 							{%- endfor -%}
 						</div>
 					</div>
 				{%- else -%}
-					<div class="border-ink rounded-organic-alt aspect-4/3 overflow-hidden border-[2.5px] shadow-[6px_8px_0_rgb(27_27_26/0.12)] [&_picture]:block [&_picture]:size-full">
+					<div
+						class="aspect-4/3 overflow-hidden rounded-organic-alt border-[2.5px] border-default shadow-media [&_picture]:block [&_picture]:size-full"
+					>
 						{%- if has_media -%}
 							{{-
 								include(
 									'components/media.html.twig',
 									{
 										media: block.media,
-										classes: ['size-full object-cover']
+										classes: [ 'size-full object-cover' ],
 									}
 								)
 							-}}
 						{%- else -%}
 							<div
-								class="flex size-full items-center justify-center bg-[repeating-linear-gradient(45deg,var(--color-cream-border)_0_0.875rem,var(--color-cream-light)_0.875rem_1.75rem)]"
+								class="flex size-full items-center justify-center bg-[repeating-linear-gradient(45deg,var(--border-color-subtle)_0_0.875rem,var(--background-color-surface)_0.875rem_1.75rem)]"
 								aria-hidden="true"
 							></div>
 						{%- endif -%}
@@ -131,7 +132,7 @@
 
 				{%- if block.show_star -%}
 					<img
-						src="{{ asset('src/img/png/' ~ (block.star_asset | default('star-teal2.png'))) }}"
+						src="{{ asset( 'src/img/png/' ~ ( block.star_asset | default( 'star-teal2.png' ) ) ) }}"
 						alt=""
 						width="64"
 						height="64"

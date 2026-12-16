@@ -1,46 +1,58 @@
 {#
  # Archive post card (grid).
  #
+ # Schema.org: BlogPosting (url, headline, image, description, datePublished).
+ #
  # @param SinglePost post
  # @param array      placeholder_classes
  #}
 
 <a
 	href="{{ post.link }}"
-	class="border-ink bg-white text-ink shadow-card block overflow-hidden rounded-16 border-[2.5px] no-underline transition-transform duration-200 ease-out hover:-translate-y-0.5"
+	itemscope
+	itemtype="https://schema.org/BlogPosting"
+	class="block overflow-hidden rounded-16 border-[2.5px] border-default bg-white text-primary no-underline shadow-card transition-transform duration-200 ease-out hover:-translate-y-0.5"
 >
-	<div class="border-ink relative aspect-16/10 overflow-hidden border-b-[2.5px]">
+	<div class="relative aspect-16/10 overflow-hidden border-b-[2.5px] border-default">
 		{%- if post.thumbnail -%}
 			{{-
 				include(
 					'components/image.html.twig',
 					{
 						image: post.thumbnail,
-						classes: ['size-full object-cover object-center']
+						classes: [ 'size-full object-cover object-center' ],
+						attributes: { itemprop: 'image' },
 					}
 				)
 			-}}
 		{%- else -%}
 			<div
-				class="text-muted flex size-full items-center justify-center font-mono text-xs {{ placeholder_classes | default([]) | join(' ') }}"
+				class="text-xs flex size-full items-center justify-center font-mono text-muted {{
+					placeholder_classes | default( [] ) | join( ' ' )
+				}}"
 			>
-				{{- __('Visual', 'collective-la-cabane') -}}
+				{{- __( 'Visual', 'collective-la-cabane' ) -}}
 			</div>
 		{%- endif -%}
 	</div>
 
 	<div class="px-5 py-4.5">
-		{%- set primary_category = post.categories|first -%}
+		{%- set primary_category = post.categories | first -%}
 		{%- if primary_category -%}
 			<p class="font-heading {{ post.accent_color() }} m-0 text-[0.8125rem] font-semibold">
 				{{- primary_category.name -}}
 			</p>
 		{%- endif -%}
 
-		<h3 class="font-heading mt-1 mb-1.5 text-xl font-bold">{{- post.title -}}</h3>
+		<h3 class="text-xl mt-1 mb-1.5 font-heading font-bold" itemprop="headline">
+			{{- post.title -}}
+		</h3>
 
 		{%- if post.text -%}
-			<p class="text-muted m-0 text-[0.90625rem]">{{- post.text -}}</p>
+			<p class="m-0 text-[0.90625rem] text-muted" itemprop="description">{{- post.text -}}</p>
 		{%- endif -%}
 	</div>
+
+	<link itemprop="url" href="{{ post.link }}" />
+	<meta itemprop="datePublished" content="{{ post.date( 'c' ) }}" />
 </a>

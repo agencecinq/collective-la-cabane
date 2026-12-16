@@ -15,7 +15,7 @@
 						title: item.link.title,
 						url: item.link.url,
 						target: item.link.target,
-						classes: ['shrink-0', 'whitespace-nowrap']
+						classes: [ 'shrink-0', 'whitespace-nowrap' ],
 					}
 				)
 			-}}
@@ -24,7 +24,7 @@
 
 	<div class="container hidden flex-wrap items-center gap-3 lg:flex">
 		{%- if block.content.label -%}
-			<span class="font-heading text-muted mr-1 shrink-0 text-base font-semibold">
+			<span class="text-base mr-1 shrink-0 font-heading font-semibold text-muted">
 				{{- block.content.label -}}
 			</span>
 		{%- endif -%}
@@ -37,7 +37,7 @@
 						title: item.link.title,
 						url: item.link.url,
 						target: item.link.target,
-						classes: ['shrink-0', 'lg:bg-transparent']
+						classes: [ 'shrink-0', 'lg:bg-transparent' ],
 					}
 				)
 			-}}

@@ -11,8 +11,8 @@
 {%- set resources = post.resources() -%}
 {%- set search_query = post.search_query() -%}
 {%- set search_action = active_category ? active_category.link : post.resources_archive_url() -%}
-{%- set hero = archive_settings.hero | default({}) -%}
-{%- set cta = archive_settings.cta | default({}) -%}
+{%- set hero = archive_settings.hero | default( {} ) -%}
+{%- set cta = archive_settings.cta | default( {} ) -%}
 {%- set category_shapes = [
 	'rounded-organic',
 	'rounded-organic-alt',
@@ -27,11 +27,11 @@
 		<section class="relative container overflow-hidden px-7 pt-17.5 pb-7.5">
 			{%- if post.is_resources_hub() and hero.show_star -%}
 				<img
-					src="{{ asset('src/img/png/star-yellow.png') }}"
+					src="{{ asset( 'src/img/png/star-yellow.png' ) }}"
 					alt=""
 					width="56"
 					height="56"
-					class="animate-cabane-float pointer-events-none absolute top-[26%] right-[6%] w-14 [--cabane-rotate:8deg] [animation-duration:7.5s]"
+					class="pointer-events-none absolute top-[26%] right-[6%] w-14 animate-cabane-float [--cabane-rotate:8deg] [animation-duration:7.5s]"
 					loading="lazy"
 					decoding="async"
 					aria-hidden="true"
@@ -40,29 +40,30 @@
 
 			{%- if post.is_resources_hub() -%}
 				{%- if hero.overline -%}
-					<p class="font-heading text-teal h-on-title mb-3.5 rotate-[-1.5deg]">
+					<p class="h-on-title mb-3.5 rotate-[-1.5deg] font-heading text-accent">
 						{{- hero.overline -}}
 					</p>
 				{%- endif -%}
 
-				<h1 class="h1 mb-5 max-w-[18ch]">
-					{{- hero.title | raw -}}
-				</h1>
+				<h1 class="h1 mb-5 max-w-[18ch]">{{- hero.title | raw -}}</h1>
 
 				{%- if hero.intro -%}
-					<p class="text-charcoal text-l mb-7 max-w-[40em]">{{- hero.intro -}}</p>
+					<p class="text-l mb-7 max-w-[40em] text-secondary">{{- hero.intro -}}</p>
 				{%- endif -%}
 			{%- else -%}
-				<p class="font-heading text-teal h-on-title mb-3.5 rotate-[-1.5deg]">
-					<a href="{{ post.resources_archive_url() }}" class="text-teal no-underline hover:underline">
-						{{- hero.overline | default(__('Resources & sharing', 'collective-la-cabane')) -}}
+				<p class="h-on-title mb-3.5 rotate-[-1.5deg] font-heading text-accent">
+					<a
+						href="{{ post.resources_archive_url() }}"
+						class="text-accent no-underline hover:underline"
+					>
+						{{- hero.overline | default( __( 'Resources & sharing', 'collective-la-cabane' ) ) -}}
 					</a>
 				</p>
 
 				<h1 class="h1 mb-5 max-w-[18ch]">{{- post.name -}}</h1>
 
 				{%- if post.description -%}
-					<p class="text-charcoal text-l mb-7 max-w-[40em]">{{- post.description -}}</p>
+					<p class="text-l mb-7 max-w-[40em] text-secondary">{{- post.description -}}</p>
 				{%- endif -%}
 			{%- endif -%}
 		</section>
@@ -71,53 +72,62 @@
 			<form
 				method="get"
 				action="{{ search_action }}"
-				class="border-ink shadow-card flex max-w-140 items-stretch overflow-hidden rounded-full border-[2.5px] bg-white"
+				class="flex max-w-140 items-stretch overflow-hidden rounded-full border-[2.5px] border-default bg-white shadow-card"
 				role="search"
 			>
 				<label class="sr-only" for="resources-search">
-					{{- __('Search resources', 'collective-la-cabane') -}}
+					{{- __( 'Search resources', 'collective-la-cabane' ) -}}
 				</label>
-				<span class="flex items-center pl-5 text-lg" aria-hidden="true">🔎</span>
+				<span class="text-lg flex items-center pl-5" aria-hidden="true">🔎</span>
 				<input
 					id="resources-search"
 					type="search"
 					name="s"
 					value="{{ search_query }}"
-					placeholder="{{ __('Search for a resource…', 'collective-la-cabane') }}"
-					class="text-ink min-w-0 flex-1 border-0 bg-transparent px-2 py-3.5 text-base outline-none"
+					placeholder="{{ __( 'Search for a resource…', 'collective-la-cabane' ) }}"
+					class="text-base min-w-0 flex-1 border-0 bg-transparent px-2 py-3.5 text-primary outline-none"
 					autocomplete="off"
 				/>
 				<button
 					type="submit"
-					class="font-heading bg-teal text-cream shrink-0 border-0 px-5.5 py-3.5 text-[0.9375rem] font-bold"
+					class="shrink-0 border-0 bg-accent px-5.5 py-3.5 font-heading text-[0.9375rem] font-bold text-inverse"
 				>
-					{{- __('Search', 'collective-la-cabane') -}}
+					{{- __( 'Search', 'collective-la-cabane' ) -}}
 				</button>
 			</form>
 		</section>
 
 		<section class="container px-7 pt-10 pb-5">
-			<h2 class="font-heading h2 mb-6">{{- __('Browse by category', 'collective-la-cabane') -}}</h2>
+			<h2 class="h2 mb-6 font-heading">
+				{{- __( 'Browse by category', 'collective-la-cabane' ) -}}
+			</h2>
 
 			{%- if post.categories() | length -%}
 				<div class="grid gap-4.5 sm:grid-cols-2 lg:grid-cols-3">
 					{%- for category in post.categories() -%}
-						{%- set shape = category_shapes[loop.index0 % category_shapes | length] -%}
+						{%- set shape = category_shapes[ loop.index0 % ( category_shapes | length ) ] -%}
 						<a
 							href="{{ category.link }}"
-							class="cabane-card {{ shape }} text-ink block p-6.5 no-underline transition-transform duration-200 ease-out hover:-translate-y-1{{ active_category and active_category.id == category.id ? ' ring-2 ring-ink ring-offset-2' : '' }}"
-							aria-current="{{ active_category and active_category.id == category.id ? 'page' : false }}"
+							class="cabane-card {{
+								shape
+							}} block p-6.5 text-primary no-underline transition-transform duration-200 ease-out hover:-translate-y-1{{ active_category
+								and active_category.id == category.id
+								? ' ring-2 ring-(--border-color-default) ring-offset-2'
+								: '' }}"
+							aria-current="{{ active_category and active_category.id == category.id
+								? 'page'
+								: false }}"
 						>
 							{%- if category.icon() -%}
 								<div class="mb-2 text-[1.625rem] leading-none" aria-hidden="true">
 									{{- category.icon() -}}
 								</div>
 							{%- endif -%}
-							<h3 class="font-heading text-brand-desktop m-0 mb-1 font-bold">
+							<h3 class="m-0 mb-1 font-heading text-brand-desktop font-bold">
 								{{- category.name -}}
 							</h3>
 							{%- if category.description -%}
-								<p class="text-muted m-0 text-[0.90625rem]">{{- category.description -}}</p>
+								<p class="m-0 text-[0.90625rem] text-muted">{{- category.description -}}</p>
 							{%- endif -%}
 						</a>
 					{%- endfor -%}
@@ -125,27 +135,31 @@
 			{%- endif -%}
 
 			{%- if archive_settings.footnote -%}
-				<p class="text-muted mt-5.5 text-sm italic">{{- archive_settings.footnote -}}</p>
+				<p class="text-sm mt-5.5 text-muted italic">{{- archive_settings.footnote -}}</p>
 			{%- endif -%}
 		</section>
 
 		<section class="container px-7 pt-8 pb-20">
 			{%- if active_category or search_query -%}
-				<p class="text-muted mb-4 text-sm">
+				<p class="text-sm mb-4 text-muted">
 					{%- if active_category -%}
-						{{- __('Filtered by:', 'collective-la-cabane') -}}
-						<strong class="text-ink">{{- active_category.name -}}</strong>
+						{{- __( 'Filtered by:', 'collective-la-cabane' ) -}}
+						<strong class="text-primary">{{- active_category.name -}}</strong>
 					{%- endif -%}
 					{%- if search_query -%}
-						{%- if active_category -%}<span class="mx-1">·</span>{%- endif -%}
-						{{- __('Search:', 'collective-la-cabane') -}}
-						<strong class="text-ink">« {{ search_query }} »</strong>
+						{%- if active_category -%}
+							<span class="mx-1">·</span>
+						{%- endif -%}
+						{{- __( 'Search:', 'collective-la-cabane' ) -}}
+						<strong class="text-primary">« {{ search_query }} »</strong>
 					{%- endif -%}
 					<a
-						href="{{ search_query and active_category ? active_category.link : post.resources_archive_url() }}"
-						class="text-teal ml-2 font-bold underline"
+						href="{{ search_query and active_category
+							? active_category.link
+							: post.resources_archive_url() }}"
+						class="ml-2 font-bold text-accent underline"
 					>
-						{{- __('Clear', 'collective-la-cabane') -}}
+						{{- __( 'Clear', 'collective-la-cabane' ) -}}
 					</a>
 				</p>
 			{%- endif -%}
@@ -172,40 +186,37 @@
 					{%- endif -%}
 
 					<div class="flex flex-col gap-3.5" data-dom="container">
-						{{-
-							include(
-								'components/collection-resource.html.twig',
-								{
-									resources: resources
-								}
-							)
-						-}}
+						{{- include( 'components/collection-resource.html.twig', { resources: resources } ) -}}
 					</div>
 
 					<button
 						type="button"
 						data-dom="button"
 						aria-busy="false"
-						class="border-ink bg-gold text-ink shadow-brutal-sm font-heading mx-auto mt-7 block rounded-organic border-2 px-6.5 py-3.25 text-base font-bold"
-						style="{{ resources | length < resources.found_posts ? 'display: block' : 'display: none' }}"
+						class="text-base mx-auto mt-7 block rounded-organic border-2 border-default bg-button-secondary px-6.5 py-3.25 font-heading font-bold text-button-secondary shadow-brutal-sm"
+						style="{{ ( resources | length ) < resources.found_posts
+							? 'display: block'
+							: 'display: none' }}"
 					>
-						{{- __('See more', 'collective-la-cabane') -}}
+						{{- __( 'See more', 'collective-la-cabane' ) -}}
 					</button>
 				</cinq-load-more-posts>
 			{%- else -%}
-				<p class="font-heading text-muted text-lg">
-					{{- __('No resources found.', 'collective-la-cabane') -}}
+				<p class="text-lg font-heading text-muted">
+					{{- __( 'No resources found.', 'collective-la-cabane' ) -}}
 				</p>
 			{%- endif -%}
 		</section>
 
 		<section class="container px-7 pt-12.5 pb-20">
 			<div
-				class="border-ink bg-teal text-cream shadow-brutal-md grid items-center gap-8 rounded-3xl border-[2.5px] p-10 lg:grid-cols-[1.4fr_0.9fr]"
+				class="shadow-brutal-md rounded-3xl grid items-center gap-8 border-[2.5px] border-default bg-accent p-10 text-inverse lg:grid-cols-[1.4fr_0.9fr]"
 			>
 				<div>
 					{%- if cta.title -%}
-						<h2 class="font-heading m-0 mb-3 text-[clamp(1.5rem,3vw,2.125rem)] leading-tight font-bold">
+						<h2
+							class="m-0 mb-3 font-heading text-[clamp(1.5rem,3vw,2.125rem)] leading-tight font-bold"
+						>
 							{{- cta.title -}}
 						</h2>
 					{%- endif -%}
@@ -221,29 +232,29 @@
 							include(
 								'components/button.html.twig',
 								{
-									title: __('Join Discord', 'collective-la-cabane'),
+									title: __( 'Join Discord', 'collective-la-cabane' ),
 									url: cta.discord_url,
 									target: '_blank',
-									variant: 'bg-discord text-white',
-									border_color: 'ink',
+									variant: 'bg-button-discord text-button-discord',
 									shape: 'a',
-									classes: ['w-full', 'text-center']
+									classes: [ 'w-full', 'text-center' ],
 								}
 							)
 						-}}
 					{%- endif -%}
 
-					{%- set contact_page = function('get_page_by_path', 'contact') -%}
+					{%- set contact_page = function( 'get_page_by_path', 'contact' ) -%}
 					{{-
 						include(
 							'components/button.html.twig',
 							{
-								title: __('Suggest a resource', 'collective-la-cabane'),
-								url: contact_page ? function('get_permalink', contact_page) : home_url ~ '/contact/',
-								variant: 'bg-gold text-ink',
-								border_color: 'ink',
+								title: __( 'Suggest a resource', 'collective-la-cabane' ),
+								url: contact_page
+									? function( 'get_permalink', contact_page )
+									: home_url ~ '/contact/',
+								variant: 'bg-button-secondary text-button-secondary',
 								shape: 'b',
-								classes: ['w-full', 'text-center']
+								classes: [ 'w-full', 'text-center' ],
 							}
 						)
 					-}}

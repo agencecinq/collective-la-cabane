@@ -7,7 +7,7 @@
  #}
 
 <div>
-	<h3 class="font-heading h4 mb-3.5">{{ title }}</h3>
+	<h3 class="h4 mb-3.5 font-heading">{{ title }}</h3>
 
 	{%- if items | length -%}
 		<nav aria-label="{{ label }}">
@@ -17,11 +17,9 @@
 						<a
 							href="{{ item.url }}"
 							itemprop="url"
-							class="text-charcoal text-body-small-desktop hover:text-teal no-underline transition-colors duration-200 ease-out"
-							{{
-							item.is_target_blank or item.is_external
-								? 'target="' ~ item.target ~ '" rel="noopener noreferrer"'
-							}}
+							class="text-body-small-desktop text-secondary no-underline transition-colors duration-200 ease-out hover:text-accent"
+							{{ item.is_target_blank or item.is_external
+								? 'target="' ~ item.target ~ '" rel="noopener noreferrer"' }}
 						>
 							<span itemprop="name">{{- item.title -}}</span>
 						</a>

@@ -6,11 +6,11 @@
 	include(
 		'blocks/_layout.html.twig',
 		{
-			paddings: block.layout.paddings | default({
+			paddings: block.layout.paddings | default( {
 				top: 34,
-				bottom: 34
-			}),
-			id: block.id
+				bottom: 34,
+			} ),
+			id: block.id,
 		}
 	)
 -}}
@@ -21,7 +21,7 @@
 			<h2 class="h2 mb-4 text-center">{{- block.content.title -}}</h2>
 		{%- endif -%}
 		{%- if block.content.intro -%}
-			<p class="text-muted text-s lg:text-l mx-auto mb-8 max-w-[40em] text-center lg:mb-10">
+			<p class="text-s lg:text-l mx-auto mb-8 max-w-[40em] text-center text-muted lg:mb-10">
 				{{- block.content.intro -}}
 			</p>
 		{%- endif -%}
@@ -30,10 +30,10 @@
 			<div class="flex flex-wrap justify-center gap-2.5 lg:gap-4">
 				{%- for item in block.content.items -%}
 					<span
-						class="font-heading border-ink inline-flex items-center gap-2 rounded-full border-2 bg-white px-4 py-2.25 text-center text-base font-semibold lg:gap-2.5 lg:px-5.5 lg:py-3 lg:text-xl"
+						class="text-base lg:text-xl inline-flex items-center gap-2 rounded-full border-2 border-default bg-white px-4 py-2.25 text-center font-heading font-semibold lg:gap-2.5 lg:px-5.5 lg:py-3"
 					>
 						<span
-							class="size-3.5 rotate-45 rounded-[0.1875rem] {{ item.color | default('bg-teal') }}"
+							class="size-3.5 rotate-45 rounded-[0.1875rem] {{ item.color | default( 'bg-teal' ) }}"
 							aria-hidden="true"
 						>
 						</span>

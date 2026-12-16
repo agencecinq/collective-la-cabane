@@ -15,10 +15,10 @@
 
 /* Matches .cb-card from Accueil mock — unlayered so hover !important wins like inline overrides. */
 .cabane-card {
-	background: #fff;
-	border: 2.5px solid #1b1b1a;
+	background: var(--background-color-white);
+	border: 2.5px solid var(--border-color-default);
 	padding: 22px;
-	box-shadow: 4px 5px 0 rgb(27 27 26 / 10%);
+	box-shadow: 4px 5px 0 color-mix(in srgb, var(--color-shadow) 10%, transparent);
 	transition:
 		transform 180ms ease,
 		box-shadow 180ms ease;
@@ -27,11 +27,11 @@
 @media (width >= 64rem) {
 	.cabane-card {
 		padding: 30px 30px 32px;
-		box-shadow: 5px 6px 0 rgb(27 27 26 / 12%);
+		box-shadow: 5px 6px 0 color-mix(in srgb, var(--color-shadow) 12%, transparent);
 	}
 }
 
 .cabane-card:hover {
 	transform: translateY(-4px) rotate(0deg) !important;
-	box-shadow: 8px 10px 0 rgb(27 27 26 / 14%) !important;
+	box-shadow: 8px 10px 0 color-mix(in srgb, var(--color-shadow) 14%, transparent) !important;
 }
