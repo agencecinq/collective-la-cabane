@@ -2,7 +2,7 @@
 /**
  * Seed the Contact page and Contact Form 7 markup.
  *
- * Usage: wp eval-file scripts/seed-contact-page.php
+ * Usage: wp eval-file bin/seed-contact-page.php
  *
  * @package CollectiveLaCabane
  */

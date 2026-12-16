@@ -22,8 +22,9 @@
 		},
 		"files": [
 			"./includes/helpers.php",
-			"./vendor/19h47/wp-get-theme/wp-get-theme.php",
-			"./vendor/19h47/wp-form-controls/wp-form-controls.php"
+			"./includes/schemes.php",
+			"./vendor/19h47/wp-form-controls/wp-form-controls.php",
+			"./vendor/19h47/wp-get-theme/wp-get-theme.php"
 		]
 	},
 	"repositories": [
@@ -55,6 +56,10 @@
 	"require-dev": {
 		"wp-coding-standards/wpcs": "^3.3",
 		"dealerdirect/phpcodesniffer-composer-installer": "^1.2"
+	},
+	"scripts": {
+		"phpcs": "phpcs",
+		"phpcbf": "phpcbf"
 	},
 	"config": {
 		"allow-plugins": {

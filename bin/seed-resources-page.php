@@ -2,7 +2,7 @@
 /**
  * Seed the resources archive settings, categories and demo resources.
  *
- * Usage: wp eval-file scripts/seed-resources-page.php
+ * Usage: wp eval-file bin/seed-resources-page.php
  *
  * @package CollectiveLaCabane
  */

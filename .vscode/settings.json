@@ -1,10 +1,34 @@
 {
-	"phpsab.fixerEnable": true,
+	"files.associations": {
+		"*.twig": "twig"
+	},
+	"[php]": {
+		"editor.defaultFormatter": "valeryanm.vscode-phpsab",
+		"editor.formatOnSave": true
+	},
+	"[html]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+		"editor.formatOnSave": true
+	},
+	"[twig]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+		"editor.formatOnSave": true
+	},
+	"html.validate.styles": false,
+	"phpcs.enable": true,
+	"phpcs.executablePath": "vendor/bin/phpcs",
+	"phpcs.standard": "phpcs.xml",
+	"phpcs.autoConfigSearch": false,
 	"phpsab.snifferEnable": true,
-	"phpsab.standard": "${workspaceFolder}/phpcs.xml",
-	"phpsab.executablePathCS": "${workspaceFolder}/vendor/bin/phpcs",
-	"phpsab.executablePathCBF": "${workspaceFolder}/vendor/bin/phpcbf",
-	"phpcbf.executablePath": "${workspaceFolder}/vendor/bin/phpcbf",
-	"phpcs.executablePath": "${workspaceFolder}/vendor/bin/phpcs",
-	"phpcbf.onsave": true
+	"phpsab.fixerEnable": true,
+	"phpsab.autoFixOnSave": true,
+	"phpsab.autoRulesetSearch": false,
+	"phpsab.executablePathCS": "vendor/bin/phpcs",
+	"phpsab.executablePathCBF": "vendor/bin/phpcbf",
+	"phpsab.standard": "phpcs.xml",
+	"phpsab.composerJsonPath": "composer.json",
+	"prettier.documentSelectors": [
+		"**/*.twig"
+	],
+	"twig-language-2.formatting": false
 }

@@ -79,7 +79,7 @@ if [ -d "node_modules" ]; then
 fi
 
 if [ -d "vendor" ]; then
-    # Keep vendor/ — required for the PHP autoloader
+    # Keep vendor/ (required for the PHP autoloader)
     info "vendor/ kept (required for PHP autoloader)"
 fi
 
@@ -90,6 +90,8 @@ FILES_TO_REMOVE=(
     ".gitignore"
     ".editorconfig"
     ".prettierrc.json"
+    ".prettierignore"
+    "bin"
     "tsconfig.json"
     "vite.config.js"
     "package.json"
@@ -102,6 +104,10 @@ FILES_TO_REMOVE=(
     "deploy.sh"
     ".DS_Store"
     ".env.sample"
+    ".nvmrc"
+    ".vscode"
+    ".claude"
+    "CLAUDE.md"
 )
 
 for file in "${FILES_TO_REMOVE[@]}"; do

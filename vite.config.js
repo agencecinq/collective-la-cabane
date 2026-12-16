@@ -10,15 +10,6 @@ export default defineConfig({
 		manifest: true,
 		outDir: "dist",
 		assetsDir: "src",
-		rollupOptions: {
-			output: {
-				manualChunks(id) {
-					if (id.includes("node_modules/piecesjs")) {
-						return "piecesjs";
-					}
-				},
-			},
-		},
 	},
 	plugins: [
 		tailwindcss(),
@@ -27,9 +18,7 @@ export default defineConfig({
 			input: [
 				"src/stylesheets/styles.css",
 				"src/scripts/app.js",
-				"src/img/svg/logo.svg",
 				"src/img/png/cabane-house.png",
-				"src/img/png/logo-cabane-trim.png",
 				"src/img/png/star-yellow.png",
 				"src/img/png/star-teal.png",
 				"src/img/png/star-teal2.png",
@@ -41,6 +30,28 @@ export default defineConfig({
 		viteSvgSpriteWrapper({
 			icons: "src/icons/*.svg",
 			outputDir: "public",
+			sprite: {
+				shape: {
+					transform: [
+						{
+							svgo: {
+								plugins: [
+									{
+										name: "preset-default",
+										params: {
+											overrides: {
+												removeUnknownsAndDefaults: {
+													defaultAttrs: false,
+												},
+											},
+										},
+									},
+								],
+							},
+						},
+					],
+				},
+			},
 		}),
 		viteCompression(),
 	],

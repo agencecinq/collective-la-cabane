@@ -2,7 +2,7 @@
 /**
  * Seed the La collective page from the mockup.
  *
- * Usage: wp eval-file scripts/seed-la-collective-page.php
+ * Usage: wp eval-file bin/seed-la-collective-page.php
  *
  * @package CollectiveLaCabane
  */

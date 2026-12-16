@@ -1,8 +1,8 @@
 <?php
 /**
- * Migrate the legacy events block layout to category_posts.
+ * Migrate hero_intro flexible layouts to hero and add default paddings.
  *
- * Usage: wp eval-file scripts/migrate-events-block-to-category-posts.php
+ * Usage: wp eval-file bin/migrate-hero-intro-to-hero.php
  *
  * @package CollectiveLaCabane
  */
@@ -11,8 +11,6 @@ if ( ! function_exists( 'get_field' ) ) {
 	echo "ACF is required.\n";
 	return;
 }
-
-require_once __DIR__ . '/seed-category-posts.php';
 
 /**
  * Post types that may use the blocks flexible content field.
@@ -23,7 +21,18 @@ function cabane_blocks_post_types(): array {
 	return array( 'page' );
 }
 
-$category_id     = cabane_events_category_id();
+/**
+ * Default paddings matching the previous py-12 / lg:py-18 spacing.
+ *
+ * @return array<string, int>
+ */
+function cabane_hero_default_paddings(): array {
+	return array(
+		'top'    => 72,
+		'bottom' => 72,
+	);
+}
+
 $migrated_posts  = 0;
 $migrated_blocks = 0;
 
@@ -47,20 +56,21 @@ foreach ( cabane_blocks_post_types() as $blocks_post_type ) {
 		$changed = false;
 
 		foreach ( $blocks as $index => $block ) {
-			if ( ! is_array( $block ) || ( $block['acf_fc_layout'] ?? '' ) !== 'events' ) {
+			if ( ! is_array( $block ) ) {
 				continue;
 			}
 
-			$content = $block['content'] ?? array();
+			if ( ( $block['acf_fc_layout'] ?? '' ) !== 'hero_intro' ) {
+				continue;
+			}
 
-			$blocks[ $index ]['acf_fc_layout'] = 'category_posts';
-			$blocks[ $index ]['content']       = array(
-				'title'    => $content['title'] ?? '',
-				'intro'    => $content['intro'] ?? '',
-				'link'     => $content['link'] ?? array(),
-				'category' => $category_id,
-				'posts'    => array(),
-			);
+			$blocks[ $index ]['acf_fc_layout'] = 'hero';
+
+			if ( empty( $blocks[ $index ]['layout']['paddings'] ) ) {
+				$blocks[ $index ]['layout'] = array(
+					'paddings' => cabane_hero_default_paddings(),
+				);
+			}
 
 			++$migrated_blocks;
 			$changed = true;

@@ -2,7 +2,7 @@
 /**
  * Seed the front page blocks from the home mockup.
  *
- * Usage: wp eval-file scripts/seed-home-page.php
+ * Usage: wp eval-file bin/seed-home-page.php
  *
  * @package CollectiveLaCabane
  */
@@ -78,7 +78,7 @@ function cabane_theme_png_attachment_id( string $filename ): int {
 			'post_status'    => 'inherit',
 			'posts_per_page' => 1,
 			'fields'         => 'ids',
-			'meta_query'     => array(
+			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- One-off CLI seed.
 				array(
 					'key'     => '_wp_attached_file',
 					'value'   => $filename,
@@ -139,7 +139,7 @@ function cabane_media( int $image_id = 0 ): array {
 		),
 		'images' => array(
 			0 => false,
-			1 => $image_id ?: false,
+			1 => $image_id ? $image_id : false,
 		),
 	);
 }

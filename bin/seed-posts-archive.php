@@ -2,7 +2,7 @@
 /**
  * Seed the posts archive settings, categories and demo posts.
  *
- * Usage: wp eval-file scripts/seed-posts-archive.php
+ * Usage: wp eval-file bin/seed-posts-archive.php
  *
  * @package CollectiveLaCabane
  */

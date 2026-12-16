@@ -2,7 +2,7 @@
 /**
  * Seed fixture projects for the project_cards block.
  *
- * Usage: wp eval-file scripts/seed-projects.php
+ * Usage: wp eval-file bin/seed-projects.php
  *
  * @package CollectiveLaCabane
  */

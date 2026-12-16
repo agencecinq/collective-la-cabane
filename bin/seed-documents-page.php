@@ -2,7 +2,7 @@
 /**
  * Seed the Documents fondateurs page and fixture documents.
  *
- * Usage: wp eval-file scripts/seed-documents-page.php
+ * Usage: wp eval-file bin/seed-documents-page.php
  *
  * @package CollectiveLaCabane
  */

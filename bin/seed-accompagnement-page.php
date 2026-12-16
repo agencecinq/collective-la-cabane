@@ -2,7 +2,7 @@
 /**
  * Seed the Accompagnement page from the mockup.
  *
- * Usage: wp eval-file scripts/seed-accompagnement-page.php
+ * Usage: wp eval-file bin/seed-accompagnement-page.php
  *
  * @package CollectiveLaCabane
  */

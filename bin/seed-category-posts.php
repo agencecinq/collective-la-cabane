@@ -2,7 +2,7 @@
 /**
  * Seed fixture posts for the Events category (home agenda block).
  *
- * Usage: wp eval-file scripts/seed-category-posts.php
+ * Usage: wp eval-file bin/seed-category-posts.php
  *
  * @package CollectiveLaCabane
  */
