@@ -20,7 +20,8 @@
 			"locations": ["main", "secondary", "footer", "footer_documents", "legals"]
 		},
 		"pageTemplate": "auto",
-		"seo": "auto"
+		"seo": "auto",
+		"registeredSettings": { "include": ["title", "description", "timezone", "date_format", "time_format", "start_of_week", "socials"] }
 	},
 	"blocks": {
 		"hero": {

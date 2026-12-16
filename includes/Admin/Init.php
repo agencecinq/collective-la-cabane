@@ -37,16 +37,9 @@ class Init implements Service {
 	 * @return void
 	 */
 	public function run(): void {
-		add_action(
-			'admin_init',
-			function () {
-				$this->socials = include get_template_directory() . '/includes/socials.php';
-			}
-		);
-
+		add_action( 'init', array( $this, 'register_settings' ) );
 		add_action( 'admin_init', array( $this, 'add_settings_sections' ) );
 		add_action( 'admin_init', array( $this, 'add_settings_fields' ) );
-		add_action( 'admin_init', array( $this, 'register_settings' ) );
 	}
 
 	/**
@@ -177,12 +170,41 @@ class Init implements Service {
 	/**
 	 * Register settings
 	 *
+	 * Registered on init, not admin_init, so the REST API (and the MCP server
+	 * reading /wp/v2/settings) sees them too.
+	 *
 	 * @see https://developer.wordpress.org/reference/functions/register_setting/
 	 *
 	 * @return void
 	 */
 	public function register_settings(): void {
-		register_setting( 'socials', 'socials', array( $this, 'sanitize' ) );
+		$this->socials = include get_template_directory() . '/includes/socials.php';
+		$properties    = array();
+
+		foreach ( $this->socials as $social ) {
+			$properties[ $social['id'] ] = array(
+				'type'        => 'string',
+				'format'      => 'uri',
+				'description' => $social['title'],
+			);
+		}
+
+		register_setting(
+			'socials',
+			'socials',
+			array(
+				'type'              => 'object',
+				'label'             => __( 'Socials', 'collective-la-cabane' ),
+				'description'       => __( 'Social network profile URLs of the collective.', 'collective-la-cabane' ),
+				'sanitize_callback' => array( $this, 'sanitize' ),
+				'default'           => array(),
+				'show_in_rest'      => array(
+					'schema' => array(
+						'properties' => $properties,
+					),
+				),
+			)
+		);
 	}
 
 	/**

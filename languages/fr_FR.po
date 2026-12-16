@@ -1792,3 +1792,7 @@ msgstr "votre@email.fr"
 #: views/footer.html.twig:175 views/footer.html.twig:98
 msgid "© %1$s %2$s · Marseille"
 msgstr "© %1$s %2$s · Marseille"
+
+#: includes/Admin/Init.php:198
+msgid "Social network profile URLs of the collective."
+msgstr "URL des profils du collectif sur les réseaux sociaux."
