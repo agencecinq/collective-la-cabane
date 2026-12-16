@@ -5,7 +5,7 @@
 		"server": {
 			"title": "Collective La Cabane",
 			"toolPrefix": "cabane",
-			"instructions": "Collective La Cabane, a cultural resource space in Marseille: pages, news, projects, resources and founding documents. Write all copy in French, addressing the reader as « vous », in the collective's inclusive writing (acteur·rices, tou·tes). No em dash, and no emoji in written copy: only the icon fields of resource categories, resources and documents take a single emoji. Create and update content as drafts unless asked to publish. Never invent a project, a person, a partner, an event, a date or a figure: use only what the site or the person provides. Prefer existing media and write real alternative text. Pages are ACF flexible blocks, except inner pages open with their page header fields (page_header: overline, title, show_star; the introduction is the page content) rather than a Hero block. Highlight a word of a title with the WYSIWYG colors (sky, teal, gold), never with inline styles. News archive, resources archive and project archive copy lives in their options pages, not on a page."
+			"instructions": "Collective La Cabane, a cultural resource space in Marseille: pages, news, projects, resources and founding documents. Write all copy in French, addressing the reader as « vous », in the collective's inclusive writing (acteur·rices, tou·tes). No em dash, and no emoji in written copy: only the icon fields of resources and documents take a single emoji (resource category icons are set in the admin). Create and update content as drafts unless asked to publish. Never invent a project, a person, a partner, an event, a date or a figure: use only what the site or the person provides. Prefer existing media and write real alternative text. Pages are ACF flexible blocks, except inner pages open with their page header fields (page_header: overline, title, show_star; the introduction is the page content) rather than a Hero block. Highlight a word of a title the way the WYSIWYG color picker does, with a span and one of the three theme colors: <span style=\"color: #2e8ad6;\"> (sky), #15776b (teal) or #f2c21a (gold). No other color, class or style. News and resources archive copy lives in their options pages (archive-post, archive-resource), not on a page; the project archive has no editable copy."
 		},
 		"postTypes": {
 			"include": ["post", "page", "project", "resource", "document"]
@@ -51,7 +51,7 @@
 			"guidance": "Keep each description to two or three lines."
 		},
 		"colored_tags": {
-			"description": "List of values, principles or keywords, each with a colored dot (teal, sky, gold, amber)."
+			"description": "List of values, principles or keywords, each with a colored dot (teal, sky or gold)."
 		},
 		"category_posts": {
 			"description": "Up to three posts of a category as dated cards, for example the upcoming events.",
