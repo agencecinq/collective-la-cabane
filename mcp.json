@@ -1,0 +1,146 @@
+{
+	"$schema": "https://raw.githubusercontent.com/agencecinq/cinq-wp-mcp/main/schemas/mcp.schema.json",
+	"version": 1,
+	"settings": {
+		"server": {
+			"title": "Collective La Cabane",
+			"toolPrefix": "cabane",
+			"instructions": "Collective La Cabane, a cultural resource space in Marseille: pages, news, projects, resources and founding documents. Write all copy in French, addressing the reader as « vous », in the collective's inclusive writing (acteur·rices, tou·tes). No em dash, and no emoji in written copy: only the icon fields of resource categories, resources and documents take a single emoji. Create and update content as drafts unless asked to publish. Never invent a project, a person, a partner, an event, a date or a figure: use only what the site or the person provides. Prefer existing media and write real alternative text. Pages are ACF flexible blocks, except inner pages open with their page header fields (page_header: overline, title, show_star; the introduction is the page content) rather than a Hero block. Highlight a word of a title with the WYSIWYG colors (sky, teal, gold), never with inline styles. News archive, resources archive and project archive copy lives in their options pages, not on a page."
+		},
+		"postTypes": {
+			"include": ["post", "page", "project", "resource", "document"]
+		},
+		"optionsPages": {
+			"include": ["options-theme", "archive-post", "archive-resource"]
+		},
+		"taxonomies": {
+			"include": ["category", "project_type", "resource_category"]
+		},
+		"menus": {
+			"locations": ["main", "secondary", "footer", "footer_documents", "legals"]
+		},
+		"pageTemplate": "auto",
+		"seo": "auto"
+	},
+	"blocks": {
+		"hero": {
+			"description": "Two-column page opening: overline, title, text and up to two buttons on one side, illustration or image on the other, optional floating stars.",
+			"guidance": "At most one, always first, mostly on the front page. Inner pages use their page header fields instead."
+		},
+		"quick_links": {
+			"description": "Row of pill-shaped links for quick navigation.",
+			"guidance": "Right after the hero or the intro. Keep each label to two or three words."
+		},
+		"tag_grid": {
+			"description": "Full-width colored band with a title and a grid of short labels (audiences, topics, keywords)."
+		},
+		"split_section": {
+			"description": "Two columns: rich text with a link or a button on one side, image, video or a list of items on the other, optional tag grid or notice below the text."
+		},
+		"numbered_section": {
+			"description": "Numbered section: gold index, heading, optional accent line, intro, then tags or cards. Styles: tags, title-only cards, title and text cards, plain cards, outline cards on a dark band, value cards.",
+			"guidance": "Number the sections of a page in order (01, 02, 03). Pick the card style from the content, not for variety."
+		},
+		"project_cards": {
+			"description": "Numbered section with a grid of cards from the project post type: image, project type badge, title.",
+			"guidance": "Pick existing projects, or leave the selection empty for the latest ones. Do not create projects from page copy."
+		},
+		"feature_cards": {
+			"description": "Up to four offer cards, each with a star, a title, a short description and a keyword line.",
+			"guidance": "Keep each description to two or three lines."
+		},
+		"colored_tags": {
+			"description": "List of values, principles or keywords, each with a colored dot (teal, sky, gold, amber)."
+		},
+		"category_posts": {
+			"description": "Up to three posts of a category as dated cards, for example the upcoming events.",
+			"guidance": "Pick existing posts, or leave the selection empty for the next events by event date. Do not invent events."
+		},
+		"cta_banner": {
+			"description": "Full-width call to action band: centered title, text and up to two buttons, on an ink or a sky background.",
+			"guidance": "Usually last. Ink for joining the collective, sky for a contact prompt."
+		},
+		"contact": {
+			"description": "Contact Form 7 form, then the contact details (email, location) and a Discord card.",
+			"guidance": "Pick an existing Contact Form 7 form. At most one per page, on the contact page."
+		},
+		"team": {
+			"description": "Numbered section with team member cards (portrait, name, role, LinkedIn) and an optional partner logo grid.",
+			"guidance": "Only real members and partners, with their consent. Do not invent people."
+		}
+	},
+	"templates": [
+		{
+			"name": "home",
+			"title": "Accueil",
+			"postType": "page",
+			"description": "Front page, as seeded by bin/seed-home-page.php.",
+			"sections": [
+				{ "label": "Hero", "block": "hero", "status": "exact" },
+				{ "label": "Quick links", "block": "quick_links", "status": "exact" },
+				{ "label": "Audiences", "block": "tag_grid", "status": "exact" },
+				{ "label": "Who we are", "block": "split_section", "status": "exact" },
+				{ "label": "Offers", "block": "feature_cards", "status": "exact" },
+				{ "label": "Values", "block": "colored_tags", "status": "exact" },
+				{ "label": "Upcoming events", "block": "category_posts", "status": "exact" },
+				{ "label": "Resources", "block": "split_section", "status": "exact" },
+				{ "label": "Join us", "block": "cta_banner", "status": "exact" }
+			]
+		},
+		{
+			"name": "la-collective",
+			"title": "La collective",
+			"postType": "page",
+			"description": "About the collective, as seeded by bin/seed-la-collective-page.php.",
+			"sections": [
+				{ "label": "Page header", "status": "theme", "note": "Page header fields and page content." },
+				{ "label": "Story", "block": "split_section", "status": "exact" },
+				{ "label": "Numbered sections", "block": "numbered_section", "status": "exact", "note": "Three in a row, numbered 01 to 03." },
+				{ "label": "Team", "block": "team", "status": "exact" },
+				{ "label": "Join us", "block": "cta_banner", "status": "exact" }
+			]
+		},
+		{
+			"name": "accompagnement",
+			"title": "Accompagnement & prestations",
+			"postType": "page",
+			"description": "Support offer, as seeded by bin/seed-accompagnement-page.php.",
+			"sections": [
+				{ "label": "Page header", "status": "theme", "note": "Page header fields and page content." },
+				{ "label": "Topics, formations, services", "block": "numbered_section", "status": "exact", "note": "Three in a row, numbered 01 to 03." },
+				{ "label": "Projects", "block": "project_cards", "status": "exact" },
+				{ "label": "Contact prompt", "block": "cta_banner", "status": "exact" }
+			]
+		},
+		{
+			"name": "contact",
+			"title": "Contact",
+			"postType": "page",
+			"description": "Contact page, as seeded by bin/seed-contact-page.php.",
+			"sections": [
+				{ "label": "Page header", "status": "theme", "note": "Page header fields and page content." },
+				{ "label": "Contact", "block": "contact", "status": "exact" }
+			]
+		},
+		{
+			"name": "documents",
+			"title": "Documents fondateurs",
+			"postType": "page",
+			"description": "Page template Documents (page-templates/documents-page.php): page header, then every document post as a download list. No blocks.",
+			"sections": [
+				{ "label": "Page header", "status": "theme", "note": "Page header fields and page content." },
+				{ "label": "Documents", "status": "theme", "note": "Listed from the document post type: create document posts (title, icon, file, content), not page copy. Footnote in the documents_footnote field." }
+			]
+		},
+		{
+			"name": "page-simple",
+			"title": "Page simple",
+			"postType": "page",
+			"description": "Legal pages: page header then the page content, no blocks.",
+			"sections": [
+				{ "label": "Page header", "status": "theme" },
+				{ "label": "Content", "status": "theme", "note": "Page content (WYSIWYG)." }
+			]
+		}
+	]
+}
