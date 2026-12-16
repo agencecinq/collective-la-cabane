@@ -1,702 +1,38 @@
-#, fuzzy
+# Copyright (C) 2026 CINQ
+# This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Collective La Cabane\n"
-"POT-Creation-Date: 2026-07-01 14:01+0200\n"
-"PO-Revision-Date: 2026-07-01 14:01+0200\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Project-Id-Version: Collective La Cabane 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/collective-la-cabane\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"X-Generator: Poedit 3.9\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
-"X-Poedit-WPHeader: style.css\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: "
-"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.min.js\n"
-"X-Poedit-SearchPathExcluded-1: node_modules\n"
-"X-Poedit-SearchPathExcluded-2: vendor\n"
+"POT-Creation-Date: 2026-12-16T11:51:19+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: collective-la-cabane\n"
 
-#: 404.php:17
-msgid "Oups"
-msgstr ""
-
-#: 404.php:18
-msgid "Page does not exist"
-msgstr ""
-
-#: includes/Admin/Menu.php:42 includes/Admin/Menu.php:43
-#: includes/Admin/Menu.php:57
-msgid "Socials"
-msgstr ""
-
-#: includes/Admin/Menu.php:62
-msgid "Save Changes"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:39
-#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:40
-#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:46
-#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:48
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:92
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:94
-msgid "Media"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:75
-#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:76
-msgid "Settings"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:82
-#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:84
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:40
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:42
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:49
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:51
-msgid "Layout"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:103
-#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:105
-msgid "Border Radius"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:108
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:58
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:60
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:205
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:207
-msgid "Top"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:109
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:73
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:75
-msgid "Bottom"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:110
-msgid "Top and Bottom"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:111
-msgid "None"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:52
-#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:54
-#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:95
-msgid "Archive Posts"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:60
-#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:62
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:28
-msgid "Hero"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:68
-#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:70
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:59
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:61
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:86
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:88
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:56
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:58
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:56
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:58
-#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:57
-#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:59
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:66
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:68
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:47
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:49
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:89
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:91
-#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:75
-#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:77
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:118
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:120
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:76
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:78
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:70
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:72
-#: includes/Plugins/ACF/IncludeFields/Layouts/LatestPosts.php:57
-#: includes/Plugins/ACF/IncludeFields/Layouts/LatestPosts.php:59
-#: includes/Plugins/ACF/IncludeFields/Layouts/Marquee.php:62
-#: includes/Plugins/ACF/IncludeFields/Layouts/Marquee.php:64
-#: includes/Plugins/ACF/IncludeFields/Layouts/MediaText.php:58
-#: includes/Plugins/ACF/IncludeFields/Layouts/MediaText.php:60
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:49
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:51
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:159
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:161
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:276
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:278
-#: includes/Plugins/ACF/IncludeFields/Layouts/PageIntroduction.php:59
-#: includes/Plugins/ACF/IncludeFields/Layouts/PageIntroduction.php:61
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:58
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:60
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:136
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:138
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:49
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:51
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:104
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:106
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:77
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:79
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:135
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:137
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:146
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:148
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:49
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:51
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:69
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:71
-#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:57
-#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:59
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:85
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:87
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:115
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:117
-msgid "Title"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:72
-msgid "Enter the title of the hero"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:73
-msgid "Main heading for the posts archive hero."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:77
-#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:79
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:64
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:66
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:64
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:66
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:55
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:57
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:87
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:89
-msgid "Intro"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:81
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:68
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:68
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:59
-msgid "Short paragraph below the title."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:81
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:68
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:77
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:68
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:78
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:87
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:59
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:112
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:78
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:93
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:142
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:155
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:71
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:91
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:101
-#: includes/Plugins/ACF/IncludeFields/Layouts/LatestPosts.php:53
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:108
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:118
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:130
-#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:54
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:142
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:160
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:170
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:178
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:186
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:86
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:97
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:88
-msgid "Optional"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/BlocksFields.php:113
-#: includes/Plugins/ACF/IncludeFields/BlocksFields.php:115
-msgid "Blocks"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/BlocksFields.php:117
-msgid "Add and arrange blocks to build the page content."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/BlocksFields.php:119
-msgid "Add Block"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/BlocksFields.php:127
-msgid "Blocks Fields"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:44
-msgid "Layout settings for the block."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:49
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:51
-msgid "Paddings"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:53
-msgid ""
-"Padding settings for the block on desktop. On mobile paddings are multiplied "
-"by 0.75."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:53
-msgid ""
-"Don't forget to add extra padding on blocks that precede or follow by a "
-"rounded block."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:62
-msgid "Top padding in pixels"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:66
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:81
-msgid "px"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:77
-msgid "Bottom padding in pixels"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:96
-msgid "The video will take precedence over the image if both are filled."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:101
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:103
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:88
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:90
-msgid "Video"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:113
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:115
-msgid "File"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:117
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:93
-msgid "Supported formats: mp4, mpeg, avi, ogv, webm, and 3gp."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:124
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:126
-msgid "Poster"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:128
-msgid "Poster image for the video."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:137
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:139
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:77
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:79
-#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:49
-#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:51
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:74
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:76
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:143
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:145
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:268
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:270
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:94
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:96
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:74
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:76
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:82
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:84
-msgid "Image"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:141
-msgid ""
-"If only one image is provided, it will be used for both desktop and mobile "
-"whatever the screen size. If both desktop and mobile images are provided, "
-"the desktop image will be used for screens larger than 1024px and the mobile "
-"image for screens smaller than 1024px."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:149
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:151
-msgid "Mobile"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:153
-msgid "Mobile image for the block."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:160
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:162
-msgid "Desktop"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:164
-msgid "Desktop image for the block."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:175
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:177
-#: includes/Plugins/ACF/IncludeFields/Layouts/MediaText.php:69
-#: includes/Plugins/ACF/IncludeFields/Layouts/MediaText.php:71
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:285
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:287
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:67
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:69
-msgid "Heading"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:179
-msgid ""
-"Choose the heading level for the title of the block. It is important to use "
-"heading levels in a hierarchical way for accessibility and SEO reasons."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:181
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:196
-msgid "H1"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:182
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:197
-msgid "H2"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:183
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:198
-msgid "H3"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:190
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:192
-#: includes/Plugins/ACF/IncludeFields/Layouts/MediaText.php:79
-#: includes/Plugins/ACF/IncludeFields/Layouts/MediaText.php:81
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:60
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:62
-msgid "Title Style"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:193
-#: includes/Plugins/ACF/IncludeFields/Layouts/MediaText.php:82
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:63
-msgid "Visual style only; does not change the heading level."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:199
-msgid "H4"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:200
-msgid "H5"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:207
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:209
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:71
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:73
-msgid "Text Alignment"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:211
-msgid "Choose the text alignment for the block."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:213
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:220
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:222
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:49
-msgid "Left"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:214
-msgid "Center"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:215
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:48
-msgid "Right"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:227
-msgid "Clones Fields"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:28
-msgid "Accordion Group"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:35
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:36
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:41
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:43
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:143
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:145
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:42
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:43
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:48
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:50
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:42
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:43
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:48
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:50
-#: includes/Plugins/ACF/IncludeFields/Layouts/Columns.php:34
-#: includes/Plugins/ACF/IncludeFields/Layouts/Columns.php:36
-#: includes/Plugins/ACF/IncludeFields/Layouts/Columns.php:42
-#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:35
-#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:37
-#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:43
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:52
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:53
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:58
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:60
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:39
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:41
-#: includes/Plugins/ACF/IncludeFields/Layouts/Form.php:35
-#: includes/Plugins/ACF/IncludeFields/Layouts/Form.php:36
-#: includes/Plugins/ACF/IncludeFields/Layouts/Form.php:41
-#: includes/Plugins/ACF/IncludeFields/Layouts/Form.php:43
-#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:61
-#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:62
-#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:67
-#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:69
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:51
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:52
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:57
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:59
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:53
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:54
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:59
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:61
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:35
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:36
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:41
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:43
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:140
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:142
-#: includes/Plugins/ACF/IncludeFields/Layouts/LatestPosts.php:34
-#: includes/Plugins/ACF/IncludeFields/Layouts/LatestPosts.php:35
-#: includes/Plugins/ACF/IncludeFields/Layouts/LatestPosts.php:40
-#: includes/Plugins/ACF/IncludeFields/Layouts/LatestPosts.php:42
-#: includes/Plugins/ACF/IncludeFields/Layouts/Marquee.php:48
-#: includes/Plugins/ACF/IncludeFields/Layouts/Marquee.php:49
-#: includes/Plugins/ACF/IncludeFields/Layouts/Marquee.php:54
-#: includes/Plugins/ACF/IncludeFields/Layouts/Marquee.php:56
-#: includes/Plugins/ACF/IncludeFields/Layouts/MediaText.php:44
-#: includes/Plugins/ACF/IncludeFields/Layouts/MediaText.php:45
-#: includes/Plugins/ACF/IncludeFields/Layouts/MediaText.php:50
-#: includes/Plugins/ACF/IncludeFields/Layouts/MediaText.php:52
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:35
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:36
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:41
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:43
-#: includes/Plugins/ACF/IncludeFields/Layouts/PageIntroduction.php:36
-#: includes/Plugins/ACF/IncludeFields/Layouts/PageIntroduction.php:38
-#: includes/Plugins/ACF/IncludeFields/Layouts/PageIntroduction.php:44
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:35
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:36
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:41
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:43
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:35
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:36
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:41
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:43
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:63
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:65
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:71
-#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:42
-#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:44
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:124
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:125
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:130
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:132
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:35
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:36
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:41
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:43
-#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:49
-#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:51
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:34
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:36
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:42
-msgid "Content"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:49
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:51
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:67
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:69
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:62
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:64
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:131
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:133
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:149
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:151
-#: includes/Plugins/ACF/IncludeFields/Layouts/LatestPosts.php:48
-#: includes/Plugins/ACF/IncludeFields/Layouts/LatestPosts.php:50
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:138
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:140
-msgid "Overline"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:53
-msgid "Overline of the block"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:54
-msgid "Optional text shown above the main title."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:63
-msgid "Title of the block"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:68
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:70
-msgid "Contact"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:80
-msgid "Select or upload an image."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:90
-msgid "Title of the contact"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:91
-msgid "Contact name or title."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:96
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:98
-#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:65
-#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:67
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:74
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:76
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:98
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:100
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:127
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:129
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:78
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:80
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:192
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:194
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:168
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:170
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:305
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:307
-#: includes/Plugins/ACF/IncludeFields/Layouts/PageIntroduction.php:67
-#: includes/Plugins/ACF/IncludeFields/Layouts/PageIntroduction.php:69
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:85
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:87
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:145
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:147
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:65
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:67
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:113
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:115
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:93
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:95
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:144
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:146
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:156
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:158
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:78
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:80
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:124
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:126
-msgid "Text"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:99
-msgid "Short description or bio."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:101
-msgid "Text of the contact"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:107
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:109
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:73
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:75
-#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:75
-#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:77
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:94
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:96
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:138
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:140
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:108
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:110
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:88
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:90
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:316
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:318
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:112
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:114
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:134
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:136
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:104
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:106
-#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:69
-#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:71
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:89
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:91
-msgid "Link"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:111
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:320
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:108
-msgid "Enter the link URL."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:119
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:120
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:125
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:127
-msgid "Accordions"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:130
-msgid "Add Accordion"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:134
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:136
-msgid "Header"
-msgstr ""
+#. translators: %d: reading time in minutes
+#: includes/Models/SinglePost.php:161
+#, php-format
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:138
-msgid "Enter the title of the accordion"
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:67
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:69
+msgid "404"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/AccordionGroup.php:149
-msgid "Enter the content of the accordion"
+#: views/pages/404.html.twig:15
+msgid "404 Error"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:28
-msgid "Category posts"
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:114
+msgid "A cultural, cooperative and experimental resource space, rooted in Marseille and its territory."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:33
@@ -709,244 +45,272 @@ msgstr ""
 #: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:33
 #: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:33
 #: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:35
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:33
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:35
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:35
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:37
 #: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:33
 #: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:35
 #: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:33
 #: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:35
 #: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:31
 #: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:33
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:33
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:35
 msgid "About this block"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:37
-msgid ""
-"Highlights up to 3 posts from a category (e.g. Events). Pick posts manually "
-"or leave empty to show the next upcoming ones by event date."
+#: includes/schemes.php:121
+msgid "Accent (form controls)"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:60
-msgid "Section heading (e.g. \"Upcoming\")."
+#: includes/schemes.php:106
+msgid "Accent background"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:77
-msgid "Button linking to the category archive or news page."
+#: includes/schemes.php:112
+msgid "Accent border"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:81
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:83
-#: includes/Plugins/ACF/IncludeFields/Layouts/LatestPosts.php:67
-#: includes/Plugins/ACF/IncludeFields/Layouts/LatestPosts.php:69
-msgid "Category"
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:89
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:91
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:226
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:228
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:67
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:69
+msgid "Accent color"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:89
-msgid "Posts are pulled from this category."
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:97
+msgid "Accent color for the date badge in listing cards."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:93
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:95
-msgid "Posts"
+#: includes/schemes.php:99
+msgid "Accent text (overlines, links)"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:97
-msgid ""
-"Pick up to 3 posts. Leave empty to display the next 3 upcoming posts from "
-"the category automatically."
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:106
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:108
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:84
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:86
+#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:39
+#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:41
+msgid "Accent underline"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:28
-msgid "Colored tags"
+#: includes/Plugins/ACF/IncludeFields/BlocksFields.php:91
+msgid "Add Block"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:37
-msgid ""
-"List of values, principles or keywords, each with a colored dot. Suitable "
-"for values, skills, themes or any labeled list."
+#: includes/Post/Document.php:44 includes/Post/Project.php:45
+#: includes/Post/Resource.php:44
+msgid "Add New"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:60
-msgid "Section heading."
+#: includes/Post/Document.php:45
+msgid "Add New Document"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:73
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:75
-msgid "Tags"
+#: includes/Post/Project.php:46
+msgid "Add New Project"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:77
-msgid "One tag per row. Pick a dot color to vary the visual rhythm."
+#: includes/Post/Resource.php:45
+msgid "Add New Resource"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/BlocksFields.php:89
+msgid "Add and arrange blocks to build the page content."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:70
+msgid "Add card"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:63
+msgid "Add internal pages or external URLs. Each link appears as a pill."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:173
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:205
+#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:72
+msgid "Add item"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:106
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:104
+#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:65
+msgid "Add link"
+msgstr ""
+
+#: includes/Taxonomy/ResourceCategory.php:55
+msgid "Add new category"
+msgstr ""
+
+#: includes/Taxonomy/ProjectType.php:61
+msgid "Add new project type"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:68
+msgid "Add one card per feature or offer. Recommended: 4 cards for a balanced grid."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:144
+msgid "Add partner"
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:79
 msgid "Add tag"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:83
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:85
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:112
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:114
-#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:50
-#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:52
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:200
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:202
-#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:76
-#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:78
-msgid "Label"
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:103
+msgid "Add up to 2 buttons. Discord style for external community links, Gold for primary site actions."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:91
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:93
-msgid "Dot color"
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:101
+msgid "Add up to 2 call-to-action buttons. Choose Teal or Cream style for each."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:95
-msgid "Color of the bullet dot before the label."
+#: views/pages/archive-post.html.twig:75
+msgid "All"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:97
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:122
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:65
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:99
-#: includes/Plugins/ACF/Wysiwyg/ThemeColors.php:33
-msgid "Teal"
+#: includes/Post/Document.php:52
+msgid "All Documents"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:98
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:64
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:100
-#: includes/Plugins/ACF/Wysiwyg/ThemeColors.php:27
-msgid "Sky"
+#: includes/Post/Project.php:53
+msgid "All Projects"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:99
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:109
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:66
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:101
-#: includes/Plugins/ACF/Wysiwyg/ThemeColors.php:39
-msgid "Gold"
+#: includes/Post/Resource.php:52
+msgid "All Resources"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Columns.php:28
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:133
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:135
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:258
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:260
-msgid "Columns"
+#: includes/Taxonomy/ResourceCategory.php:52
+msgid "All categories"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Columns.php:48
-#: includes/Plugins/ACF/IncludeFields/Layouts/Columns.php:50
-msgid "Left column"
+#: includes/Taxonomy/ProjectType.php:58
+msgid "All project types"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Columns.php:54
-msgid "Enter the text for the left column"
+#: includes/schemes.php:68
+msgid "Amber"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Columns.php:61
-#: includes/Plugins/ACF/IncludeFields/Layouts/Columns.php:63
-msgid "Right column"
+#: includes/Plugins/ACF/Init.php:41 includes/Plugins/ACF/Init.php:51
+msgid "Archive"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Columns.php:67
-msgid "Enter the text for the right column"
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:46
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:50
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:52
+msgid "Archive Posts"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:28
-msgid "Contact us"
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:72
+msgid "Association culturelle · Marseille"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:61
-msgid "Enter the title"
+#: views/pages/404.html.twig:32
+msgid "Back to home page"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:71
-msgid "Enter the text"
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:56
+msgid "Background and text colors for the section band."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:46
+msgid "Background color of the band."
+msgstr ""
+
+#. Template Name of the theme
+#: includes/Plugins/ACF/IncludeFields/BlocksFields.php:85
+#: includes/Plugins/ACF/IncludeFields/BlocksFields.php:87
+msgid "Blocks"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/BlocksFields.php:99
+msgid "Blocks Fields"
+msgstr ""
+
+#: includes/Template/PostStates.php:46
+msgid "Blocks Page"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:81
+msgid "Blue star"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:169
+msgid "Body copy. Use paragraphs for readability."
+msgstr ""
+
+#: includes/schemes.php:109
+msgid "Border"
+msgstr ""
+
+#: includes/schemes.php:111
+msgid "Border on an inverted or accent fill"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:73
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:75
+msgid "Bottom"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:77
+msgid "Bottom padding in pixels"
+msgstr ""
+
+#: views/pages/resources-archive.html.twig:102
+msgid "Browse by category"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:183
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:185
+msgid "Button"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:122
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:120
+msgid "Button color variant."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:127
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:129
+msgid "Button label"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:77
+msgid "Button linking to the category archive or news page."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:88
+msgid "Button linking to the projects archive."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "CINQ"
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:28
 msgid "CTA banner"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:37
-msgid ""
-"Full-width dark call-to-action band with centered title, text and up to 2 "
-"buttons. Ideal at the bottom of a page to drive membership, contact or "
-"external actions."
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:190
+msgid "Card description or quote text."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:42
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:44
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:42
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:44
-msgid "Decorative stars"
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:93
+msgid "Card heading."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:46
-msgid "Display star illustrations on desktop."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:70
-msgid "Main heading, displayed large and centered."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:78
-msgid "Supporting paragraph below the title."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:83
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:85
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:97
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:99
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:97
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:98
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:103
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:105
-#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:59
-#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:61
-msgid "Links"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:87
-msgid ""
-"Add up to 2 buttons. Discord style for external community links, Gold for "
-"primary site actions."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:90
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:104
-#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:65
-msgid "Add link"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:102
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:104
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:116
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:118
-msgid "Style"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:106
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:120
-msgid "Button color variant."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:108
-msgid "Discord"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:26
-msgid "Feature cards"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:35
-msgid ""
-"Grid of feature or offer cards, each with a star icon, title, short "
-"description and keyword line. Displays up to 4 cards in a responsive grid."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:51
-msgid "Section heading displayed above the card grid."
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:69
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:71
+msgid "Card style"
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:64
@@ -954,844 +318,511 @@ msgstr ""
 msgid "Cards"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:68
-msgid ""
-"Add one card per feature or offer. Recommended: 4 cards for a balanced grid."
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:77
+msgid "Cards (title + text)"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:70
-msgid "Add card"
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:76
+msgid "Cards (title only)"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:74
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:76
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:124
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:126
-msgid "Icon"
+#: includes/Taxonomy/ResourceCategory.php:57
+msgid "Categories"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:81
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:83
+msgid "Category"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:28
+msgid "Category posts"
+msgstr ""
+
+#: includes/schemes.php:32
+msgid "Charcoal"
+msgstr ""
+
+#: includes/Models/SinglePost.php:266
+msgid "Check out this post"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:55
+msgid "Choose which side the media appears on."
+msgstr ""
+
+#: views/pages/resources-archive.html.twig:162
+msgid "Clear"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:180
+msgid "Clones Fields"
+msgstr ""
+
+#. Theme Name of the theme
+#: style.css
+msgid "Collective La Cabane"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:93
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:95
+msgid "Color"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:95
+msgid "Color of the bullet dot before the label."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:93
+msgid "Color of the decorative underline below the heading."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:28
+msgid "Colored tags"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:140
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:142
+msgid "Construction notice"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:28
+msgid "Contact"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:57
+msgid "Contact Form 7 form displayed on the left."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:61
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:63
+msgid "Contact details card"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:122
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:124
+msgid "Contact email"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:42
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:43
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:48
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:50
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:42
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:43
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:48
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:50
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:35
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:37
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:43
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:68
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:69
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:74
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:76
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:39
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:41
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:53
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:54
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:59
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:61
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:119
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:120
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:125
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:127
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:53
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:54
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:59
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:61
+#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:42
+#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:44
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:133
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:134
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:139
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:141
+#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:49
+#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:51
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:51
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:52
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:58
+msgid "Content"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:126
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:123
+#: includes/schemes.php:40
+msgid "Cream"
+msgstr ""
+
+#: includes/schemes.php:48
+msgid "Cream border"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:60
+msgid "Cream light band"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:48
+msgid "Dark (ink)"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:93
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:95
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:97
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:99
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:87
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:89
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:89
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:91
+msgid "Decorative star"
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:78
 msgid "Decorative star icon at the top of the card."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:80
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:107
-msgid "Teal star"
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:58
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:60
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:42
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:44
+msgid "Decorative stars"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:81
-msgid "Blue star"
+#: includes/schemes.php:139
+msgid "Default"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:82
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:108
-msgid "Yellow star"
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:58
+msgid "Default (page background)"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:83
-msgid "Teal star alt"
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:63
+msgid "Default intro shown at the top of the page (before blocks)."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:93
-msgid "Card heading."
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:160
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:162
+msgid "Desktop"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:102
-msgid "Short description (1–2 sentences)."
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:164
+msgid "Desktop image for the block."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:108
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:110
-msgid "Meta"
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:230
+msgid "Diamond bullet color."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:112
-msgid "Keywords or topics, separated by middle dots (·)."
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:124
+#: includes/schemes.php:72
+msgid "Discord"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Form.php:28
-#: includes/Plugins/ACF/IncludeFields/Layouts/Form.php:49
-#: includes/Plugins/ACF/IncludeFields/Layouts/Form.php:51
-msgid "Form"
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:132
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:134
+msgid "Discord URL"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:28
-#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:84
-#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:86
-msgid "Gallery"
+#: includes/schemes.php:119
+msgid "Discord button"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:34
-#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:36
-msgid "Images per row"
+#: includes/schemes.php:120
+msgid "Discord button label"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:38
-msgid "Number of images per row on desktop."
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:95
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:97
+msgid "Discord card"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:49
-#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:51
-msgid "Enable marquee mode"
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:120
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:122
+msgid "Discord link"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:54
-msgid "Display images in a horizontal scrolling row instead of a fixed grid."
+#: views/pages/single-post.html.twig:161
+msgid "Discover more"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Gallery.php:79
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:74
-#: includes/Plugins/ACF/IncludeFields/Layouts/LatestPosts.php:61
-#: includes/Plugins/ACF/IncludeFields/Layouts/Marquee.php:66
-#: includes/Plugins/ACF/IncludeFields/Layouts/MediaText.php:64
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:55
-#: includes/Plugins/ACF/IncludeFields/Layouts/PageIntroduction.php:63
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:53
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:53
-msgid "Enter the title of the block"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:28
-msgid "Grid"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:34
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:36
-#: includes/Plugins/ACF/IncludeFields/Layouts/Marquee.php:34
-#: includes/Plugins/ACF/IncludeFields/Layouts/Marquee.php:36
-msgid "Color Scheme"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:39
-#: includes/Plugins/ACF/IncludeFields/Layouts/Marquee.php:39
-msgid "Light"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:40
-#: includes/Plugins/ACF/IncludeFields/Layouts/Marquee.php:40
-msgid "Dark"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:65
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:67
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:104
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:106
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:121
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:122
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:127
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:129
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:112
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:114
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:58
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:60
-#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:66
-#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:68
-msgid "Items"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:70
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:132
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:117
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:63
-msgid "Add Item"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:78
-msgid "If a video is selected, the image will be ignored or used as a poster."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:103
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:105
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:49
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:51
-msgid "Object Fit"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:108
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:54
-msgid "Cover"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:109
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:55
-msgid "Contain"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:113
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:58
-msgid ""
-"Cover fills the area (may crop). Contain fits inside (may show empty space)."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:122
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:140
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:73
-msgid "Enter the title of the item"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:133
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:151
-msgid "Enter the text of the item"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:143
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:92
-msgid "Enter the URL of the link"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:151
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:153
-msgid "Logo"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:165
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:167
-msgid "Background Color"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:170
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:189
-msgid "Blue"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:171
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:206
-msgid "Green"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:172
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:190
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:207
-msgid "White"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:173
-msgid "Red"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:184
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:186
-msgid "Text Color"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:201
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:203
-msgid "Fill Color"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:218
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:220
-msgid "Column Span"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:223
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:54
-msgid "Full"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:224
-msgid "Two Thirds"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:225
-msgid "Half"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:226
-msgid "One Third"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:236
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:238
-msgid "Row Span"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:241
-msgid "Double"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Grid.php:242
-msgid "Single"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:37
-msgid ""
-"Two-column hero: text and call-to-action buttons on one side, image on the "
-"other. Use vertical padding in Settings to place the block anywhere on the "
-"page (e.g. centered vertically)."
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:101
+msgid "Display a star illustration near the media column."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:46
 msgid "Display animated star illustrations in the background."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:71
-msgid "Small label above the main title."
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:254
+msgid "Display as a dashed quote card without a title."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:72
-msgid "Association culturelle · Marseille"
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:62
+msgid "Display star illustrations on desktop."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:80
-msgid ""
-"Main heading (H1). Expand the toolbar (second row) to apply a theme text "
-"color."
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:46
+msgid "Displayed before the title (e.g. 01). Replaces the overline when set."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:91
-msgid "Lead paragraph displayed below the title."
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:46
+msgid "Displayed before the title (e.g. 01, 02)."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:101
-msgid ""
-"Add up to 2 call-to-action buttons. Choose Teal or Cream style for each."
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:48
+msgid "Displayed before the title (e.g. 04)."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:123
-msgid "Cream"
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:46
+msgid "Displayed before the title (e.g. 05)."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:28
-msgid "Key Figures"
+#: includes/Plugins/ACF/IncludeFields/DocumentFields.php:43
+#: includes/Post/Document.php:43
+msgid "Document"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:55
-msgid "Column"
+#. Template Name of the theme
+#: includes/Post/Document.php:42 includes/Post/Document.php:53
+msgid "Documents"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:66
-#: includes/Plugins/ACF/IncludeFields/Layouts/LatestPosts.php:52
-msgid "Enter the overline of the block"
+#: includes/Template/PostStates.php:50
+msgid "Documents Page"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:84
-#: includes/Plugins/ACF/IncludeFields/Layouts/PageIntroduction.php:73
-msgid "Enter the text of the block"
+#: includes/Plugins/ACF/IncludeFields/DocumentsPageFields.php:42
+msgid "Documents page"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:98
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:99
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:120
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:122
-msgid "Figures"
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:53
+msgid "Don't forget to add extra padding on blocks that precede or follow by a rounded block."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:116
-msgid "Enter the label of the figures"
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:91
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:93
+msgid "Dot color"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:125
-msgid "Add Figure"
+#: views/components/tease-resource.html.twig:57
+msgid "Download ↓"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:127
-msgid "Add up to 4 figures."
+#: includes/Post/Document.php:46
+msgid "Edit Document"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:135
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:153
-msgid "Enter the overline of the figure"
+#: includes/Post/Project.php:47
+msgid "Edit Project"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:157
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:159
-msgid "Value"
+#: includes/Post/Resource.php:46
+msgid "Edit Resource"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:161
-msgid "Enter the value of the figure"
+#: includes/Taxonomy/ResourceCategory.php:53
+msgid "Edit category"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:168
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:170
-msgid "Unit"
+#: includes/Taxonomy/ProjectType.php:59
+msgid "Edit project type"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:172
-msgid "Enter the unit of the figure"
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:77
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:79
+msgid "Email"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:173
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:213
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:228
-msgid "%"
+#: views/pages/archive-post.html.twig:196
+msgid "Email address"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:180
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:182
-msgid "Description"
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:127
+msgid "Email address displayed in the footer."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:186
-msgid "Enter the description of the figure"
+#: includes/Plugins/ACF/IncludeFields/DocumentFields.php:51
+#: includes/Plugins/ACF/IncludeFields/ResourceFields.php:51
+msgid "Emoji displayed before the title."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/KeyFigures.php:196
-msgid "Enter the text of the figure"
+#: includes/socials.php:15
+msgid "Enter the Facebook URL here."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/LatestPosts.php:28
-msgid "Latest Posts"
+#: includes/socials.php:25
+msgid "Enter the Instagram URL here."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/LatestPosts.php:53
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:142
-msgid "Small label above the title."
+#: includes/socials.php:33
+msgid "Enter the LinkedIn URL here."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/LatestPosts.php:62
-msgid "Section heading displayed above the posts list."
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:131
+msgid "Enter the LinkedIn URL of the member"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/LatestPosts.php:73
-msgid "Leave empty to show latest posts from all categories."
+#: includes/socials.php:43
+msgid "Enter the Vimeo URL here."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/Marquee.php:28
-msgid "Marquee"
+#: includes/socials.php:50
+msgid "Enter the X URL here."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/MediaText.php:28
-msgid "Media Text"
+#: includes/socials.php:59
+msgid "Enter the YouTube URL here."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/MediaText.php:34
-#: includes/Plugins/ACF/IncludeFields/Layouts/MediaText.php:36
-msgid "Reveal on Scroll"
+#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:99
+msgid "Enter the headline of the page. Will be used as the page headline in the tease page block for instance. If empty, the page title will be used."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/MediaText.php:39
-msgid "Animate when the block scrolls into view."
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:101
+msgid "Enter the name of the member"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:28
-msgid "Multi Column"
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:110
+msgid "Enter the position of the member"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:81
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:83
-msgid "Texts"
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:77
+msgid "Enter the subtitle of the post"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:89
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:91
-msgid "First text"
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:128
+msgid "Enter the text of the learn more"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:95
-msgid "Enter the first text of the block"
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:119
+msgid "Enter the title of the learn more"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:102
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:104
-msgid "Second text"
+#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:90
+msgid "Enter the title of the page. Will be used as the page title."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:108
-msgid "Enter the second text of the block"
+#: includes/schemes.php:114
+msgid "Error border"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:119
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:121
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:126
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:128
-msgid "First Row"
+#: includes/schemes.php:101
+msgid "Error text"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:138
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:263
-msgid "Add Column"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:150
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:152
-msgid "Pins"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:155
-msgid "Add Pin"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:163
-msgid "Enter the title of the pin"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:174
-msgid "Enter the text of the pin"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:179
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:181
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:296
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:298
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:77
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:79
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:57
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:59
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:85
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:87
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:73
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:75
-msgid "Subtitle"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:183
-msgid "Enter the subtitle of the pin"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:188
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:190
-msgid "Images"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:192
-msgid "Select or upload images."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:197
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:199
-msgid "Coordinates"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:243
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:245
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:250
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:252
-msgid "Second Row"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:280
-msgid "Enter the title of the column"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:300
-msgid "Enter the subtitle of the column"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/MultiColumn.php:311
-msgid "Enter the text of the column"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/PageIntroduction.php:28
-msgid "Page Introduction"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/PageIntroduction.php:50
-#: includes/Plugins/ACF/IncludeFields/Layouts/PageIntroduction.php:52
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:49
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:51
-msgid "Breadcrumb"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/PageIntroduction.php:55
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:54
-msgid "Show the breadcrumb of the page."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:28
-msgid "Presentation"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:62
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:81
-msgid "Enter the title of the content"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:63
-msgid "Will use the page title if not set."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:81
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:89
-msgid "Enter the subtitle of the content"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:91
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:100
-msgid "Enter the text of the content"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Presentation.php:108
-msgid "Add Link"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:28
-msgid "Process"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:61
-msgid "Enter the subtitle of the block"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:71
-msgid "Optional explanatory text (e.g. right column)."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:77
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:78
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:83
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:85
-msgid "Steps"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:88
-msgid "Add Step"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:108
-msgid "Enter the title of the step"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:119
-msgid "Enter the description of the step"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:124
-#: includes/Plugins/ACF/IncludeFields/Layouts/Process.php:126
-msgid "Logos"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:28
-msgid "Push"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:34
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:36
-msgid "Image position"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:38
-msgid "Choose which side the image appears on."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:40
-msgid "Image on the left"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:41
-msgid "Image on the right"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:118
-msgid "Add points (icon, title, description)."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:130
-msgid "Select or upload an icon."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:139
-msgid "Item title"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Push.php:150
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:84
-msgid "Enter the description"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:28
-msgid "Quick links"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:37
-msgid ""
-"Horizontal row of pill-shaped links for quick in-page or site navigation. "
-"Place after a hero or intro section."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:54
-msgid "Short prefix shown before the links."
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:82
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:84
+msgid "Event date"
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:55
 msgid "Explore:"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:63
-msgid "Add internal pages or external URLs. Each link appears as a pill."
+#: includes/Plugins/ACF/IncludeFields/ResourceFields.php:67
+#: includes/Plugins/ACF/IncludeFields/ResourceFields.php:69
+msgid "External URL"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:28
-msgid "Split section"
+#: includes/socials.php:13
+msgid "Facebook"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:37
-msgid ""
-"Two columns: rich text on one side, image or video on the other. Use a text "
-"link or a button (not both required). Optionally add a tag grid or a notice "
-"below the text."
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:83
+msgid "Falls back to the WordPress page title when empty."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:42
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:44
-msgid "Media position"
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:26
+msgid "Feature cards"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:46
-msgid "Choose which side the media appears on."
+#: views/components/tease-post-featured.html.twig:42
+msgid "Featured"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:58
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:60
-msgid "Accent color"
+#: views/components/tease-post-featured.html.twig:31
+msgid "Featured visual"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:62
-msgid "Color of the overline and decorative elements."
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:113
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:115
+#: includes/Plugins/ACF/IncludeFields/DocumentFields.php:56
+#: includes/Plugins/ACF/IncludeFields/DocumentFields.php:58
+#: includes/Plugins/ACF/IncludeFields/ResourceFields.php:56
+#: includes/Plugins/ACF/IncludeFields/ResourceFields.php:58
+msgid "File"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:75
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:77
-#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:39
-#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:41
-msgid "Accent underline"
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:100
+msgid "Filter automatic selection by project type. Ignored when projects are picked manually."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:79
-msgid "Show a decorative underline on the overline."
+#: views/pages/resources-archive.html.twig:146
+msgid "Filtered by:"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:88
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:90
-msgid "Decorative star"
+#: includes/schemes.php:122
+msgid "Focus ring"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:92
-msgid "Display a star illustration near the media column."
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:94
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:96
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:101
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:103
+msgid "Footer"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:101
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:103
-msgid "Star image"
+#: includes/WPSettings.php:51
+msgid "Footer Documents"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:105
-msgid "Pick the star color variant."
+#: includes/WPSettings.php:50
+msgid "Footer Menu"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:150
-msgid "Section heading. Line breaks are preserved."
+#: views/footer.html.twig:152
+msgid "Footer founding documents navigation"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:160
-msgid "Body copy. Use paragraphs for readability."
+#: views/footer.html.twig:77
+msgid "Footer navigation"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:166
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:168
-msgid "Text link"
+#: views/footer.html.twig:164
+msgid "Footer site navigation"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:170
-msgid "Underlined text link with arrow. Use for a secondary action."
+#: includes/Plugins/ACF/IncludeFields/DocumentsPageFields.php:46
+#: includes/Plugins/ACF/IncludeFields/DocumentsPageFields.php:48
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:100
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:102
+msgid "Footnote"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:174
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:176
-msgid "Button"
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:49
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:51
+msgid "Form"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:178
-msgid ""
-"Primary call-to-action button. Prefer this over the text link for the main "
-"action."
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:135
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:137
+msgid "Form action URL"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:182
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:184
-msgid "Notice"
+#: views/footer.html.twig:150
+msgid "Founding documents"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:186
-msgid "Small italic note below the actions (e.g. work in progress)."
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:270
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:272
+msgid "Full width"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:190
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:192
-msgid "Grid items"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:194
-msgid ""
-"Optional grid of tag labels below the text (e.g. resource categories). Leave "
-"empty to hide."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:196
-#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:72
-msgid "Add item"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Styleguide.php:26
-msgid "Styleguide"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Support.php:28
-msgid "Support"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:26
-msgid "Tag grid"
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:37
+msgid "Full-width call-to-action band with centered title, text and up to 2 buttons. Use the dark theme for membership actions or the sky theme for contact prompts."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:35
-msgid ""
-"Full-width colored band with a title and a grid of short labels (audiences, "
-"topics, keywords). Reusable on any page."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:43
-msgid "Show a decorative underline on the title."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:61
-msgid "Section heading displayed above the tag grid."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:62
-msgid "Who we work with"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:70
-msgid "One short label per row. Keep labels concise (1–4 words)."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:28
-msgid "Team"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:48
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:50
-msgid "Members"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:56
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:58
-msgid "Name"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:60
-msgid "Enter the name of the member"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:65
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:67
-msgid "Position"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:69
-msgid "Enter the position of the member"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:86
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:88
-#: includes/socials.php:31
-msgid "LinkedIn"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:90
-msgid "Enter the LinkedIn URL of the member"
+msgid "Full-width colored band with a title and a grid of short labels (audiences, topics, keywords). Reusable on any page."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:70
@@ -1809,12 +840,35 @@ msgstr ""
 msgid "General settings for the page."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:89
-msgid "Page title"
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:73
+msgid "Get in touch"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:90
-msgid "Enter the title of the page. Will be used as the page title."
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:99
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:125
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:97
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:234
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:75
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:101
+#: includes/Plugins/ACF/Wysiwyg/ThemeColors.php:39 includes/schemes.php:64
+msgid "Gold"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:199
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:201
+msgid "Grid items"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:35
+msgid "Grid of feature or offer cards, each with a star icon, title, short description and keyword line. Displays up to 4 cards in a responsive grid."
+msgstr ""
+
+#: includes/WPSettings.php:49
+msgid "Header CTA"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:85
+msgid "Heading displayed above the partners grid."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:94
@@ -1822,48 +876,164 @@ msgstr ""
 msgid "Headline"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:98
-msgid "Page headline"
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:58
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:60
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:28
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:54
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:56
+msgid "Hero"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:99
-msgid ""
-"Enter the headline of the page. Will be used as the page headline in the "
-"tease page block for instance. If empty, the page title will be used."
+#: includes/schemes.php:108
+msgid "Highlight background"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:110
-msgid "Page Parent Or Child Fields"
+#: includes/schemes.php:113
+msgid "Highlight border"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:77
-msgid "Enter the subtitle of the post"
+#: includes/schemes.php:100
+msgid "Highlight text"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:78
-msgid "Short post subtitle."
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:37
+msgid "Highlights up to 3 posts from a category (e.g. Events). Pick posts manually or leave empty to show the next upcoming ones by event date."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:78
-msgid "Optional."
+#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:37
+msgid "Horizontal row of pill-shaped links for quick in-page or site navigation. Place after a hero or intro section."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:82
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:84
-msgid "Event date"
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:73
+msgid "How items are displayed below the intro."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:86
-msgid "Used for the date badge and sorting in category listings (e.g. Events)."
+#: includes/Models/SinglePost.php:266
+msgid "I wanted you to see this post"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:93
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:95
-msgid "Color"
+#: includes/Plugins/ACF/IncludeFields/DocumentFields.php:47
+#: includes/Plugins/ACF/IncludeFields/DocumentFields.php:49
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:74
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:76
+#: includes/Plugins/ACF/IncludeFields/ResourceFields.php:47
+#: includes/Plugins/ACF/IncludeFields/ResourceFields.php:49
+msgid "Icon"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:97
-msgid "Accent color for the date badge in listing cards."
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:141
+msgid "If only one image is provided, it will be used for both desktop and mobile whatever the screen size. If both desktop and mobile images are provided, the desktop image will be used for screens larger than 1024px and the mobile image for screens smaller than 1024px."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:137
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:139
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:115
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:117
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:82
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:84
+msgid "Image"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:42
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:44
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:44
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:46
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:42
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:44
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:42
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:44
+msgid "Index number"
+msgstr ""
+
+#: includes/schemes.php:28
+msgid "Ink"
+msgstr ""
+
+#: includes/socials.php:23
+msgid "Instagram"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:84
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:86
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:64
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:66
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:64
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:66
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:55
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:57
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:87
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:89
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:141
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:143
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:75
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:77
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:72
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:74
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:80
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:82
+msgid "Intro"
+msgstr ""
+
+#: includes/schemes.php:105
+msgid "Inverted background"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:167
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:169
+#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:66
+#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:68
+msgid "Items"
+msgstr ""
+
+#: views/blocks/contact.html.twig:82
+#: views/pages/resources-archive.html.twig:235
+msgid "Join Discord"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:116
+msgid "Join the conversation on our Discord server."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:112
+msgid "Keywords or topics, separated by middle dots (·)."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:83
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:85
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:177
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:179
+#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:50
+#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:52
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:209
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:211
+#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:76
+#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:78
+msgid "Label"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:82
+#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:84
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:40
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:42
+msgid "Layout"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:44
+msgid "Layout settings for the block."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:145
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:79
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:76
+msgid "Lead paragraph below the heading."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:84
+msgid "Lead paragraph below the title."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:91
+msgid "Lead paragraph displayed below the title."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/PostFields.php:107
@@ -1871,72 +1041,734 @@ msgstr ""
 msgid "Learn more"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:119
-msgid "Enter the title of the learn more"
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:58
+msgid "Left"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:120
-msgid "The title of the learn more."
+#: views/footer.html.twig:184
+msgid "Legal navigation"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:128
-msgid "Enter the text of the learn more"
+#: includes/WPSettings.php:52
+msgid "Legals Menu"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:129
-msgid "The text of the learn more."
+#: includes/schemes.php:44
+msgid "Light cream"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:117
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:119
+msgid "Limit"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:73
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:75
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:110
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:112
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:108
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:110
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:84
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:86
+#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:69
+#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:71
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:158
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:160
+msgid "Link"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ResourceFields.php:71
+msgid "Link to an external resource. Used instead of the file when set."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:136
+msgid "Link to the Discord server."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:127
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:129
+#: includes/socials.php:31
+msgid "LinkedIn"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:99
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:101
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:97
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:99
+#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:59
+#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:61
+msgid "Links"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:150
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:152
+msgid "List heading"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:37
+msgid "List of values, principles or keywords, each with a colored dot. Suitable for values, skills, themes or any labeled list."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:85
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:87
+msgid "Location"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:148
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:150
+msgid "Logo"
+msgstr ""
+
+#: includes/WPSettings.php:48
+msgid "Main Menu"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:80
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:83
+msgid "Main heading (H1). Expand the toolbar (second row) to apply a theme text color."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:80
+msgid "Main heading for the posts archive. HTML allowed for accent spans."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:76
+msgid "Main heading for the resources archive."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:86
+msgid "Main heading, displayed large and centered."
+msgstr ""
+
+#: views/header.html.twig:104 views/header.html.twig:49
+msgid "Main navigation"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:89
+msgid "Marseille & its territory"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:121
+msgid "Maximum number of projects when using automatic selection."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:39
+#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:40
+#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:46
+#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:48
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:92
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:94
+msgid "Media"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:51
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:53
+msgid "Media position"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:89
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:91
+msgid "Members"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:108
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:110
+msgid "Meta"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:149
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:151
+msgid "Mobile"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:153
+msgid "Mobile image for the block."
+msgstr ""
+
+#: includes/schemes.php:36
+msgid "Muted"
+msgstr ""
+
+#: includes/schemes.php:97
+msgid "Muted text"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:97
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:99
+msgid "Name"
+msgstr ""
+
+#: includes/Post/Document.php:47
+msgid "New Document"
+msgstr ""
+
+#: includes/Post/Project.php:48
+msgid "New Project"
+msgstr ""
+
+#: includes/Post/Resource.php:47
+msgid "New Resource"
+msgstr ""
+
+#: includes/Taxonomy/ResourceCategory.php:56
+msgid "New category name"
+msgstr ""
+
+#: includes/Taxonomy/ProjectType.php:62
+msgid "New project type name"
+msgstr ""
+
+#: views/pages/archive-post.html.twig:42
+msgid "News"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:104
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:106
+msgid "Newsletter band"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:139
+msgid "Newsletter provider endpoint. Leave empty to hide the form."
+msgstr ""
+
+#: includes/Vite.php:103
+msgid "No Vite Manifest exists. Should hot server be running?"
+msgstr ""
+
+#: includes/Post/Document.php:51
+msgid "No documents found in Trash."
+msgstr ""
+
+#: includes/Post/Document.php:50
+msgid "No documents found."
+msgstr ""
+
+#: views/pages/archive-post.html.twig:155
+msgid "No posts found."
+msgstr ""
+
+#: includes/Post/Project.php:52
+msgid "No projects found in Trash."
+msgstr ""
+
+#: includes/Post/Project.php:51
+msgid "No projects found."
+msgstr ""
+
+#: includes/Post/Resource.php:51
+msgid "No resources found in Trash."
+msgstr ""
+
+#: includes/Post/Resource.php:50
+msgid "No resources found."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:191
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:193
+msgid "Notice"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:37
+msgid "Numbered content section: gold index, heading, optional accent line, intro and a tag list or card grid. Use the theme and card style options for Accompagnement-style sections (topics, formations, services)."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:28
+msgid "Numbered section"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:39
+msgid "Numbered section with a grid of project cards from the Projects post type. Pick projects manually or leave empty to show the latest ones."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:37
+msgid "Numbered section with team members and an optional partners logo grid."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:70
+msgid "One short label per row. Keep labels concise (1–4 words)."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:77
+msgid "One tag per row. Pick a dot color to vary the visual rhythm."
+msgstr ""
+
+#: views/components/tease-resource.html.twig:55
+msgid "Open link ↗"
+msgstr ""
+
+#: views/header.html.twig:88
+msgid "Open menu"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:70
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:88
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:139
+#: includes/Plugins/ACF/IncludeFields/DocumentFields.php:51
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:68
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:77
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:68
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:94
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:103
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:59
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:112
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:71
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:91
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:101
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:46
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:145
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:154
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:190
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:48
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:79
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:88
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:100
+#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:54
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:46
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:151
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:169
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:179
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:187
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:195
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:46
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:76
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:85
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:142
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:86
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:97
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:66
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:84
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:136
+#: includes/Plugins/ACF/IncludeFields/ResourceFields.php:51
+#: includes/Plugins/ACF/IncludeFields/ResourceFields.php:60
+#: includes/Plugins/ACF/IncludeFields/ResourceFields.php:71
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:88
+msgid "Optional"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:203
+msgid "Optional grid of tag labels below the text (e.g. resource categories). Leave empty to hide."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:162
+msgid "Optional link to the partner website."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:104
+msgid "Optional note displayed below the category grid."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/DocumentsPageFields.php:50
+msgid "Optional note displayed below the documents list."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:72
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:83
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:78
+msgid "Optional."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:124
+msgid "Optional. Button is hidden when the URL is empty."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:81
+msgid "Optional. Falls back to the theme footer email when empty."
+msgstr ""
+
+#: 404.php:17
+msgid "Oups"
+msgstr ""
+
+#: views/pages/single-post.html.twig:160
+msgid "Our latest news"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:79
+msgid "Outline cards on dark band"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:66
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:68
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:67
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:69
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:147
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:149
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:67
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:69
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:62
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:64
+msgid "Overline"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/DocumentFields.php:60
+#: includes/Plugins/ACF/IncludeFields/ResourceFields.php:60
+msgid "PDF or document file to download."
+msgstr ""
+
+#: views/components/tease-document.html.twig:40
+msgid "PDF · Download ↓"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:53
+msgid "Padding settings for the block on desktop. On mobile paddings are multiplied by 0.75."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:49
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:51
+msgid "Paddings"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:103
+msgid "Page Fields"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:110
+msgid "Page Parent Or Child Fields"
+msgstr ""
+
+#: includes/schemes.php:102
+msgid "Page background"
+msgstr ""
+
+#: 404.php:18
+msgid "Page does not exist"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:51
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:53
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:58
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:60
+msgid "Page header"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:98
+msgid "Page headline"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:89
+msgid "Page title"
+msgstr ""
+
+#: views/blocks/team.html.twig:128
+msgid "Partner logo"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:142
+msgid "Partner logos displayed in a grid below the team."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:138
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:140
+msgid "Partners"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:81
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:83
+msgid "Partners heading"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:114
+msgid "Pick the star color variant."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:108
+msgid "Pick up to 12 projects. Leave empty to display the latest projects automatically."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:97
+msgid "Pick up to 3 posts. Leave empty to display the next 3 upcoming posts from the category automatically."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:78
+msgid "Plain cards (white, rounded)"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:106
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:108
+msgid "Position"
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/PostFields.php:142
 msgid "Post Fields"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:52
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:54
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:59
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:61
-#: includes/Plugins/ACF/Init.php:51
-msgid "Theme"
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:124
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:126
+msgid "Poster"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:67
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:69
-msgid "404"
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:128
+msgid "Poster image for the video."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:93
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:95
+msgid "Posts"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:89
+msgid "Posts are pulled from this category."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:107
+msgid "Prefer a direct chat?"
+msgstr ""
+
+#: includes/schemes.php:115
+msgid "Primary button"
+msgstr ""
+
+#: includes/schemes.php:116
+msgid "Primary button label"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:187
+msgid "Primary call-to-action button. Prefer this over the text link for the main action."
+msgstr ""
+
+#: includes/Post/Project.php:44
+msgid "Project"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:30
+msgid "Project cards"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:92
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:94
+#: includes/Taxonomy/ProjectType.php:56
+msgid "Project type"
+msgstr ""
+
+#: includes/Taxonomy/ProjectType.php:55 includes/Taxonomy/ProjectType.php:63
+msgid "Project types"
+msgstr ""
+
+#: views/components/tease-project.html.twig:26
+msgid "Project visual"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:104
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:106
+#: includes/Post/Project.php:43 includes/Post/Project.php:54
+msgid "Projects"
+msgstr ""
+
+#: includes/Taxonomy/ProjectType.php:84
+msgid "Projet accompagné"
+msgstr ""
+
+#: includes/Taxonomy/ProjectType.php:85
+msgid "Projet porté"
+msgstr ""
+
+#: views/pages/single-post.html.twig:37
+msgid "Published on: %s"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:28
+msgid "Quick links"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:250
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:252
+msgid "Quote card"
+msgstr ""
+
+#: includes/schemes.php:76
+msgid "Red"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ResourceFields.php:43
+#: includes/Post/Resource.php:43
+msgid "Resource"
+msgstr ""
+
+#: includes/Taxonomy/ResourceCategory.php:49
+msgid "Resource categories"
+msgstr ""
+
+#: includes/Taxonomy/ResourceCategory.php:50
+msgid "Resource category"
+msgstr ""
+
+#: includes/Post/Resource.php:42 includes/Post/Resource.php:53
+msgid "Resources"
+msgstr ""
+
+#: views/pages/resources-archive.html.twig:59
+msgid "Resources & sharing"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:42
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:46
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:48
+msgid "Resources archive"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:57
+msgid "Right"
+msgstr ""
+
+#: includes/Admin/Menu.php:62
+msgid "Save Changes"
+msgstr ""
+
+#: views/pages/resources-archive.html.twig:95
+msgid "Search"
+msgstr ""
+
+#: includes/Post/Document.php:49
+msgid "Search Documents"
+msgstr ""
+
+#: includes/Post/Project.php:50
+msgid "Search Projects"
+msgstr ""
+
+#: includes/Post/Resource.php:49
+msgid "Search Resources"
+msgstr ""
+
+#: includes/Taxonomy/ResourceCategory.php:51
+msgid "Search categories"
+msgstr ""
+
+#: views/pages/resources-archive.html.twig:87
+msgid "Search for a resource…"
+msgstr ""
+
+#: includes/Taxonomy/ProjectType.php:57
+msgid "Search project types"
+msgstr ""
+
+#: views/pages/resources-archive.html.twig:79
+msgid "Search resources"
+msgstr ""
+
+#: views/pages/resources-archive.html.twig:153
+msgid "Search:"
+msgstr ""
+
+#: includes/schemes.php:107
+msgid "Secondary accent background"
+msgstr ""
+
+#: includes/schemes.php:117
+msgid "Secondary button"
+msgstr ""
+
+#: includes/schemes.php:118
+msgid "Secondary button label"
+msgstr ""
+
+#: includes/schemes.php:96
+msgid "Secondary text"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:137
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:71
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:68
+msgid "Section heading (H2)."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:60
+msgid "Section heading (e.g. \"Upcoming\")."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:51
+msgid "Section heading displayed above the card grid."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:61
+msgid "Section heading displayed above the tag grid."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:60
+msgid "Section heading."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:159
+msgid "Section heading. Line breaks are preserved."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:71
+msgid "Section label above the title"
+msgstr ""
+
+#: views/pages/archive-post.html.twig:150
+#: views/pages/documents-page.html.twig:66
+#: views/pages/resources-archive.html.twig:201
+msgid "See more"
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/ThemeFields.php:88
 msgid "Select or upload an image for the 404 page."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:94
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:96
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:101
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:103
-msgid "Footer"
+#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:75
+#: includes/Plugins/ACF/IncludeFields/AcfFieldHelpers.php:76
+msgid "Settings"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:109
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:111
-msgid "Tagline"
+#: includes/schemes.php:123
+msgid "Shadow"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:115
-msgid ""
-"A cultural, cooperative and experimental resource space, rooted in Marseille "
-"and its territory."
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:109
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:111
+msgid "Share a resource band"
+msgstr ""
+
+#: includes/socials.php:17
+msgid "Share on Facebook"
+msgstr ""
+
+#: includes/socials.php:35
+msgid "Share on LinkedIn"
+msgstr ""
+
+#: includes/socials.php:53
+msgid "Share on X"
+msgstr ""
+
+#: views/pages/single-post.html.twig:117 views/pages/single-post.html.twig:120
+msgid "Share this post"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:102
+msgid "Short description (1–2 sentences)."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/ThemeFields.php:118
 msgid "Short description displayed in the footer."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:122
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:124
-msgid "Contact email"
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:154
+msgid "Short label above a tag list."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:127
-msgid "Email address displayed in the footer."
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:88
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:68
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:68
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:59
+msgid "Short paragraph below the title."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:78
+msgid "Short post subtitle."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/QuickLinks.php:54
+msgid "Short prefix shown before the links."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:88
+msgid "Show a decorative underline on the overline."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:43
+msgid "Show a decorative underline on the title."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/ThemeFields.php:131
@@ -1944,29 +1776,308 @@ msgstr ""
 msgid "Show construction notice"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:140
-#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:142
-msgid "Construction notice"
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:93
+msgid "Show the floating star in the page header."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:110
+msgid "Show the organic underline below the heading."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/ThemeFields.php:144
 msgid "Site under construction"
 msgstr ""
 
+#: views/components/skip-links.html.twig:10
+msgid "Skip to content"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:98
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:96
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:233
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:74
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:100
+#: includes/Plugins/ACF/Wysiwyg/ThemeColors.php:27 includes/schemes.php:60
+msgid "Sky"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:49
+msgid "Sky blue"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:195
+msgid "Small italic note below the actions (e.g. work in progress)."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:70
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:66
+msgid "Small label above the archive title."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:71
+msgid "Small label above the main title."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:72
+msgid "Small label above the page title."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:151
+msgid "Small label above the title."
+msgstr ""
+
+#: includes/Admin/Menu.php:42 includes/Admin/Menu.php:43
+#: includes/Admin/Menu.php:57
+msgid "Socials"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:274
+msgid "Span both columns in the grid."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:28
+msgid "Split section"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:110
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:112
+msgid "Star image"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:118
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:120
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:116
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:118
+msgid "Style"
+msgstr ""
+
+#: views/pages/archive-post.html.twig:210
+msgid "Subscribe"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:131
+msgid "Subscribe button label."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:73
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:75
+msgid "Subtitle"
+msgstr ""
+
+#: includes/schemes.php:110
+msgid "Subtle border"
+msgstr ""
+
+#: views/pages/resources-archive.html.twig:251
+msgid "Suggest a resource"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:117
+msgid "Supported formats: mp4, mpeg, avi, ogv, webm, and 3gp."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:94
+msgid "Supporting paragraph below the title."
+msgstr ""
+
+#: includes/schemes.php:103
+msgid "Surface background"
+msgstr ""
+
+#: views/pages/single-post.html.twig:65 views/pages/single-post.html.twig:71
+msgid "Table of contents"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:26
+msgid "Tag grid"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:181
+msgid "Tag label or card title."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:109
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:111
+msgid "Tagline"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:73
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:75
+msgid "Tags"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:75
+msgid "Tags (pill list)"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:171
+msgid "Tags or cards displayed in the section."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:97
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:122
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:95
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:232
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:73
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:99
+#: includes/Plugins/ACF/Wysiwyg/ThemeColors.php:33 includes/schemes.php:56
+msgid "Teal"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:59
+msgid "Teal band"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:80
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:116
+msgid "Teal star"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:83
+msgid "Teal star alt"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:28
+msgid "Team"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:119
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:121
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:111
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:113
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:90
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:92
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:98
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:100
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:186
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:188
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:165
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:167
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:124
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:126
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:124
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:126
+#: includes/schemes.php:95
+msgid "Text"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:71
+msgid "Text and underline colors as Tailwind classes (e.g. text-sky bg-sky)."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:175
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:177
+msgid "Text link"
+msgstr ""
+
+#: includes/schemes.php:98
+msgid "Text on an inverted or accent fill"
+msgstr ""
+
+#: views/footer.html.twig:162
+msgid "The site"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:129
+msgid "The text of the learn more."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:120
+msgid "The title of the learn more."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:96
+msgid "The video will take precedence over the image if both are filled."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:42
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:44
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:52
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:54
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:52
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:54
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:59
+#: includes/Plugins/ACF/IncludeFields/ThemeFields.php:61
+#: includes/Plugins/ACF/Init.php:61
+msgid "Theme"
+msgstr ""
+
 #: includes/Plugins/ACF/IncludeFields/ThemeFields.php:165
 msgid "Theme Fields"
 msgstr ""
 
-#: includes/Plugins/ACF/Init.php:41
-msgid "Archive"
+#: includes/Admin/Notices.php:50
+msgid "This theme requires the Advanced Custom Fields plugin. Install and activate it to edit theme options and page blocks."
 msgstr ""
 
-#: includes/Template/PostStates.php:46
-msgid "Blocks Page"
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:74
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:76
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:112
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:114
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:56
+#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:58
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:56
+#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:58
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:69
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:71
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:103
+#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:105
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:82
+#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:84
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:47
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:49
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:89
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:91
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:76
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:78
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:133
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:135
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:67
+#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:69
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:155
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:157
+#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:57
+#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:59
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:64
+#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:66
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:76
+#: includes/Plugins/ACF/IncludeFields/PageFields.php:78
+#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:85
+#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:87
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:115
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:117
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:70
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:72
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:117
+#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:119
+msgid "Title"
 msgstr ""
 
-#: includes/Vite.php:103
-msgid "No Vite Manifest exists. Should hot server be running?"
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:58
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:60
+msgid "Top"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:62
+msgid "Top padding in pixels"
+msgstr ""
+
+#. translators: 1: WP_DEBUG constant. 2: define() snippet for wp-config.php. 3: Twig cache path.
+#: includes/Admin/Notices.php:69
+#, php-format
+msgid "Twig templates are cached because %1$s is false (WordPress default on a fresh install). Set %2$s in wp-config.php while developing, or delete %3$s after editing a Twig file."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:37
+msgid "Two columns: rich text on one side, image or video on the other. Use a text link or a button (not both required). Optionally add a tag grid or a notice below the text."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:37
+msgid "Two-column hero: text and call-to-action buttons on one side, image on the other. Use vertical padding in Settings to place the block anywhere on the page (e.g. centered vertically)."
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:179
+msgid "Underlined text link with arrow. Use for a secondary action."
 msgstr ""
 
 #. translators: %s: asset path
@@ -1975,236 +2086,104 @@ msgstr ""
 msgid "Unknown Vite build asset: %s"
 msgstr ""
 
-#: includes/WPSettings.php:48
-msgid "Main Menu"
+#: includes/Taxonomy/ResourceCategory.php:54
+msgid "Update category"
 msgstr ""
 
-#: includes/WPSettings.php:49
-msgid "Header CTA"
+#: includes/Taxonomy/ProjectType.php:60
+msgid "Update project type"
 msgstr ""
 
-#: includes/WPSettings.php:50
-msgid "Footer Menu"
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:86
+msgid "Used for the date badge and sorting in category listings (e.g. Events)."
 msgstr ""
 
-#: includes/WPSettings.php:51
-msgid "Footer Documents"
+#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:80
+msgid "Value cards (diamond bullet)"
 msgstr ""
 
-#: includes/WPSettings.php:52
-msgid "Legals Menu"
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:101
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:103
+msgid "Video"
 msgstr ""
 
-#: includes/socials.php:13
-msgid "Facebook"
+#: includes/Post/Document.php:48
+msgid "View Document"
 msgstr ""
 
-#: includes/socials.php:15
-msgid "Enter the Facebook URL here."
+#: includes/Post/Project.php:49
+msgid "View Project"
 msgstr ""
 
-#: includes/socials.php:17
-msgid "Share on Facebook"
-msgstr ""
-
-#: includes/socials.php:23
-msgid "Instagram"
-msgstr ""
-
-#: includes/socials.php:25
-msgid "Enter the Instagram URL here."
-msgstr ""
-
-#: includes/socials.php:33
-msgid "Enter the LinkedIn URL here."
-msgstr ""
-
-#: includes/socials.php:35
-msgid "Share on LinkedIn"
+#: includes/Post/Resource.php:48
+msgid "View Resource"
 msgstr ""
 
 #: includes/socials.php:41
 msgid "Vimeo"
 msgstr ""
 
-#: includes/socials.php:43
-msgid "Enter the Vimeo URL here."
+#: views/components/tease-post-archive.html.twig:34
+msgid "Visual"
+msgstr ""
+
+#: views/pages/archive-post.html.twig:57
+msgid "What's happening at La Cabane"
+msgstr ""
+
+#: views/blocks/contact.html.twig:58
+msgid "Where"
+msgstr ""
+
+#: includes/schemes.php:52
+msgid "White"
+msgstr ""
+
+#: includes/schemes.php:104
+msgid "White background (cards, fields)"
+msgstr ""
+
+#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:62
+msgid "Who we work with"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "WordPress theme for Collective La Cabane."
 msgstr ""
 
 #: includes/socials.php:48
 msgid "X (Twitter)"
 msgstr ""
 
-#: includes/socials.php:50
-msgid "Enter the X URL here."
-msgstr ""
-
-#: includes/socials.php:53
-msgid "Share on X"
+#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:82
+#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:117
+msgid "Yellow star"
 msgstr ""
 
 #: includes/socials.php:57
 msgid "YouTube"
 msgstr ""
 
-#: includes/socials.php:59
-msgid "Enter the YouTube URL here."
+#. Author URI of the theme
+#: style.css
+msgid "https://agencecinq.com/"
 msgstr ""
 
-#: views/blocks/key-figures.html.twig:99
-#: views/components/pagination.html.twig:13
-msgid "Previous"
-msgstr ""
-
-#: views/blocks/key-figures.html.twig:115
-#: views/components/pagination.html.twig:73
-msgid "Next"
-msgstr ""
-
-#: views/components/collection-posts.html.twig:51
-msgid "View all posts"
-msgstr ""
-
-#: views/components/skip-links.html.twig:6
-msgid "Skip to content"
-msgstr ""
-
-#: views/components/tease-page.html.twig:36
-#, php-format
-msgid "View %s"
-msgstr ""
-
-#: views/components/tease-post-archive.html.twig:24
-msgid "Visual"
-msgstr ""
-
-#: views/components/tease-post-featured.html.twig:24
-msgid "Featured visual"
-msgstr ""
-
-#: views/components/tease-post-featured.html.twig:32
-msgid "Featured"
-msgstr ""
-
-#: views/components/tease-post-mini.html.twig:37
-#: views/components/tease-post.html.twig:16
-#: views/components/tease-post.html.twig:73
-#, php-format
-msgid "Discover: %s"
-msgstr ""
-
-#: views/components/tease-post-mini.html.twig:38
-#: views/components/tease-post.html.twig:19
-#: views/components/tease-post.html.twig:75
-msgid "Discover"
-msgstr ""
-
-#: views/footer.html.twig:81
-msgid "Footer navigation"
-msgstr ""
-
-#: views/footer.html.twig:105 views/footer.html.twig:182
-#, php-format
-msgid "© %1$s %2$s · Marseille"
-msgstr ""
-
-#: views/footer.html.twig:157
-msgid "Founding documents"
-msgstr ""
-
-#: views/footer.html.twig:159
-msgid "Footer founding documents navigation"
-msgstr ""
-
-#: views/footer.html.twig:169
-msgid "The site"
-msgstr ""
-
-#: views/footer.html.twig:171
-msgid "Footer site navigation"
-msgstr ""
-
-#: views/footer.html.twig:191
-msgid "Legal navigation"
-msgstr ""
-
-#: views/header.html.twig:50 views/header.html.twig:109
-msgid "Main navigation"
-msgstr ""
-
-#: views/header.html.twig:92 views/header.html.twig:93
-msgid "Open menu"
-msgstr ""
-
-#: views/header.html.twig:94
-msgid "Close menu"
-msgstr ""
-
-#: views/pages/404.html.twig:19
-msgid "404 Error"
-msgstr ""
-
-#: views/pages/404.html.twig:25
-msgid "Back to home page"
-msgstr ""
-
-#: views/pages/archive-post.html.twig:25
-msgid "News"
-msgstr ""
-
-#: views/pages/archive-post.html.twig:31
-msgid "What's happening at La Cabane"
-msgstr ""
-
-#: views/pages/archive-post.html.twig:48
-msgid "All"
-msgstr ""
-
-#: views/pages/archive-post.html.twig:126
-msgid "See more"
-msgstr ""
-
-#: views/pages/archive-post.html.twig:131
-msgid "No posts found."
-msgstr ""
-
-#: views/pages/single-post.html.twig:32 views/pages/single-post.html.twig:34
-msgid "Table of contents"
-msgstr ""
-
-#: views/pages/single-post.html.twig:61 views/pages/single-post.html.twig:63
-msgid "Share this post"
-msgstr ""
-
-#: views/pages/single-post.html.twig:92
-#, php-format
-msgid "Published on: %s"
-msgstr ""
-
-#: views/pages/single-post.html.twig:148
-msgid "Our latest news"
-msgstr ""
-
-#: views/pages/single-post.html.twig:149
-msgid "Discover more"
-msgstr ""
-
-#. Theme Name of the plugin/theme
-msgid "Collective La Cabane"
-msgstr ""
-
-#. Theme URI of the plugin/theme
+#. Theme URI of the theme
+#: style.css
 msgid "https://github.com/agencecinq/collective-la-cabane/"
 msgstr ""
 
-#. Description of the plugin/theme
-msgid "WordPress theme for Collective La Cabane."
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:66
+#: includes/Plugins/ACF/IncludeFields/ClonesFields.php:81
+msgid "px"
 msgstr ""
 
-#. Author of the plugin/theme
-msgid "CINQ"
+#: views/pages/archive-post.html.twig:203
+msgid "your@email.fr"
 msgstr ""
 
-#. Author URI of the plugin/theme
-msgid "https://agencecinq.com/"
+#: views/footer.html.twig:175 views/footer.html.twig:98
+msgid "© %1$s %2$s · Marseille"
 msgstr ""
