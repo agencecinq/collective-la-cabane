@@ -74,7 +74,7 @@
 			"name": "home",
 			"title": "Accueil",
 			"postType": "page",
-			"description": "Front page, as seeded by bin/seed-home-page.php.",
+			"description": "Front page.",
 			"sections": [
 				{ "label": "Hero", "block": "hero", "status": "exact" },
 				{ "label": "Quick links", "block": "quick_links", "status": "exact" },
@@ -91,7 +91,7 @@
 			"name": "la-collective",
 			"title": "La collective",
 			"postType": "page",
-			"description": "About the collective, as seeded by bin/seed-la-collective-page.php.",
+			"description": "About the collective.",
 			"sections": [
 				{ "label": "Page header", "status": "theme", "note": "Page header fields and page content." },
 				{ "label": "Story", "block": "split_section", "status": "exact" },
@@ -104,7 +104,7 @@
 			"name": "accompagnement",
 			"title": "Accompagnement & prestations",
 			"postType": "page",
-			"description": "Support offer, as seeded by bin/seed-accompagnement-page.php.",
+			"description": "Support offer.",
 			"sections": [
 				{ "label": "Page header", "status": "theme", "note": "Page header fields and page content." },
 				{ "label": "Topics, formations, services", "block": "numbered_section", "status": "exact", "note": "Three in a row, numbered 01 to 03." },
@@ -116,7 +116,7 @@
 			"name": "contact",
 			"title": "Contact",
 			"postType": "page",
-			"description": "Contact page, as seeded by bin/seed-contact-page.php.",
+			"description": "Contact page.",
 			"sections": [
 				{ "label": "Page header", "status": "theme", "note": "Page header fields and page content." },
 				{ "label": "Contact", "block": "contact", "status": "exact" }

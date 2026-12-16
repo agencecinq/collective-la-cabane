@@ -13,7 +13,7 @@ Quand l'utilisateur démarre un nouveau projet, applique la skill `init-nouveau-
 - **PHP** : POO, PSR-4, standards WordPress (phpcs + wpcs, voir `phpcs.xml`). Le namespace racine est mappé sur `includes/`. Les classes sont rangées comme les fichiers du core WordPress (le hook `after_setup_theme` vit dans `includes/Setup/`, etc.).
 - **Champs** : ACF. Les groupes sont définis en PHP dans `includes/Plugins/ACF/IncludeFields/` (et leurs `Layouts/` pour les blocs flexibles), pas seulement en JSON. Les champs d'un post type passent par un onglet + groupe `general` (voir `acf-cpt-fields`). Options globales du thème : Réglages > Thème (`options-theme`, autoload). Contenu éditorial des archives : page d'options ACF sous le menu du type de contenu (voir `archive-options`). Édition : **Classic Editor** (plugin requis).
 - **CPT / taxonomies** : dans `includes/Post/` (`Post.php` pour les posts natifs et l'action AJAX `load_more_posts`, `Project`, `Document`, `Resource`) et `includes/Taxonomy/` (`ProjectType`, `ResourceCategory`).
-- **i18n** : text domain unique, fichiers dans `languages/` (`.pot` nommé d'après le slug ; `.po`/`.mo`/`.l10n.php` par locale). `php bin/make-pot.php` régénère le `.pot` (PHP + Twig) et recompile `fr_FR.mo` ; `wp i18n make-php languages` régénère ensuite `fr_FR.l10n.php`, que WordPress lit en priorité sur le `.mo`.
+- **i18n** : text domain unique, fichiers dans `languages/` (`.pot` nommé d'après le slug ; `.po`/`.mo`/`.l10n.php` par locale). Traduire dans `fr_FR.po`, puis `msgfmt -o languages/fr_FR.mo languages/fr_FR.po` et `wp i18n make-php languages` (régénère `fr_FR.l10n.php`, que WordPress lit en priorité sur le `.mo`). `wp i18n make-pot` ne lit pas les Twig : ne pas l'utiliser seul pour régénérer le `.pot`, il en retirerait leurs chaînes.
 - **CI** : `.github/workflows/ci.yml` sur chaque PR et sur `main` : `composer phpcs`, `pnpm typecheck`, `pnpm format:check`, `pnpm build`.
 - **Déploiement** : `deploy.sh` (build prod + purge des fichiers de dev), déclenché par le workflow `.github/workflows/release.yml` sur tag `v*`. Le workflow aligne aussi `style.css` / `package.json` / `composer.json` sur la version du tag et commit le bump sur la branche par défaut.
 - **Cache** : `.htaccess` sert `dist/` (fichiers hashés) avec `Cache-Control: immutable` sur un an (Apache ; à reporter dans la conf Nginx le cas échéant).
@@ -37,7 +37,6 @@ views/              Twig (pages/, blocks/, components/, svg/)
 languages/          Traductions liées au text domain
 acf-json/           Sync JSON ACF (si présent)
 *.php (racine)      Routeurs WordPress -> Timber::render(...)
-bin/                Scripts WP-CLI (seeds, migrations) et make-pot.php
 ```
 
 ## Conventions à respecter

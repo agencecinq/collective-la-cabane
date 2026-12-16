@@ -63,19 +63,11 @@ Atkinson Hyperlegible and Shantell Sans are self-hosted in `src/fonts/` (`@font-
 
 With `WP_DEBUG` false (the default of a fresh install), Timber caches Twig and template edits will not show. Set `define( 'WP_DEBUG', true );` while developing, or clear `vendor/timber/timber/cache/*`. On `local` and `development` environments, an admin notice reminds you of this.
 
-## Demo content and migrations
-
-The `bin/` folder holds WP-CLI scripts to seed a local install (pages, posts, projects, resources, documents) and one-off content migrations. Run them from the WordPress root with ACF active:
-
-```bash
-wp eval-file wp-content/themes/collective-la-cabane/bin/seed-home-page.php
-```
-
 ## Translations
 
 ```bash
-php bin/make-pot.php          # regenerate the .pot (PHP + Twig) and recompile fr_FR.mo
-wp i18n make-php languages    # regenerate fr_FR.l10n.php, which WordPress reads before the .mo
+msgfmt -o languages/fr_FR.mo languages/fr_FR.po   # compile fr_FR.po
+wp i18n make-php languages                         # regenerate fr_FR.l10n.php, which WordPress reads before the .mo
 ```
 
 ## Identifiers

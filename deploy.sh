@@ -91,7 +91,6 @@ FILES_TO_REMOVE=(
     ".editorconfig"
     ".prettierrc.json"
     ".prettierignore"
-    "bin"
     "tsconfig.json"
     "vite.config.js"
     "package.json"

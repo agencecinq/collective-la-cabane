@@ -33,7 +33,7 @@ Some class names are content: editors pick them in ACF choices (post color, tag 
 - `text-teal`, `text-sky`, `text-gold`, `text-amber`, `bg-teal`, `bg-sky`, `bg-gold` (`--color-teal`, `--color-sky`, `--color-gold`, `--color-amber`);
 - `bg-cream`, `bg-discord`, `text-cream`, `text-ink`, `text-white` (button styles).
 
-They are declared at the end of the `@theme reference` block, pointing to `var(--palette-*)`. They are the only primitives allowed as classes, and only where the value comes from an ACF choice, a model mapping a category to a swatch (`SinglePost`, `SingleProject`), or the Twig default of such a choice. Renaming them means a `bin/migrate-*.php` script that rewrites the saved values.
+They are declared at the end of the `@theme reference` block, pointing to `var(--palette-*)`. They are the only primitives allowed as classes, and only where the value comes from an ACF choice, a model mapping a category to a swatch (`SinglePost`, `SingleProject`), or the Twig default of such a choice. Renaming them means a migration script (WP-CLI `wp eval-file`) that rewrites the saved values.
 
 ## Token names in English
 
