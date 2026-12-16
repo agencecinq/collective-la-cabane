@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Collective La Cabane 1.0.0\n"
+"Project-Id-Version: Collective La Cabane 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/collective-la-cabane\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T11:51:19+00:00\n"
+"POT-Creation-Date: 2026-12-16T14:27:56+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: collective-la-cabane\n"
@@ -102,7 +102,7 @@ msgstr ""
 msgid "Add Block"
 msgstr ""
 
-#: includes/Post/Document.php:44 includes/Post/Project.php:45
+#: includes/Post/Document.php:44 includes/Post/Project.php:50
 #: includes/Post/Resource.php:44
 msgid "Add New"
 msgstr ""
@@ -111,7 +111,7 @@ msgstr ""
 msgid "Add New Document"
 msgstr ""
 
-#: includes/Post/Project.php:46
+#: includes/Post/Project.php:51
 msgid "Add New Project"
 msgstr ""
 
@@ -179,7 +179,7 @@ msgstr ""
 msgid "All Documents"
 msgstr ""
 
-#: includes/Post/Project.php:53
+#: includes/Post/Project.php:58
 msgid "All Projects"
 msgstr ""
 
@@ -611,7 +611,7 @@ msgstr ""
 msgid "Edit Document"
 msgstr ""
 
-#: includes/Post/Project.php:47
+#: includes/Post/Project.php:52
 msgid "Edit Project"
 msgstr ""
 
@@ -1202,7 +1202,7 @@ msgstr ""
 msgid "New Document"
 msgstr ""
 
-#: includes/Post/Project.php:48
+#: includes/Post/Project.php:53
 msgid "New Project"
 msgstr ""
 
@@ -1247,11 +1247,11 @@ msgstr ""
 msgid "No posts found."
 msgstr ""
 
-#: includes/Post/Project.php:52
+#: includes/Post/Project.php:57
 msgid "No projects found in Trash."
 msgstr ""
 
-#: includes/Post/Project.php:51
+#: includes/Post/Project.php:56
 msgid "No projects found."
 msgstr ""
 
@@ -1526,7 +1526,7 @@ msgstr ""
 msgid "Primary call-to-action button. Prefer this over the text link for the main action."
 msgstr ""
 
-#: includes/Post/Project.php:44
+#: includes/Post/Project.php:49
 msgid "Project"
 msgstr ""
 
@@ -1550,7 +1550,7 @@ msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:104
 #: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:106
-#: includes/Post/Project.php:43 includes/Post/Project.php:54
+#: includes/Post/Project.php:48 includes/Post/Project.php:59
 msgid "Projects"
 msgstr ""
 
@@ -1622,7 +1622,7 @@ msgstr ""
 msgid "Search Documents"
 msgstr ""
 
-#: includes/Post/Project.php:50
+#: includes/Post/Project.php:55
 msgid "Search Projects"
 msgstr ""
 
@@ -1697,6 +1697,7 @@ msgid "Section label above the title"
 msgstr ""
 
 #: views/pages/archive-post.html.twig:150
+#: views/pages/archive-project.html.twig:34
 #: views/pages/documents-page.html.twig:66
 #: views/pages/resources-archive.html.twig:201
 msgid "See more"
@@ -2111,7 +2112,7 @@ msgstr ""
 msgid "View Document"
 msgstr ""
 
-#: includes/Post/Project.php:49
+#: includes/Post/Project.php:54
 msgid "View Project"
 msgstr ""
 
