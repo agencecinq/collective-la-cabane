@@ -6,25 +6,28 @@ Quand l'utilisateur démarre un nouveau projet, applique la skill `init-nouveau-
 
 ## Stack
 
-- **Templating** : Timber 2 + Twig. Les `*.php` à la racine (`front-page.php`, `home.php`, `page.php`, `single-post.php`, `category.php`, etc.) sont des routeurs WordPress qui chargent un contexte Timber et rendent un template de `views/pages/`. La présentation vit dans les `.twig`, pas dans le PHP.
+- **Templating** : Timber 2 + Twig. Les `*.php` à la racine (`front-page.php`, `home.php`, `single-post.php`, `category.php`, `archive-<cpt>.php`, etc.) sont des routeurs WordPress qui chargent un contexte Timber et rendent un template de `views/pages/`, sans logique conditionnelle. La présentation vit dans les `.twig`, pas dans le PHP.
 - **Build** : Vite (`pnpm dev` / `pnpm build`), plugin `laravel-vite-plugin`. Entrées : `src/stylesheets/styles.css` et `src/scripts/app.js`. Sortie dans `dist/` (gitignored).
-- **CSS** : Tailwind CSS v4, configuré en CSS pur (pas de `tailwind.config.js`). Tous les tokens sont déclarés dans le bloc `@theme` de `src/stylesheets/theme.css`. Le styling des composants se fait dans les `.twig` (classes utilitaires), pas dans des feuilles `components/*.css` (voir `tailwind-twig`).
-- **JS** : TypeScript. Composants dans `src/scripts/components/*.ts`, montés via `piecesjs`. L'objet global `cinq` (données du thème : `text_domain`, `ajax_url`, `nonce`, etc.) est injecté côté PHP dans `includes/Setup/Enqueue.php` et typé dans `src/scripts/.d.ts`. Libs courantes : GSAP, Splide, et les packages internes `@agencecinq/drawer`, `@agencecinq/modal`, `@agencecinq/utils`, `@19h47/accordion`.
+- **CSS** : Tailwind CSS v4, configuré en CSS pur (pas de `tailwind.config.js`). Couleurs : rôles (`text-primary`, `bg-page`, `border-default`…), valeurs dans `includes/schemes.php` imprimées dans le `<head>`, noms seuls dans `@theme reference` de `src/stylesheets/theme.css` (la palette Tailwind par défaut n'existe plus). Seules exceptions : les pastilles `teal`, `sky`, `gold` choisies par les éditeurs et stockées en base (voir `design-tokens`). Typo, rayons et ombres : tokens `@theme` de `theme.css`. Polices auto-hébergées dans `src/fonts/` (`font-face.css`, préchargées via `Enqueue::PRELOAD_FONTS`). Le styling des composants se fait dans les `.twig` (classes utilitaires), pas dans des feuilles `components/*.css` (voir `tailwind-twig`).
+- **JS** : TypeScript (`pnpm typecheck`). Composants dans `src/scripts/components/*.ts`, chargés à la demande via `load('<tag>', () => import(…))` de `piecesjs`. Pas d'objet global : une donnée PHP utile à un composant passe par le filtre core `script_module_data_{$module_id}` (`Enqueue::script_module_data()`) et se lit dans le JSON `wp-script-module-data-{$module_id}`. Libs : Blossom (`@blossom-carousel/web`, carrousel en scroll natif) et les Web Components [agencecinq/ui](https://agencecinq.github.io/ui/) (`@agencecinq/disclosure-button` pour le menu mobile). Toujours suivre le markup de la doc officielle, pas seulement le README npm.
 - **PHP** : POO, PSR-4, standards WordPress (phpcs + wpcs, voir `phpcs.xml`). Le namespace racine est mappé sur `includes/`. Les classes sont rangées comme les fichiers du core WordPress (le hook `after_setup_theme` vit dans `includes/Setup/`, etc.).
-- **Champs** : ACF. Les groupes sont définis en PHP dans `includes/Plugins/ACF/IncludeFields/` (et leurs `Layouts/` pour les blocs flexibles), pas seulement en JSON. Les champs d'un post type passent par un onglet + groupe `general` (voir `acf-cpt-fields`).
-- **CPT / taxonomies** : à créer dans `includes/Post/` et `includes/Taxonomy/` (le starter livre `Post/Page.php` ; les CPT et taxonomies spécifiques sont ajoutés par projet).
-- **i18n** : text domain unique, fichiers dans `languages/` (`.pot` source, `.po`/`.mo` par langue).
-- **Déploiement** : `deploy.sh` (build prod + purge des fichiers de dev), déclenché par le workflow `.github/workflows/release.yml` sur tag `v*`.
-- **Prérequis** : PHP 8.4, Composer, pnpm, Node 22.
+- **Champs** : ACF. Les groupes sont définis en PHP dans `includes/Plugins/ACF/IncludeFields/` (et leurs `Layouts/` pour les blocs flexibles), pas seulement en JSON. Les champs d'un post type passent par un onglet + groupe `general` (voir `acf-cpt-fields`). Options globales du thème : Réglages > Thème (`options-theme`, autoload). Contenu éditorial des archives : page d'options ACF sous le menu du type de contenu (voir `archive-options`). Édition : **Classic Editor** (plugin requis).
+- **CPT / taxonomies** : dans `includes/Post/` (`Post.php` pour les posts natifs et l'action AJAX `load_more_posts`, `Project`, `Document`, `Resource`) et `includes/Taxonomy/` (`ProjectType`, `ResourceCategory`).
+- **i18n** : text domain unique, fichiers dans `languages/` (`.pot` nommé d'après le slug ; `.po`/`.mo`/`.l10n.php` par locale). `php bin/make-pot.php` régénère le `.pot` (PHP + Twig) et recompile `fr_FR.mo` ; `wp i18n make-php languages` régénère ensuite `fr_FR.l10n.php`, que WordPress lit en priorité sur le `.mo`.
+- **CI** : `.github/workflows/ci.yml` sur chaque PR et sur `main` : `composer phpcs`, `pnpm typecheck`, `pnpm format:check`, `pnpm build`.
+- **Déploiement** : `deploy.sh` (build prod + purge des fichiers de dev), déclenché par le workflow `.github/workflows/release.yml` sur tag `v*`. Le workflow aligne aussi `style.css` / `package.json` / `composer.json` sur la version du tag et commit le bump sur la branche par défaut.
+- **Cache** : `.htaccess` sert `dist/` (fichiers hashés) avec `Cache-Control: immutable` sur un an (Apache ; à reporter dans la conf Nginx le cas échéant).
+- **Prérequis** : PHP 8.4, Composer, pnpm 12, Node 26 (`.nvmrc`).
 
 ## Arborescence clé
 
 ```
 includes/
   Setup/            Bootstrap (Context, Enqueue, Twig, hooks core WP)
+  schemes.php       Couleurs : primitives, rôles et schémas
   Post/  Taxonomy/  CPT et taxonomies
   Plugins/ACF/      Définition des champs et des blocs (IncludeFields/Layouts)
-  Models/           Modèles Timber par contexte (Home, Page, SinglePost...)
+  Models/           Modèles Timber par contexte (Home, Page, SinglePost…)
   Traits/ Template/ Helpers transverses
 src/stylesheets/    CSS source (theme.css = tokens @theme, styles.css = imports)
 src/scripts/        TypeScript (components/*.ts montés via piecesjs)
@@ -34,6 +37,7 @@ views/              Twig (pages/, blocks/, components/, svg/)
 languages/          Traductions liées au text domain
 acf-json/           Sync JSON ACF (si présent)
 *.php (racine)      Routeurs WordPress -> Timber::render(...)
+bin/                Scripts WP-CLI (seeds, migrations) et make-pot.php
 ```
 
 ## Conventions à respecter
@@ -41,11 +45,11 @@ acf-json/           Sync JSON ACF (si présent)
 - Pas de logique métier dans les `*.php` racine : ils chargent le contexte et rendent un Twig.
 - Nouvelle classe PHP : respecter PSR-4 et le rangement par fichier de core WP, et reprendre le docblock d'en-tête existant (`@package`, `@author CINQ <contact@agencecinq.com> (https://agencecinq.com)`). Faire passer phpcs.
 - Nouveau bloc ACF : créer le layout dans `includes/Plugins/ACF/IncludeFields/Layouts/`, le template Twig correspondant dans `views/blocks/`, et le cas échéant le composant TS dans `src/scripts/components/`. Nommer par structure/fonction, jamais par page (voir `acf-blocks-reusability`).
-- Nouveau token de design (couleur, typo, radius) : le déclarer dans `@theme` de `src/stylesheets/theme.css`, jamais en dur dans les classes utilitaires. Suffixe du token **en anglais** (voir `design-tokens`).
+- Nouvelle couleur : un rôle dans `includes/schemes.php` (primitive + rôle) et son nom dans `@theme reference` de `theme.css`. Autre token (typo, radius, ombre) : `@theme` de `theme.css`. Jamais en dur dans les classes utilitaires, suffixe **en anglais** (voir `design-tokens`).
 - Nouvelle icône : ajouter le SVG dans `src/icons/`, puis `pnpm build` pour régénérer `public/sprite.svg`. L'utiliser via `views/svg/use.html.twig`.
-- Images responsive : composant `views/components/image.html.twig` (srcset, WebP, lazy). Images statiques : `assets('src/img/...')`.
+- Images responsive : composant `views/components/image.html.twig` (srcset, WebP, lazy). Image au-dessus de la ligne de flottaison (hero, une d'article) : `loading: 'eager'` + `attributes: { fetchpriority: 'high' }` ; toutes les autres restent en lazy. Images statiques : `asset('src/img/...')`, exportées à 2× leur taille d'affichage.
 - Styling UI : classes Tailwind dans les `.twig`, pas de feuille CSS dédiée par composant (voir `tailwind-twig`).
-- Cache Twig en prod : vider `vendor/timber/timber/cache/*` après modif d'un `.twig` si `WP_DEBUG` est à false.
+- Cache Twig : activé dès que `WP_DEBUG` est à false. En `local` / `development`, une notice admin le rappelle. En prod, vider `vendor/timber/timber/cache/*` après une modif de `.twig`.
 
 ## Standards de code et langue
 
@@ -74,7 +78,14 @@ DO :
 - Enrichir le markup avec schema.org quand un type correspond (voir `schema-org`).
 - Avant de proposer du code ou une architecture custom (ACF, Timber, Vite, etc.), vérifier d'abord la doc officielle, le code du thème courant et du starter (`wp-cinquante-et-un`) : une option native existe souvent déjà.
 - Encapsuler les gardes d'affichage dans les composants Twig inclus (voir `twig-components`).
-- Espacer les filtres Twig comme en WPCS : `foo | bar( 'x' ) | baz` (voir `twig-wpcs`, option Prettier `twigFollowOfficialCodingStandards: false`).
+- Formater les Twig avec le fork agence du plugin Prettier Twig, au style WPCS (`default( 'h2' )`, ` | `), voir `twig-wpcs`. `pnpm format` avant de pousser.
+- Peindre avec les rôles de couleur (`text-primary`, `bg-surface`, `border-default`…), voir `design-tokens`.
+- Empiler des éléments frères avec `space-y-*` (ou `gap-*`) sur le parent, pas avec des `mt-*` / `mb-*` conditionnels (voir `tailwind-twig`).
+- Décoration sans contenu (séparateur, overlay) : pseudo `before:` / `after:` plutôt qu'un tag HTML vide, sans `content-['']` redondant (voir `tailwind-twig`).
+- En TypeScript, privatiser champs et méthodes avec `#`, pas le mot-clé `private`. Un callback passé à `on` / `off` est un champ flèche (`#handleClick = () => {}`).
+- Charger un composant JS utilisé par certains blocs via `load('<tag>', () => import('…'))` dans `app.js`, pas en import statique (seul ce qui sert sur toutes les pages, comme le menu mobile, reste importé directement).
+- Utiliser des entités HTML nommées (`&nbsp;`, `&hellip;`, …) dans les chaînes UI (voir la skill `html-entities`).
+- Extraits Timber 2 : `post.excerpt`, jamais `post.preview` ; requêtes Twig avec `get_posts({ … })` (voir `timber-twig`).
 
 DONT :
 
@@ -86,6 +97,12 @@ DONT :
 - Pas de feuille `src/stylesheets/components/<nom>.css` pour styler un composant UI (BEM + `@apply`) ; utiliser Tailwind dans le Twig.
 - Pas de `{%- if items -%}` autour d'un `{% include %}` quand le composant peut tester ses props lui-même (voir `twig-components`).
 - Pas de backgrounds décoratifs preset (dégradés, fills de section) dans les templates du starter.
+- Pas de couleur primitive (`bg-white` de la palette Tailwind, `--palette-*`) dans un template : un rôle. Exception : les pastilles `teal`, `sky`, `gold` stockées en base (voir `design-tokens`).
+- Pas d'objet JS global : `script_module_data_{$module_id}`.
+- Pas de nonce sur une action AJAX publique en lecture seule : un cache de page le servirait périmé.
+- Pas de `fonts.googleapis.com` : héberger les polices dans le thème, Google Fonts comprises.
+- Pas de valeurs `[…rem]` ou `[…px]` en arbitraire quand l'échelle Tailwind expose déjà l'utilitaire (`max-w-[26.25rem]` → `max-w-105`).
+- Pas de `private` TypeScript : utiliser `#`.
 - Ne pas modifier l'identité agence lors d'un renommage.
 - Pas de préfixe de page dans les slugs de blocs ACF (`home_`, `about_`, etc.) ; voir `acf-blocks-reusability`.
 - Pas de toolbar ACF custom ni de champs structurés de contournement tant qu'une option native ACF/WordPress suffit (ex. `toolbar => 'full'` pour le color picker WYSIWYG) ; voir `acf-blocks-reusability`.
@@ -105,10 +122,13 @@ Règles (`.claude/rules/`) et skills (`.claude/skills/`) dédiées :
 - `init-nouveau-projet` : procédure d'initialisation d'un nouveau projet à partir du thème.
 - `remontee-vers-starter` : procédure pour faire remonter une brique d'un projet vers le starter (flux inverse de l'init).
 - `git-commits` : messages de commit en anglais avec gitmoji.
-- `design-tokens` : tokens `@theme` en anglais, sizes en rem, letter-spacing en em, pas de valeurs en dur ni de backgrounds preset dans le starter.
-- `tailwind-twig` : styling des composants en Tailwind dans les `.twig`, pas de feuilles CSS dédiées.
+- `html-entities` : entités HTML nommées dans les chaînes UI (`&nbsp;`, `&hellip;`, …).
+- `design-tokens` : rôles de couleur (`includes/schemes.php`, `@theme reference`), pastilles stockées en base, tokens en anglais, sizes en rem, letter-spacing en em.
+- `tailwind-twig` : styling en Tailwind dans les `.twig` ; feuilles `components/` figées (button, typographies, wpcf7, wysiwyg) ; pseudos plutôt que tags vides.
 - `schema-org` : microdata schema.org dans les Twig (nav en ul/li, articles, etc.).
-- `twig-components` : gardes et nommage des params dans les composants Twig réutilisables.
-- `twig-wpcs` : espacement des filtres et parenthèses dans les templates Twig.
+- `twig-components` : gardes, nommage des params, et layout via `classes` dans les composants Twig.
+- `twig-wpcs` : style WPCS des Twig, appliqué par le fork agence du plugin Prettier Twig.
+- `timber-twig` : Timber 2 en Twig (`get_posts` / `get_post` ; `post.excerpt`, pas `post.preview`).
+- `archive-options` : page d'options ACF pour le contenu éditorial des archives (posts sous Articles, CPT sous son menu).
 - `acf-blocks-reusability` : nommage et conception des blocs ACF flexibles réutilisables sur toutes les pages.
 - `acf-cpt-fields` : onglet General et groupe `general` pour les champs ACF des post types.
