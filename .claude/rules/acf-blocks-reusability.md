@@ -2,7 +2,7 @@
 paths:
   - "includes/Plugins/ACF/**/*.php"
   - "views/blocks/**/*.twig"
-  - "scripts/seed-*.php"
+  - "bin/seed-*.php"
 ---
 
 # Blocs ACF réutilisables
@@ -44,7 +44,7 @@ Un bloc flexible ACF décrit une **section de contenu**, pas une page. Il doit p
 
 ## Seed de contenu
 
-Les scripts `scripts/seed-*.php` peuvent pré-remplir une page (ex. accueil) avec une composition de blocs génériques. Ils utilisent les slugs réutilisables (`acf_fc_layout => 'hero'`), pas des layouts spécifiques à une page.
+Les scripts `bin/seed-*.php` peuvent pré-remplir une page (ex. accueil) avec une composition de blocs génériques. Ils utilisent les slugs réutilisables (`acf_fc_layout => 'hero'`), pas des layouts spécifiques à une page.
 
 Pour les CPT, les fixtures passent par le groupe `general` : `update_field( 'field_{cpt}_general', array( … ), $post_id )` (voir `acf-cpt-fields`).
 

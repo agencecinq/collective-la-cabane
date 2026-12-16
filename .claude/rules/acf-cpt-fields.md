@@ -2,8 +2,8 @@
 paths:
   - "includes/Plugins/ACF/IncludeFields/*Fields.php"
   - "includes/Models/*.php"
-  - "scripts/seed-*.php"
-  - "scripts/migrate-*.php"
+  - "bin/seed-*.php"
+  - "bin/migrate-*.php"
 ---
 
 # Champs ACF des post types

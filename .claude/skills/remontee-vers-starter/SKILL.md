@@ -1,6 +1,6 @@
 ---
 name: remontee-vers-starter
-description: "Procédure pour faire remonter une brique d'un projet vers le starter CINQ (flux inverse de l'init). À déclencher quand quelque chose créé sur un projet doit devenir réutilisable et rejoindre le starter (généraliser un bloc, une convention, une évolution d'outillage)."
+description: Procédure pour faire remonter une brique d'un projet vers le starter CINQ (flux inverse de l'init). À déclencher quand quelque chose créé sur un projet doit devenir réutilisable et rejoindre le starter (généraliser un bloc, une convention, une évolution d'outillage).
 ---
 
 # Remonter une brique vers le starter
@@ -31,7 +31,7 @@ Priorités actuelles de remontée : les **conventions/règles** et la **config/o
 ### Étape 2 : copier dans le starter et re-neutraliser
 
 - Copier les fichiers dans le starter aux mêmes emplacements.
-- Inverser les identifiants : namespace projet vers `WPCinquanteEtUn`, text domain projet vers `wp-cinquante-et-un`, objet/préfixe JS projet vers `cinq`/`cinq_`, tokens couleur projet vers des tokens neutres.
+- Inverser les identifiants : namespace projet vers `WPCinquanteEtUn`, text domain projet vers `wp-cinquante-et-un`, préfixe PHP projet vers `cinq_`, valeurs de couleur projet vers les valeurs wireframe de `includes/schemes.php` (les noms de rôles restent).
 - Retirer tout reliquat client et le remplacer par des valeurs neutres ou d'exemple.
 
 ### Étape 3 : câbler dans le starter
@@ -41,7 +41,7 @@ Priorités actuelles de remontée : les **conventions/règles** et la **config/o
 ### Étape 4 : vérifier et versionner
 
 - phpcs OK, `pnpm build` OK (régénère `public/sprite.svg`), `grep` confirmant zéro identifiant du projet source dans les fichiers remontés.
-- Bump de version (`style.css`, `package.json`, `composer.json`) et tag de release (`v*`, voir `.github/workflows/release.yml`).
+- Tag de release (`v*`, voir `.github/workflows/release.yml`) : le CI bump `style.css` / `package.json` / `composer.json` et republie sur la branche par défaut. Pas besoin de bump manuel avant le tag.
 
 ## Par type de brique
 
@@ -71,4 +71,4 @@ Priorités actuelles de remontée : les **conventions/règles** et la **config/o
 
 1. `grep` : zéro identifiant du projet source dans les fichiers remontés.
 2. phpcs et `pnpm build` passent.
-3. Version bumpée et changement décrit dans le commit.
+3. Tag `v*` poussé (le CI gère le bump de version).

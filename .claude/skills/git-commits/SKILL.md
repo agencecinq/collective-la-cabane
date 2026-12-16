@@ -1,6 +1,6 @@
 ---
 name: git-commits
-description: "Conventions de messages de commit (anglais + gitmoji). À appliquer quand l'utilisateur demande de committer, d'amender un commit, ou de rédiger un message de commit."
+description: Conventions de messages de commit (anglais + gitmoji). À appliquer quand l'utilisateur demande de committer, d'amender un commit, ou de rédiger un message de commit.
 ---
 
 # Git commits (English + gitmoji)

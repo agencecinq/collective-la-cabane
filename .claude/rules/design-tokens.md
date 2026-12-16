@@ -1,37 +1,43 @@
 ---
 paths:
-  - "src/stylesheets/theme.css"
+  - "src/stylesheets/**/*.css"
+  - "includes/schemes.php"
   - "**/*.twig"
 ---
 
-# Design tokens (`theme.css`)
+# Design tokens
 
-## Declare in `@theme`, never in Twig utilities
+## Colors: roles, in the Tailwind namespace of their group
 
-- Colors, radii, typography scales, and background images belong in `src/stylesheets/theme.css` inside `@theme`.
-- Do not use arbitrary Tailwind values in Twig or CSS utilities for design tokens: no `bg-[#102345]`, no `bg-[linear-gradient(...)]`, no `[background:...]`.
-- Use the generated utilities instead (`bg-blue`, `text-green`, `rounded-25`, etc.).
+Templates paint with **roles** only. The group picks the Tailwind namespace:
+
+| Group | CSS property | Classes |
+| --- | --- | --- |
+| Text: `primary` (ink), `secondary` (charcoal), `muted`, `inverse` (cream), `accent` (teal), `highlight` (gold), `error` | `--text-color-*` | `text-primary`, `text-muted`… |
+| Background: `page` (cream), `surface` (cream-light), `white`, `inverse` (ink), `accent` (teal), `accent-secondary` (sky), `highlight` (gold) | `--background-color-*` | `bg-page`, `bg-surface`… |
+| Border: `default` (ink), `subtle` (cream-border), `inverse` (cream), `accent`, `highlight`, `error` | `--border-color-*` | `border-default`, `divide-subtle`… |
+| Buttons: `button-primary` (sky / white), `button-secondary` (gold / ink), `button-discord` | `--background-color-button-*`, `--text-color-button-*` | `bg-button-primary text-button-primary`… |
+| Other: `accent`, `focus-ring`, `shadow` | `--color-*` | `accent-accent`, `outline-focus-ring`; `--color-shadow` feeds the `shadow-*` tokens |
+
+- Values live in `includes/schemes.php`: primitives `cinq_palette()`, roles `cinq_scheme_roles()`, schemes `cinq_schemes()`, printed in the `<head>` by `cinq_colors_css()` (inline style registered in `Setup\Enqueue`). `theme.css` only declares the names (`@theme reference`, `--color-*: initial`): the Tailwind palette (`bg-white` of Tailwind, `text-gray-500`, `border-black`) no longer exists.
+- The `@theme reference` block comes **after** the `@theme` block: `--text-*: initial` there would otherwise wipe the `--text-color-*` roles.
+- Only the default scheme `''` exists (no block has a `color_scheme` field). A scheme added later goes in `cinq_schemes()` and is applied with `data-scheme`.
+- A role that paints another property than its own goes through the variable: `ring-(--border-color-default)`, `bg-[repeating-linear-gradient(…var(--border-color-subtle)…)]`.
+- Shadows mix `--color-shadow`: `--shadow-brutal-sm: 3px 4px 0 var(--color-shadow)`.
+- Never `bg-[#1b1b1a]`, never a hex value in a template or a stylesheet outside `schemes.php`.
+
+## Swatches stored in the database
+
+Some class names are content: editors pick them in ACF choices (post color, tag and numbered list colors, split section accents, hero and CTA banner button styles) and in the WYSIWYG colors (`Plugins/ACF/Wysiwyg/ThemeColors.php`). The class name is saved in the database, so it must keep working:
+
+- `text-teal`, `text-sky`, `text-gold`, `text-amber`, `bg-teal`, `bg-sky`, `bg-gold` (`--color-teal`, `--color-sky`, `--color-gold`, `--color-amber`);
+- `bg-cream`, `bg-discord`, `text-cream`, `text-ink`, `text-white` (button styles).
+
+They are declared at the end of the `@theme reference` block, pointing to `var(--palette-*)`. They are the only primitives allowed as classes, and only where the value comes from an ACF choice, a model mapping a category to a swatch (`SinglePost`, `SingleProject`), or the Twig default of such a choice. Renaming them means a `bin/migrate-*.php` script that rewrites the saved values.
 
 ## Token names in English
 
-All custom property **suffixes** in `@theme` must be in **English**, kebab-case:
-
-```css
-/* GOOD */
---color-blue: #1a2c4c;
---color-green: #98ffa5;
---radius-25: --spacing(6.25);
-
-/* BAD */
---color-bleu: #1a2c4c;
---color-vert: #98ffa5;
---color-bleu-profond: #102345;
---background-image-gradient-bleu: linear-gradient(...);
-```
-
-- The Tailwind class mirrors the token suffix: `--color-blue` → `text-blue`, `bg-blue`, `border-blue`.
-- Legacy French token names may still exist in old client databases (ACF class values); **never add new French token names**.
-- When initializing a new project, declare the client palette with English names from the start.
+All custom property **suffixes** in `@theme` and `schemes.php` must be in **English**, kebab-case (`--color-accent`, not `--color-vert`). Never add French token names.
 
 ## No preset section backgrounds in the starter
 
@@ -43,8 +49,8 @@ All dimensional values in Tailwind classes and CSS must use **rem** or the **spa
 
 Applies to: `font-size`, `width`, `height`, `gap`, `padding`, `margin`, `inset`, etc.
 
-- **Prefer spacing utilities** when the design value maps to the scale: `w-11.5` (46px), `gap-6.5` (26px), `py-3.5` (14px), not `w-[46px]` or `gap-[26px]`.
-- **Tailwind arbitrary values in Twig**: `w-[2.875rem]`, `gap-[1.625rem]`, never `w-[46px]`, `gap-[26px]`, `p-[14px]`.
+- **Prefer spacing utilities** when the design value maps to the scale: `w-11.5` (46px), `gap-6.5` (26px), `py-3.5` (14px), `max-w-105` (420px / 26.25rem), not `w-[46px]`, `gap-[26px]`, or `max-w-[26.25rem]`.
+- **Tailwind arbitrary values in Twig**: last resort only when no scale utility exists. Never use `[…rem]` or `[…px]` if the linter or IntelliSense proposes an equivalent scale class (e.g. `max-w-[26.25rem]` → `max-w-105`).
 - **`@theme` tokens** (`--text-*`, `--width-*`, etc.): declare in rem, not px.
 - **CSS** (`base/`, `utilities/`, legacy `components/`): dimensional properties in rem or `calc(var(--spacing) * n)`.
 
@@ -66,9 +72,15 @@ Conversion reference: `em = px / font-size-px` on the same element (e.g. `0.5px`
 
 If a value is reused, add a token in `@theme` rather than repeating em arbitrary values in Twig.
 
+## Typography
+
+La Cabane composes its type scale from `@theme` tokens in `theme.css`, each with a mobile and a desktop value (`--text-h1-mobile`, `--text-h1-desktop`, `--text-body-large-*`, `--text-button-*`, `--text-mention-*`…). The composite classes `h0` … `h5`, `h-on-title` and `text-brand` in `components/typographies.css` pair them (`text-h1-mobile lg:text-h1-desktop`). Body text uses `--default-font-family` (Atkinson Hyperlegible), headings `font-heading` (Shantell Sans), both self-hosted (`base/font-face.css`, `Enqueue::PRELOAD_FONTS`).
+
+Radii are `--radius-*` tokens (`rounded-15`, `rounded-organic`), shadows `--shadow-*` tokens.
+
 ## Checklist when adding a token
 
-1. English kebab-case suffix in `@theme`.
+1. English kebab-case name: a role in `schemes.php` (and its name in `@theme reference`) for a color, a token in `@theme` otherwise.
 2. Used via a utility class in Twig/CSS, not an arbitrary value.
 3. Sizes in rem or spacing scale, letter-spacing in em (see above).
 4. `pnpm build` passes.

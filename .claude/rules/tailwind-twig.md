@@ -4,38 +4,85 @@ paths:
   - "src/stylesheets/**/*.css"
 ---
 
-# Tailwind dans Twig
+# Tailwind dans les Twig
 
-## Principe
+Header, footer, blocs et composants UI se stylent avec des classes Tailwind dans le `.twig`, pas avec une feuille BEM + `@apply` dédiée.
 
-La présentation des composants (header, footer, blocs, cards…) vit **dans les `.twig`**, via des classes utilitaires Tailwind. On n'ajoute pas de feuille dédiée dans `src/stylesheets/components/` pour styler un composant.
+## Exception figée (`src/stylesheets/components/`)
 
-## DO
+Ces fichiers sont autorisés. Ne pas en ajouter d'autres.
 
-- Écrire les classes Tailwind directement sur le markup Twig (`class="flex items-center gap-4 …"`).
-- Extraire des fragments réutilisables via `{% include %}`, macros Twig ou composants Twig — pas via un `.css` par composant.
-- Déclarer les tokens de design réutilisables dans `@theme` (`theme.css`) puis les consommer via les utilitaires (`text-ink`, `bg-cream`, `rounded-organic`, etc.).
-- Regrouper des classes répétitives dans une macro Twig ou un `{% set classes = '…' %}` si nécessaire.
+| Fichier | Pourquoi |
+|---|---|
+| `typographies.css` | Classes de titres La Cabane (`h0` … `h5`, `h-on-title`, `text-brand`) qui composent les tokens `--text-*-mobile` / `-desktop` |
+| `wpcf7.css` | Markup généré par Contact Form 7 (la feuille du plugin est retirée par `Enqueue::dequeue_styles()`) |
+| `wysiwyg.css` | Markup de contenu éditorial, pas un composant que l'on contrôle |
 
-## DONT
+Pour un nouveau composant (tease, drawer, chip, bloc) : classes Tailwind dans le Twig. Si un style n'est pas exprimable en utilitaires (ex. CSS Anchor Positioning), le mettre dans `src/stylesheets/utilities/`.
 
-- Pas de nouveau fichier `src/stylesheets/components/<nom>.css` pour styler un header, footer, bloc ou composant UI.
-- Pas de pattern BEM + `@apply` dans `@layer components` pour remplacer les classes Tailwind dans le Twig.
-- Pas de valeurs de design en dur dans les classes (couleurs hex, ombres custom) : passer par `@theme`.
+## Espacement vertical entre frères
 
-## Exceptions (CSS autorisé)
+Préférer **`space-y-*`** (ou `gap-*` en flex/grid) sur le conteneur parent plutôt que des marges conditionnelles (`mt-*`, `mb-*`) sur chaque enfant.
 
-Ces fichiers restent légitimes ; ils ne remplacent pas le styling Tailwind des composants :
+```twig
+{# DO: empilement de blocs frères #}
+<div class="space-y-5">
+  {%- if breadcrumb -%}{{- breadcrumb | raw -}}{%- endif -%}
+  <h1>{{ post.title }}</h1>
+  {%- if post.excerpt({ read_more: false }) | striptags | trim -%}
+    <p>{{ post.excerpt({ read_more: false }) }}</p>
+  {%- endif -%}
+</div>
 
-- **`theme.css`** : tokens `@theme`.
-- **`base/`** : reset, styles globaux (`html`, `body`), `@font-face`.
-- **`utilities/`** : utilitaires Tailwind custom (`@utility`) ou helpers transverses (`container`, `scrollbar-hidden`).
-- **Intégrations tierces** : surcharges de libs (Splide, Contact Form 7, WYSIWYG/prose) quand Tailwind seul ne suffit pas.
+{# DONT: marge ajoutée seulement si l'élément précédent existe #}
+<h1 class="{{ breadcrumb ? 'mt-5' : '' }}">{{ post.title }}</h1>
+```
 
-## Fichiers legacy
+**Exceptions légitimes** : `mt-*` / `mb-*` pour séparer une section d'un autre bloc parent (ex. `mt-10` après une zone `.wysiwyg`), paddings de section (`spacing_top` / `spacing_bottom` du bloc), ou cas où les enfants ne sont pas des frères directs (grid item isolé, positionnement absolu).
 
-Le starter conserve encore quelques `components/*.css` (button, typographies, wysiwyg…). Ne pas les prendre comme modèle pour du nouveau code ; migrer vers Tailwind/Twig au toucher.
+Même logique horizontale : `space-x-*` ou `gap-*` plutôt que `ml-*` conditionnel entre items inline.
 
-## Tokens vs classes arbitraires
+## Échelle Tailwind avant valeurs arbitraires
 
-Préférer les utilitaires issus de `@theme`. Les valeurs arbitraires (`text-[1.0625rem]`) restent acceptables pour des ajustements ponctuels ; si une valeur revient plusieurs fois, en faire un token.
+Préférer les utilitaires de l'échelle (`max-w-105`, `w-11.5`, `gap-6.5`) aux crochets `[…rem]` ou `[…px]`. Si le linter Tailwind propose une réécriture (ex. `max-w-[26.25rem]` → `max-w-105`), appliquer la variante scale. Voir `design-tokens`.
+
+## Pseudos `before:` / `after:`
+
+### Préférer un pseudo à un tag vide
+
+Décoration sans contenu (scrim, séparateur, ligne, overlay) : `before:` / `after:` sur le parent plutôt qu'un `<div>` / `<span>` vide, quand c'est possible. Garder un vrai tag s'il faut sémantique, focus, lien, image ou texte accessible, ou si un pseudo ne peut pas exprimer la mise en page (plusieurs couches indépendantes qui ont chacune besoin de leur propre contexte d'empilement). `::after` pour peindre au-dessus des enfants ; `::before` derrière ou en séparateur leading.
+
+```twig
+{# DO #}
+<div class="absolute inset-0 after:absolute after:inset-0 after:bg-hero-overlay">
+
+{# DONT #}
+<div class="absolute inset-0">
+  <div class="absolute inset-0 bg-hero-overlay" aria-hidden="true"></div>
+</div>
+```
+
+```twig
+{# DO : séparateur de liste en ::before #}
+<li class="flex items-center gap-3.75 before:block before:h-3.5 before:w-px before:bg-(--border-color-default) first:before:hidden">
+
+{# DONT #}
+<li class="flex items-center gap-3.75">
+  {%- if not loop.first -%}
+    <span class="block h-3.5 w-px bg-(--border-color-default)" aria-hidden="true"></span>
+  {%- endif -%}
+```
+
+### Pas de `content-['']` redondant
+
+Dès qu'une classe `before:*` ou `after:*` est présente, Tailwind v3.4+ / v4 pose déjà `content: ""` sur le pseudo. **Ne pas** ajouter `before:content-['']` / `after:content-['']`.
+
+```twig
+{# DO #}
+<div class="after:absolute after:inset-0 after:bg-hero-overlay">
+
+{# DONT #}
+<div class="after:absolute after:inset-0 after:bg-hero-overlay after:content-['']">
+```
+
+Réserver `before:content-['…']` / `after:content-['…']` aux cas où le pseudo doit afficher un caractère ou une chaîne non vide.
