@@ -1,124 +1,105 @@
-import { Piece } from 'piecesjs';
+import { Piece } from "piecesjs";
 
-interface Params {
-	action: string;
-	nonce: string;
-	postsPerPage: number;
-	offset: number;
-	postType: string;
-	filters?: string;
-}
+/**
+ * Data the theme prints for its main script module
+ * (`script_module_data_{$module_id}` filter in includes/Setup/Enqueue.php).
+ */
+const { ajaxUrl } = JSON.parse(
+	document.getElementById("wp-script-module-data-collective-la-cabane-main")?.textContent ?? "{}",
+) as { ajaxUrl?: string };
 
-declare const cinq: {
-	ajax_url: string;
-	nonce: string;
-};
-
+/**
+ * Appends the next page of a list from the `load_more_posts` AJAX action.
+ *
+ * Markup: `data-dom="container"` receives the items (`data-dom="post"`),
+ * `data-dom="button"` loads the next page, `data-dom="filter"` fields are
+ * sent as filters.
+ */
 class LoadMorePosts extends Piece {
-	postType!: string;
-	foundPosts!: number;
-	postsPerPage!: number;
-	action!: string;
-	$container!: HTMLElement;
-	$button!: HTMLElement;
-
-	get loading() {
-		return this.hasAttribute('loading');
-	}
-
-	get offset() {
-		const baseOffset = parseInt(this.getAttribute('data-initial-offset') || '0', 10);
-
-		return baseOffset + this.domAttrAll('post', this.$container).length;
-	}
-
-	set loading(value: boolean) {
-		this.toggleAttribute('loading', value);
-		this.$button?.setAttribute('aria-busy', value ? 'true' : 'false');
-	}
+	#postType = "post";
+	#foundPosts = 0;
+	#postsPerPage = 9;
+	#action = "load_more_posts";
+	#$container!: HTMLElement;
+	#$button!: HTMLButtonElement;
 
 	constructor() {
-		super('LoadMorePosts');
+		super("LoadMorePosts");
+	}
+
+	get #offset(): number {
+		const initialOffset = parseInt(this.dataset.initialOffset ?? "0", 10);
+
+		return initialOffset + this.domAttrAll("post", this.#$container).length;
+	}
+
+	set #loading(loading: boolean) {
+		this.toggleAttribute("loading", loading);
+		this.#$button.ariaBusy = loading.toString();
 	}
 
 	mount(): void {
-		this.postType = this.getAttribute('data-post-type') || 'post';
-		this.postsPerPage = parseInt(this.getAttribute('data-posts-per-page') || '9', 10);
-		this.foundPosts = parseInt(this.getAttribute('data-found-posts') || '0', 10);
-		this.action = this.getAttribute('action') || 'load_more_posts';
+		this.#postType = this.dataset.postType ?? this.#postType;
+		this.#postsPerPage = parseInt(this.dataset.postsPerPage ?? "9", 10);
+		this.#foundPosts = parseInt(this.dataset.foundPosts ?? "0", 10);
+		this.#action = this.getAttribute("action") ?? this.#action;
 
-		this.$container = this.domAttr('container') as HTMLElement;
-		this.$button = this.domAttr('button') as HTMLElement;
+		this.#$container = this.domAttr("container") as HTMLElement;
+		this.#$button = this.domAttr("button") as HTMLButtonElement;
 
-		this.on('click', this.$button, this.load);
-	}
-
-	async load() {
-		this.loading = true;
-
-		const response = await this.fetch();
-		const data = await response.json();
-
-		this.insert(data);
-		this.loading = false;
-	}
-
-	fetch() {
-		const url = new URL(cinq.ajax_url);
-		const searchParams = new URLSearchParams();
-
-		const params: Params = {
-			action: this.action,
-			nonce: cinq.nonce,
-			postsPerPage: this.postsPerPage,
-			offset: this.offset,
-			postType: this.postType,
-		};
-
-		if (this.domAttrAll('filter')) {
-			const inputs = this.domAttrAll('filter') as HTMLInputElement[];
-
-			if (inputs.length) {
-				const filters = Array.from(inputs).map((el: HTMLInputElement) => ({
-					key: el.name,
-					value: el.value,
-				}));
-				params.filters = JSON.stringify(filters);
-			}
-		}
-
-		(Object.keys(params) as Array<keyof Params>).forEach((key) => {
-			const value = params[key];
-
-			if (value !== undefined) {
-				searchParams.append(key, String(value));
-			}
-		});
-
-		url.search = searchParams.toString();
-
-		return fetch(url);
-	}
-
-	insert({ html, foundPosts }: { html?: string; foundPosts?: number }) {
-		if (foundPosts !== undefined) {
-			this.foundPosts = foundPosts;
-		}
-
-		if (!html) {
-			return;
-		}
-
-		this.$container.insertAdjacentHTML('beforeend', JSON.parse(html));
-
-		if (this.offset >= this.foundPosts) {
-			this.$button.style.setProperty('display', 'none');
-		}
+		this.on("click", this.#$button, this.#handleClick);
 	}
 
 	unmount(): void {
-		this.off('click', this.$button, this.load);
+		this.off("click", this.#$button, this.#handleClick);
+	}
+
+	#handleClick = async (): Promise<void> => {
+		this.#loading = true;
+
+		try {
+			const response = await fetch(this.#url());
+			const { html, foundPosts } = (await response.json()) as {
+				html?: string;
+				foundPosts?: number;
+			};
+
+			this.#insert(html, foundPosts);
+		} finally {
+			this.#loading = false;
+		}
+	};
+
+	#url(): URL {
+		const url = new URL(ajaxUrl ?? "/wp-admin/admin-ajax.php", window.location.origin);
+		const filters = this.domAttrAll<HTMLInputElement>("filter").map(({ name, value }) => ({
+			key: name,
+			value,
+		}));
+
+		url.searchParams.set("action", this.#action);
+		url.searchParams.set("postType", this.#postType);
+		url.searchParams.set("postsPerPage", this.#postsPerPage.toString());
+		url.searchParams.set("offset", this.#offset.toString());
+
+		if (filters.length) {
+			url.searchParams.set("filters", JSON.stringify(filters));
+		}
+
+		return url;
+	}
+
+	#insert(html?: string, foundPosts?: number): void {
+		if (foundPosts !== undefined) {
+			this.#foundPosts = foundPosts;
+		}
+
+		if (html) {
+			this.#$container.insertAdjacentHTML("beforeend", html);
+		}
+
+		this.#$button.hidden = this.#offset >= this.#foundPosts;
 	}
 }
 
-customElements.define('cinq-load-more-posts', LoadMorePosts);
+customElements.define("cinq-load-more-posts", LoadMorePosts);

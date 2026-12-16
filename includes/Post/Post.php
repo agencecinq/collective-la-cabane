@@ -4,11 +4,11 @@
  *
  * @package CollectiveLaCabane
  * @subpackage CollectiveLaCabane/Post
+ * @author CINQ <contact@agencecinq.com> (https://agencecinq.com)
  */
 
-namespace CollectiveLaCabane;
+namespace CollectiveLaCabane\Post;
 
-use CollectiveLaCabane\Post\{ Document, Resource };
 use CollectiveLaCabane\Service;
 use CollectiveLaCabane\Template\{ ArchivePostsQuery, ResourcesQuery };
 use Timber\Timber;
@@ -62,19 +62,13 @@ class Post implements Service {
 	/**
 	 * Handles the AJAX request to load more posts.
 	 *
+	 * A public, read-only listing: no nonce, which a page cache would serve
+	 * stale to visitors after a day.
+	 *
 	 * @return void
 	 */
 	public function load_more_posts(): void {
-		if ( ! isset( $_GET['nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_GET['nonce'] ) ), 'security' ) ) {
-			wp_send_json(
-				array(
-					'html'       => '',
-					'foundPosts' => 0,
-				)
-			);
-			wp_die();
-		}
-
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Public, read-only listing.
 		$post_type      = isset( $_GET['postType'] ) ? sanitize_key( wp_unslash( $_GET['postType'] ) ) : 'post';
 		$offset         = isset( $_GET['offset'] ) ? absint( wp_unslash( $_GET['offset'] ) ) : 0;
 		$posts_per_page = isset( $_GET['postsPerPage'] ) ? absint( wp_unslash( $_GET['postsPerPage'] ) ) : (int) get_option( 'posts_per_page' );
@@ -101,12 +95,10 @@ class Post implements Service {
 
 			wp_send_json(
 				array(
-					'html'       => wp_json_encode( $html ),
+					'html'       => $html,
 					'foundPosts' => (int) $documents->found_posts,
 				)
 			);
-
-			wp_die();
 		}
 
 		$filters = isset( $_GET['filters'] ) ? json_decode( wp_unslash( $_GET['filters'] ), true ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
@@ -145,12 +137,10 @@ class Post implements Service {
 
 			wp_send_json(
 				array(
-					'html'       => wp_json_encode( $html ),
+					'html'       => $html,
 					'foundPosts' => (int) $resources->found_posts,
 				)
 			);
-
-			wp_die();
 		}
 
 		$category_id = null;
@@ -179,11 +169,10 @@ class Post implements Service {
 
 		wp_send_json(
 			array(
-				'html'       => wp_json_encode( $html ),
+				'html'       => $html,
 				'foundPosts' => ArchivePostsQuery::found_posts_count( $category_id ),
 			)
 		);
-
-		wp_die();
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 	}
 }

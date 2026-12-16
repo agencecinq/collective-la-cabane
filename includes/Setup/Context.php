@@ -135,7 +135,7 @@ class Context extends Site implements Service {
 	 */
 	public function add_term_classmap( array $classmap ): array {
 		$custom_classmap = array(
-			'category' => CategoryArchive::class,
+			'category'          => CategoryArchive::class,
 			'resource-category' => ResourceCategoryArchive::class,
 		);
 

@@ -93,7 +93,7 @@ class SinglePost extends Post {
 	public function text(): string {
 		$general  = $this->general();
 		$subtitle = $general['subtitle'] ?? '';
-		$options = array('read_more' => '');
+		$options  = array( 'read_more' => '' );
 
 		if ( is_string( $subtitle ) && '' !== $subtitle ) {
 			return $subtitle;

@@ -105,17 +105,17 @@ class ThemeFields implements Service {
 						'layout'     => 'block',
 						'sub_fields' => array(
 							array(
-								'key'          => 'field_' . $key . '_footer_tagline',
-								'label'        => __( 'Tagline', 'collective-la-cabane' ),
-								'name'         => 'tagline',
-								'aria-label'   => __( 'Tagline', 'collective-la-cabane' ),
-								'type'         => 'textarea',
-								'rows'         => 3,
+								'key'           => 'field_' . $key . '_footer_tagline',
+								'label'         => __( 'Tagline', 'collective-la-cabane' ),
+								'name'          => 'tagline',
+								'aria-label'    => __( 'Tagline', 'collective-la-cabane' ),
+								'type'          => 'textarea',
+								'rows'          => 3,
 								'default_value' => __(
 									'A cultural, cooperative and experimental resource space, rooted in Marseille and its territory.',
 									'collective-la-cabane'
 								),
-								'instructions' => __( 'Short description displayed in the footer.', 'collective-la-cabane' ),
+								'instructions'  => __( 'Short description displayed in the footer.', 'collective-la-cabane' ),
 							),
 							array(
 								'key'           => 'field_' . $key . '_footer_email',

@@ -152,31 +152,6 @@ class Vite implements Service {
 	}
 
 	/**
-	 * Return the Vite manifest (production build only).
-	 *
-	 * @return array<string, array<string, mixed>>
-	 */
-	public static function get_manifest(): array {
-		if ( is_admin() || wp_doing_ajax() || wp_is_json_request() ) {
-			return array();
-		}
-
-		if ( static::$is_hot ) {
-			return array();
-		}
-
-		if ( empty( static::$manifest ) ) {
-			try {
-				static::boot( null, false );
-			} catch ( Exception $e ) {
-				return array();
-			}
-		}
-
-		return static::$manifest;
-	}
-
-	/**
 	 * Internal method to determine hot_file_path.
 	 *
 	 * @return string
@@ -192,32 +167,5 @@ class Vite implements Service {
 	 */
 	private static function build_path(): string {
 		return implode( '/', array( get_stylesheet_directory(), static::$build_path ) );
-	}
-
-	/**
-	 * Return URI path to an image.
-	 *
-	 * @param string $img Image path.
-	 *
-	 * @return string|null
-	 * @throws Exception Exception.
-	 */
-	public static function img( string $img ): ?string {
-
-		try {
-
-			// set the asset path to the image.
-			$asset = 'src/img/' . ltrim( $img, '/' );
-
-			// if we're not running hot, return the asset.
-			return static::asset( $asset );
-
-		} catch ( Exception $e ) {
-
-			// handle the exception here or log it if needed.
-			// you can also return a default image or null in case of an error.
-			return $e->getMessage(); // Optionally, you can retrieve the error message.
-
-		}
 	}
 }

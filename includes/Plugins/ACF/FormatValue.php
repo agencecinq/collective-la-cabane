@@ -154,10 +154,10 @@ class FormatValue implements Service {
 		$meta_query   = is_array( $meta_query ) ? $meta_query : array();
 		$meta_query[] = self::upcoming_event_date_clause();
 
-		$args['meta_query'] = $meta_query;
+		$args['meta_query'] = $meta_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Upcoming events filter on the event date.
 
 		if ( empty( $args['orderby'] ) ) {
-			$args['meta_key'] = PostFields::EVENT_DATE_META_KEY;
+			$args['meta_key'] = PostFields::EVENT_DATE_META_KEY; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Sort by event date.
 			$args['orderby']  = 'meta_value';
 			$args['order']    = $args['order'] ?? 'ASC';
 		}

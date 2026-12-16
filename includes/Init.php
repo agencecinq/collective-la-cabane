@@ -30,30 +30,27 @@ class Init {
 			// Admin.
 			Admin\Init::class,
 			Admin\Menu::class,
+			Admin\Notices::class,
 			// Setup.
 			Setup\Enqueue::class,
 			Setup\Context::class,
 			Setup\Twig::class,
 			Setup\QueryVars::class,
 			// WordPress integration.
-			WPImageEditor::class,
 			WPSettings::class,
-			Post::class,
-			\CollectiveLaCabane\Post\Project::class,
-			\CollectiveLaCabane\Post\Document::class,
-			\CollectiveLaCabane\Post\Resource::class,
-			\CollectiveLaCabane\Taxonomy\ProjectType::class,
-			\CollectiveLaCabane\Taxonomy\ResourceCategory::class,
+			Post\Post::class,
+			Post\Project::class,
+			Post\Document::class,
+			Post\Resource::class,
+			Taxonomy\ProjectType::class,
+			Taxonomy\ResourceCategory::class,
 			GeneralTemplate::class,
-			// Post & template.
-			PostTemplate\BodyClass::class,
-			PostTemplate\PostClass::class,
+			// Template.
 			Template\PostStates::class,
 			// Build & assets.
 			Vite::class,
 			// ACF.
 			Plugins\ACF\Init::class,
-			Plugins\ACF\SavePost::class,
 			Plugins\ACF\FormatValue::class,
 			Plugins\ACF\Wysiwyg\TinyMce::class,
 			Plugins\ACF\IncludeFields\ArchivePostsFields::class,

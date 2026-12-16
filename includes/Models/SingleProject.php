@@ -55,7 +55,7 @@ class SingleProject extends Post {
 	 *
 	 * @return string
 	 */
-	public function badge_color_class(): string {
+	public function badge_color(): string {
 		$term = $this->project_type();
 
 		if ( ! $term instanceof Term ) {
