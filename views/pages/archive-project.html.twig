@@ -3,7 +3,6 @@
  #
  # @package CollectiveLaCabane
  #}
-
 {% extends 'index.html.twig' %}
 
 {%- block content -%}
@@ -11,12 +10,30 @@
 		<section class="container px-7 pt-17.5 pb-20">
 			<h1 class="h1 mb-5">{{- function( 'post_type_archive_title' ) -}}</h1>
 
-			{%- if posts -%}
-				<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-					{%- for project in posts -%}
-						{{- include( 'components/tease-project.html.twig', { post: project } ) -}}
-					{%- endfor -%}
-				</div>
+			{%- if posts | length -%}
+				<cinq-load-more-posts
+					class="block space-y-10 [&[loading]_[data-dom=button]]:pointer-events-none [&[loading]_[data-dom=button]]:opacity-60 [&[loading]_[data-dom=container]]:opacity-50 [&[loading]_[data-dom=container]]:transition-opacity"
+					data-post-type="project"
+					data-posts-per-page="{{
+						constant( 'CollectiveLaCabane\\Post\\Project::POSTS_PER_PAGE' )
+					}}"
+					data-found-posts="{{ posts.found_posts }}"
+					data-initial-offset="0"
+				>
+					<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-dom="container">
+						{{- include( 'components/collection-project.html.twig', { projects: posts } ) -}}
+					</div>
+
+					<button
+						type="button"
+						data-dom="button"
+						aria-busy="false"
+						class="text-base mx-auto block rounded-organic border-2 border-default bg-button-secondary px-6.5 py-3.25 font-heading font-bold text-button-secondary shadow-brutal-sm"
+						{{ html_attr( { hidden: ( posts | length ) >= posts.found_posts } ) }}
+					>
+						{{- __( 'See more', 'collective-la-cabane' ) -}}
+					</button>
+				</cinq-load-more-posts>
 			{%- else -%}
 				<p class="text-l text-secondary">
 					{{- __( 'No projects found.', 'collective-la-cabane' ) -}}

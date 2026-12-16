@@ -1,0 +1,11 @@
+{#
+ # Project grid items (archive + AJAX load more).
+ #
+ # @param array projects Project posts.
+ #}
+
+{%- for project in projects -%}
+	<div data-dom="post">
+		{{- include( 'components/tease-project.html.twig', { post: project } ) -}}
+	</div>
+{%- endfor -%}

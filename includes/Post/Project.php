@@ -21,6 +21,11 @@ class Project implements Service {
 	public const POST_TYPE = 'project';
 
 	/**
+	 * Projects per archive page and per "See more" batch.
+	 */
+	public const POSTS_PER_PAGE = 12;
+
+	/**
 	 * Runs initialization tasks.
 	 *
 	 * @return void
@@ -79,6 +84,6 @@ class Project implements Service {
 			return;
 		}
 
-		$query->set( 'posts_per_page', 12 );
+		$query->set( 'posts_per_page', self::POSTS_PER_PAGE );
 	}
 }

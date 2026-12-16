@@ -101,6 +101,30 @@ class Post implements Service {
 			);
 		}
 
+		if ( Project::POST_TYPE === $post_type ) {
+			$projects = Timber::get_posts(
+				array(
+					'post_type'      => Project::POST_TYPE,
+					'posts_per_page' => $posts_per_page,
+					'offset'         => $offset,
+					'post_status'    => 'publish',
+				)
+			);
+			$html     = Timber::compile(
+				'components/collection-project.html.twig',
+				array(
+					'projects' => $projects,
+				)
+			);
+
+			wp_send_json(
+				array(
+					'html'       => $html,
+					'foundPosts' => (int) $projects->found_posts,
+				)
+			);
+		}
+
 		$filters = isset( $_GET['filters'] ) ? json_decode( wp_unslash( $_GET['filters'] ), true ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
 		if ( Resource::POST_TYPE === $post_type ) {
