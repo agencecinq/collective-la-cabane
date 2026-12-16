@@ -6,7 +6,7 @@
 {%- set tag = file_url ? 'a' : 'article' -%}
 
 <{{ tag }}
-	class="ease-out{% if file_url %} hover:translate-x-1.5{% endif %} flex items-center gap-5 rounded-16 border-[2.5px] border-default bg-white px-6.5 py-5.5 text-primary no-underline shadow-card transition-transform duration-200"
+	class="ease-out{% if file_url %} hover:translate-x-1.5{% endif %} grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-2 rounded-16 border-[2.5px] border-default bg-white px-6.5 py-5.5 text-primary no-underline shadow-card transition-transform duration-200 sm:grid-cols-[auto_1fr_auto]"
 	{{
 		html_attr(
 			file_url
@@ -22,7 +22,7 @@
 		{{- post.icon() -}}
 	</span>
 
-	<div class="min-w-0 flex-1">
+	<div class="min-w-0">
 		<h3 class="m-0 font-heading text-brand-desktop leading-tight font-bold">{{- post.title -}}</h3>
 		{%- if post.content -%}
 			<div
@@ -35,7 +35,7 @@
 
 	{%- if file_url -%}
 		<span
-			class="shrink-0 font-heading text-button-small-desktop font-bold whitespace-nowrap text-accent"
+			class="col-start-2 font-heading text-button-small-desktop font-bold whitespace-nowrap text-accent sm:col-start-auto"
 		>
 			{{- __( 'PDF · Download ↓', 'collective-la-cabane' ) -}}
 		</span>
