@@ -57,7 +57,6 @@ class Init {
 			Plugins\ACF\IncludeFields\PageFields::class,
 			Plugins\ACF\IncludeFields\BlocksFields::class,
 			Plugins\ACF\IncludeFields\ClonesFields::class,
-			Plugins\ACF\IncludeFields\PageParentOrChildFields::class,
 			Plugins\ACF\IncludeFields\ThemeFields::class,
 			Plugins\ACF\IncludeFields\PostFields::class,
 			Plugins\ACF\IncludeFields\DocumentFields::class,

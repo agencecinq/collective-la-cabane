@@ -14,7 +14,7 @@ Un bloc flexible ACF décrit une **section de contenu**, pas une page. Il doit p
 
 - **Nommer par structure ou fonction**, pas par page : `hero`, `split_section`, `feature_cards`, `events` — pas `home_hero`, `about_team`, `contact_form_block`.
 - **Labels admin descriptifs et neutres** : « Hero », « Split section », « Feature cards » — pas « Home — Hero » ni « Page contact — Bandeau ».
-- **Un layout = un template Twig** : `acf_fc_layout` `hero` → `views/blocks/hero.html.twig` (conversion automatique dans `blocks.html.twig`).
+- **Un layout = un template Twig** : `acf_fc_layout` `hero` → `views/blocks/hero.html.twig` (conversion automatique dans `blocks/block.html.twig`, seul point d'inclusion d'un bloc).
 - **Classe PHP = nom du layout en PascalCase** : `Hero.php`, `SplitSection.php`, dans `includes/Plugins/ACF/IncludeFields/Layouts/`.
 - **Contenu entièrement éditable** : titres, textes, liens, repeaters — rien de figé à une page dans le PHP/Twig (pas de slug hardcodé, pas de `is_front_page()`).
 - **Options de présentation en champs** : position média, couleur d'accent, affichage des décorations (`show_stars`, `show_accent`…) plutôt qu'un bloc dupliqué pour chaque variante.

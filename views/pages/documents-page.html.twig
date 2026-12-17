@@ -8,7 +8,10 @@
 
 {%- block content -%}
 	<main id="content" role="main">
-		<section class="relative container overflow-hidden px-7 pt-17.5 pb-7.5">
+		<section
+			class="relative container overflow-hidden px-7 pt-17.5 pb-7.5"
+			data-field="page_header"
+		>
 			{%- if post.meta( 'page_header' ).show_star -%}
 				<img
 					src="{{ asset( 'src/img/png/star-blue.png' ) }}"
@@ -73,7 +76,9 @@
 			{%- endif -%}
 
 			{%- if post.meta( 'documents_footnote' ) -%}
-				<p class="text-sm mt-6.5 text-muted italic">{{- post.meta( 'documents_footnote' ) -}}</p>
+				<p class="text-sm mt-6.5 text-muted italic" data-field="documents_footnote">
+					{{- post.meta( 'documents_footnote' ) -}}
+				</p>
 			{%- endif -%}
 		</section>
 	</main>

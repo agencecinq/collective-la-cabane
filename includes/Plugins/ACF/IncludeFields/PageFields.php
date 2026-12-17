@@ -42,6 +42,11 @@ class PageFields implements Service {
 					'operator' => '==',
 					'value'    => 'page',
 				),
+				array(
+					'param'    => 'page_type',
+					'operator' => '!=',
+					'value'    => 'front_page',
+				),
 			),
 		);
 

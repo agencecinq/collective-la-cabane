@@ -31,7 +31,10 @@
 
 		{%- block content -%}
 			<main id="content" role="main">
-				<section class="relative container overflow-hidden px-7 pt-17.5 pb-10">
+				<section
+					class="relative container overflow-hidden px-7 pt-17.5 pb-10"
+					data-field="page_header"
+				>
 					{%- if post.meta( 'page_header' ).show_star -%}
 						<img
 							src="{{ asset( 'src/img/png/star-blue.png' ) }}"

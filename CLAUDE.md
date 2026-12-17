@@ -77,6 +77,7 @@ DO :
 - Enrichir le markup avec schema.org quand un type correspond (voir `schema-org`).
 - Avant de proposer du code ou une architecture custom (ACF, Timber, Vite, etc.), vérifier d'abord la doc officielle, le code du thème courant et du starter (`wp-cinquante-et-un`) : une option native existe souvent déjà.
 - Encapsuler les gardes d'affichage dans les composants Twig inclus (voir `twig-components`).
+- Placer chaque bloc flexible via `blocks/block.html.twig` : c'est le seul point d'inclusion, qui pose le marqueur `data-cinq-block` dans l'aperçu de [CINQ WP Editor](https://github.com/agencecinq/cinq-wp-editor) ; le conteneur de la pile porte `data-field="blocks"`, et l'élément qui rend un champ ACF de la page hors blocs porte son nom (`data-field="page_header"`).
 - Formater les Twig avec le fork agence du plugin Prettier Twig, au style WPCS (`default( 'h2' )`, ` | `), voir `twig-wpcs`. `pnpm format` avant de pousser.
 - Peindre avec les rôles de couleur (`text-primary`, `bg-surface`, `border-default`…), voir `design-tokens`.
 - Empiler des éléments frères avec `space-y-*` (ou `gap-*`) sur le parent, pas avec des `mt-*` / `mb-*` conditionnels (voir `tailwind-twig`).

@@ -673,10 +673,6 @@ msgstr ""
 msgid "Enter the YouTube URL here."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:99
-msgid "Enter the headline of the page. Will be used as the page headline in the tease page block for instance. If empty, the page title will be used."
-msgstr ""
-
 #: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:101
 msgid "Enter the name of the member"
 msgstr ""
@@ -695,10 +691,6 @@ msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/PostFields.php:119
 msgid "Enter the title of the learn more"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:90
-msgid "Enter the title of the page. Will be used as the page title."
 msgstr ""
 
 #: includes/schemes.php:114
@@ -825,19 +817,8 @@ msgstr ""
 msgid "Full-width colored band with a title and a grid of short labels (audiences, topics, keywords). Reusable on any page."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:70
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:71
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:76
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:78
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:58
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:60
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:65
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:67
+#: includes/Plugins/ACF/IncludeFields/PostFields.php:58 includes/Plugins/ACF/IncludeFields/PostFields.php:60 includes/Plugins/ACF/IncludeFields/PostFields.php:65 includes/Plugins/ACF/IncludeFields/PostFields.php:67
 msgid "General"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:80
-msgid "General settings for the page."
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:73
@@ -869,11 +850,6 @@ msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:85
 msgid "Heading displayed above the partners grid."
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:94
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:96
-msgid "Headline"
 msgstr ""
 
 #: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:58
@@ -1422,10 +1398,6 @@ msgstr ""
 msgid "Page Fields"
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:110
-msgid "Page Parent Or Child Fields"
-msgstr ""
-
 #: includes/schemes.php:102
 msgid "Page background"
 msgstr ""
@@ -1439,14 +1411,6 @@ msgstr ""
 #: includes/Plugins/ACF/IncludeFields/PageFields.php:58
 #: includes/Plugins/ACF/IncludeFields/PageFields.php:60
 msgid "Page header"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:98
-msgid "Page headline"
-msgstr ""
-
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:89
-msgid "Page title"
 msgstr ""
 
 #: views/blocks/team.html.twig:128
@@ -2011,46 +1975,7 @@ msgstr ""
 msgid "This theme requires the Advanced Custom Fields plugin. Install and activate it to edit theme options and page blocks."
 msgstr ""
 
-#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:74
-#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:76
-#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:112
-#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:114
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:56
-#: includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:58
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:56
-#: includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:58
-#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:69
-#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:71
-#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:103
-#: includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:105
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:82
-#: includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:84
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:47
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:49
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:89
-#: includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:91
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:76
-#: includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:78
-#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:133
-#: includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:135
-#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:67
-#: includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:69
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:155
-#: includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:157
-#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:57
-#: includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:59
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:64
-#: includes/Plugins/ACF/IncludeFields/Layouts/Team.php:66
-#: includes/Plugins/ACF/IncludeFields/PageFields.php:76
-#: includes/Plugins/ACF/IncludeFields/PageFields.php:78
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:85
-#: includes/Plugins/ACF/IncludeFields/PageParentOrChildFields.php:87
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:115
-#: includes/Plugins/ACF/IncludeFields/PostFields.php:117
-#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:70
-#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:72
-#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:117
-#: includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:119
+#: includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:74 includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:76 includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:112 includes/Plugins/ACF/IncludeFields/ArchivePostsFields.php:114 includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:56 includes/Plugins/ACF/IncludeFields/Layouts/CategoryPosts.php:58 includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:56 includes/Plugins/ACF/IncludeFields/Layouts/ColoredTags.php:58 includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:69 includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:71 includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:103 includes/Plugins/ACF/IncludeFields/Layouts/Contact.php:105 includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:82 includes/Plugins/ACF/IncludeFields/Layouts/CtaBanner.php:84 includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:47 includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:49 includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:89 includes/Plugins/ACF/IncludeFields/Layouts/FeatureCards.php:91 includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:76 includes/Plugins/ACF/IncludeFields/Layouts/Hero.php:78 includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:133 includes/Plugins/ACF/IncludeFields/Layouts/NumberedSection.php:135 includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:67 includes/Plugins/ACF/IncludeFields/Layouts/ProjectCards.php:69 includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:155 includes/Plugins/ACF/IncludeFields/Layouts/SplitSection.php:157 includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:57 includes/Plugins/ACF/IncludeFields/Layouts/TagGrid.php:59 includes/Plugins/ACF/IncludeFields/Layouts/Team.php:64 includes/Plugins/ACF/IncludeFields/Layouts/Team.php:66 includes/Plugins/ACF/IncludeFields/PageFields.php:76 includes/Plugins/ACF/IncludeFields/PageFields.php:78 includes/Plugins/ACF/IncludeFields/PostFields.php:115 includes/Plugins/ACF/IncludeFields/PostFields.php:117 includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:70 includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:72 includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:117 includes/Plugins/ACF/IncludeFields/ResourceArchiveFields.php:119
 msgid "Title"
 msgstr ""
 
